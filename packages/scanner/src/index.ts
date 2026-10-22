@@ -31,6 +31,7 @@ export * from './integrative-seams-engine.js';
 export * from './rn-terrain-linter.js';
 export * from './topological-substrate-profiler.js';
 export * from './ecosystem-stack-classifier.js';
+export * from './rules/native-anti-slop-rules.js';
 
 export type {
   ScanOptions,
@@ -56,3 +57,5 @@ export type {
   ImpactType,
   Severity,
 } from './types.js';
+
+export * from './reachability.js';

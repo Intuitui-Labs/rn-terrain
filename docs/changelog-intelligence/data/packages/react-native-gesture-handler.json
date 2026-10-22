@@ -371,6 +371,1701 @@
         "status": "`fixed`",
         "heat": "medium (8 rx / 35 c)"
       }
+    },
+    "react_native_gesture_handler_dep_LegacyRawButton": {
+      "display": "Deprecated API: LegacyRawButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RawButton",
+        "deprecation_note": "use `RawButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtons.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyBaseButton": {
+      "display": "Deprecated API: LegacyBaseButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BaseButton",
+        "deprecation_note": "use `BaseButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtons.d.ts#L16"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyRectButton": {
+      "display": "Deprecated API: LegacyRectButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RectButton",
+        "deprecation_note": "use `RectButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtons.d.ts#L22"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyBorderlessButton": {
+      "display": "Deprecated API: LegacyBorderlessButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BorderlessButton",
+        "deprecation_note": "use `BorderlessButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtons.d.ts#L28"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyPureNativeButton": {
+      "display": "Deprecated API: LegacyPureNativeButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "PureNativeButton",
+        "deprecation_note": "use `PureNativeButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtons.d.ts#L34"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyRawButtonProps": {
+      "display": "Deprecated API: LegacyRawButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RawButtonProps",
+        "deprecation_note": "use `RawButtonProps` with `RawButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_testOnly_onPress": {
+      "display": "Deprecated API: testOnly_onPress in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "test-only props are deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L8"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_testOnly_onPressIn": {
+      "display": "Deprecated API: testOnly_onPressIn in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "test-only props are deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L56"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_testOnly_onPressOut": {
+      "display": "Deprecated API: testOnly_onPressOut in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "test-only props are deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L61"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_testOnly_onLongPress": {
+      "display": "Deprecated API: testOnly_onLongPress in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "test-only props are deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L66"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_testOnly_onHoverIn": {
+      "display": "Deprecated API: testOnly_onHoverIn in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "test-only props are deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L71"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_testOnly_onHoverOut": {
+      "display": "Deprecated API: testOnly_onHoverOut in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "test-only props are deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L76"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyBaseButtonProps": {
+      "display": "Deprecated API: LegacyBaseButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BaseButtonProps",
+        "deprecation_note": "use `BaseButtonProps` with `BaseButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L85"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyRectButtonProps": {
+      "display": "Deprecated API: LegacyRectButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RectButtonProps",
+        "deprecation_note": "use `RectButtonProps` with `RectButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L89"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyBorderlessButtonProps": {
+      "display": "Deprecated API: LegacyBorderlessButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BorderlessButtonProps",
+        "deprecation_note": "use `BorderlessButtonProps` with `BorderlessButton` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureButtonsProps.d.ts#L119"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyRefreshControl": {
+      "display": "Deprecated API: LegacyRefreshControl in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RefreshControl",
+        "deprecation_note": "use `RefreshControl` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureComponents.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyScrollView": {
+      "display": "Deprecated API: LegacyScrollView in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ScrollView",
+        "deprecation_note": "use `ScrollView` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureComponents.d.ts#L24"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacySwitch": {
+      "display": "Deprecated API: LegacySwitch in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Switch",
+        "deprecation_note": "use `Switch` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureComponents.d.ts#L31"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyTextInput": {
+      "display": "Deprecated API: LegacyTextInput in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RefreshControl",
+        "deprecation_note": "use `RefreshControl` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureComponents.d.ts#L41"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyDrawerLayoutAndroid": {
+      "display": "Deprecated API: LegacyDrawerLayoutAndroid in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "DrawerLayoutAndroid",
+        "deprecation_note": "use `DrawerLayoutAndroid` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureComponents.d.ts#L51"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyFlatList": {
+      "display": "Deprecated API: LegacyFlatList in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "FlatList",
+        "deprecation_note": "use `FlatList` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/GestureComponents.d.ts#L58"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyPressable": {
+      "display": "Deprecated API: LegacyPressable in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "`LegacyPressable` is deprecated, use `Pressable` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/Pressable/Pressable.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_dimensionsAfterResize": {
+      "display": "Deprecated API: dimensionsAfterResize in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This property is no longer used, and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/Pressable/PressableProps.d.ts#L26"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyText": {
+      "display": "Deprecated API: LegacyText in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`LegacyText` is deprecated. Since Gesture Handler 3, you should wrap `Text` with `GestureDetector`, `InterceptingGestureDetector`, or `VirtualGestureDetector`.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/Text.d.ts#L8"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableHighlightProps": {
+      "display": "Deprecated API: TouchableHighlightProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableHighlight will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableHighlight.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableHighlight": {
+      "display": "Deprecated API: TouchableHighlight in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableHighlight will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableHighlight.d.ts#L17"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableNativeFeedback": {
+      "display": "Deprecated API: TouchableNativeFeedback in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableNativeFeedback will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableNativeFeedback.android.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableNativeFeedbackProps": {
+      "display": "Deprecated API: TouchableNativeFeedbackProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableNativeFeedback will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableNativeFeedbackProps.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableOpacityProps": {
+      "display": "Deprecated API: TouchableOpacityProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableOpacity will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableOpacity.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableOpacity": {
+      "display": "Deprecated API: TouchableOpacity in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableOpacity will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableOpacity.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableWithoutFeedbackProps": {
+      "display": "Deprecated API: TouchableWithoutFeedbackProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableWithoutFeedback will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableWithoutFeedback.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TouchableWithoutFeedback": {
+      "display": "Deprecated API: TouchableWithoutFeedback in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Pressable",
+        "deprecation_note": "TouchableWithoutFeedback will be removed in the future version of Gesture Handler. Use Pressable instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/components/touchables/TouchableWithoutFeedback.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_createNativeWrapper": {
+      "display": "Deprecated API: createNativeWrapper in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`createNativeWrapper` is deprecated and will be removed in favor of using `GestureDetector` with `Native` gesture directly.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/createNativeWrapper.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_FlingGestureHandlerProps": {
+      "display": "Deprecated API: FlingGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Fling",
+        "deprecation_note": "FlingGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Fling()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/FlingGestureHandler.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_FlingGestureHandler": {
+      "display": "Deprecated API: FlingGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Fling",
+        "deprecation_note": "FlingGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Fling()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/FlingGestureHandler.d.ts#L31"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureHandlerProps": {
+      "display": "Deprecated API: ForceTouchGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.ForceTouch",
+        "deprecation_note": "ForceTouchGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.ForceTouch()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/ForceTouchGestureHandler.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureHandler": {
+      "display": "Deprecated API: ForceTouchGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.ForceTouch",
+        "deprecation_note": "ForceTouchGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.ForceTouch()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/ForceTouchGestureHandler.d.ts#L34"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureHandlerEventPayload": {
+      "display": "Deprecated API: ForceTouchGestureHandlerEventPayload in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "ForceTouch gesture is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/GestureHandlerEventPayload.d.ts#L8"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureHandlerGestureEvent": {
+      "display": "Deprecated API: ForceTouchGestureHandlerGestureEvent in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "ForceTouchGestureHandler is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L20"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureHandlerStateChangeEvent": {
+      "display": "Deprecated API: ForceTouchGestureHandlerStateChangeEvent in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "ForceTouchGestureHandler is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L24"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureHandlerProperties": {
+      "display": "Deprecated API: ForceTouchGestureHandlerProperties in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "ForceTouch gesture is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L45"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyRawButtonProperties": {
+      "display": "Deprecated API: LegacyRawButtonProperties in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RawButtonProperties",
+        "deprecation_note": "Use RawButtonProperties instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L49"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyBaseButtonProperties": {
+      "display": "Deprecated API: LegacyBaseButtonProperties in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BaseButtonProperties",
+        "deprecation_note": "Use BaseButtonProperties instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L53"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyRectButtonProperties": {
+      "display": "Deprecated API: LegacyRectButtonProperties in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RectButtonProperties",
+        "deprecation_note": "Use RectButtonProperties instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L57"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LegacyBorderlessButtonProperties": {
+      "display": "Deprecated API: LegacyBorderlessButtonProperties in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BorderlessButtonProperties",
+        "deprecation_note": "Use BorderlessButtonProperties instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestureHandlerTypesCompat.d.ts#L61"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_FlingGesture": {
+      "display": "Deprecated API: FlingGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useFlingGesture",
+        "deprecation_note": "`FlingGesture` is deprecated and will be removed in the future. Please use `useFlingGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/flingGesture.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_FlingGestureType": {
+      "display": "Deprecated API: FlingGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "FlingGesture",
+        "deprecation_note": "`FlingGestureType` is deprecated and will be removed in the future. Please use `FlingGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/flingGesture.d.ts#L11"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureChangeEventPayload": {
+      "display": "Deprecated API: ForceTouchGestureChangeEventPayload in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`ForceTouchGestureChangeEventPayload` is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/forceTouchGesture.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGesture": {
+      "display": "Deprecated API: ForceTouchGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`ForceTouchGesture` is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/forceTouchGesture.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouchGestureType": {
+      "display": "Deprecated API: ForceTouchGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`ForceTouchGestureType` is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/forceTouchGesture.d.ts#L18"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_GestureType": {
+      "display": "Deprecated API: GestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "SingleGesture",
+        "deprecation_note": "`GestureType` is deprecated and will be removed in the future. Please use `SingleGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gesture.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_GestureRef": {
+      "display": "Deprecated API: GestureRef in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`GestureRef` is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gesture.d.ts#L8"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ComposedGesture": {
+      "display": "Deprecated API: ComposedGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useCompetingGestures",
+        "deprecation_note": "`ComposedGesture` is deprecated and will be removed in the future. Please use `useCompetingGestures` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_SimultaneousGesture": {
+      "display": "Deprecated API: SimultaneousGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useSimultaneousGestures",
+        "deprecation_note": "`SimultaneousGesture` is deprecated and will be removed in the future. Please use `useSimultaneousGestures` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L16"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ExclusiveGesture": {
+      "display": "Deprecated API: ExclusiveGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useExclusiveGestures",
+        "deprecation_note": "`ExclusiveGesture` is deprecated and will be removed in the future. Please use `useExclusiveGestures` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L22"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ComposedGestureType": {
+      "display": "Deprecated API: ComposedGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ComposedGesture",
+        "deprecation_note": "`ComposedGestureType` is deprecated and will be removed in the future. Please use `ComposedGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L28"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RaceGestureType": {
+      "display": "Deprecated API: RaceGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ComposedGesture",
+        "deprecation_note": "`RaceGestureType` is deprecated and will be removed in the future. Please use `ComposedGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L32"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_SimultaneousGestureType": {
+      "display": "Deprecated API: SimultaneousGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ComposedGesture",
+        "deprecation_note": "`SimultaneousGestureType` is deprecated and will be removed in the future. Please use `ComposedGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L36"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ExclusiveGestureType": {
+      "display": "Deprecated API: ExclusiveGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ComposedGesture",
+        "deprecation_note": "`ExclusiveGestureType` is deprecated and will be removed in the future. Please use `ComposedGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureComposition.d.ts#L40"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_GestureObjects": {
+      "display": "Deprecated API: GestureObjects in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`Gesture` builder API is deprecated and will be removed in a future version of Gesture Handler. Please migrate to the new, hook-based API.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Tap": {
+      "display": "Deprecated API: Tap in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useTapGesture",
+        "deprecation_note": "`Gesture.Tap()` is deprecated and will be removed in the future. Please use `useTapGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L24"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Pan": {
+      "display": "Deprecated API: Pan in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "usePanGesture",
+        "deprecation_note": "`Gesture.Pan()` is deprecated and will be removed in the future. Please use `usePanGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L31"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Pinch": {
+      "display": "Deprecated API: Pinch in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "usePinchGesture",
+        "deprecation_note": "`Gesture.Pinch()` is deprecated and will be removed in the future. Please use `usePinchGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L38"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Rotation": {
+      "display": "Deprecated API: Rotation in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useRotationGesture",
+        "deprecation_note": "`Gesture.Rotation()` is deprecated and will be removed in the future. Please use `useRotationGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L45"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Fling": {
+      "display": "Deprecated API: Fling in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useFlingGesture",
+        "deprecation_note": "`Gesture.Fling()` is deprecated and will be removed in the future. Please use `useFlingGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L52"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LongPress": {
+      "display": "Deprecated API: LongPress in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useLongPressGesture",
+        "deprecation_note": "`Gesture.LongPress()` is deprecated and will be removed in the future. Please use `useLongPressGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L59"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ForceTouch": {
+      "display": "Deprecated API: ForceTouch in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`Gesture.ForceTouch()` is deprecated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L66"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Native": {
+      "display": "Deprecated API: Native in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useNativeGesture",
+        "deprecation_note": "`Gesture.Native()` is deprecated and will be removed in the future. Please use `useNativeGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L74"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Manual": {
+      "display": "Deprecated API: Manual in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useManualGesture",
+        "deprecation_note": "`Gesture.Manual()` is deprecated and will be removed in the future. Please use `useManualGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L82"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Hover": {
+      "display": "Deprecated API: Hover in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useHoverGesture",
+        "deprecation_note": "`Gesture.Hover()` is deprecated and will be removed in the future. Please use `useHoverGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L91"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Race": {
+      "display": "Deprecated API: Race in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useCompetingGestures",
+        "deprecation_note": "`Gesture.Race()` is deprecated and will be removed in the future. Please use `useCompetingGestures` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L100"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Simultaneous": {
+      "display": "Deprecated API: Simultaneous in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useSimultaneousGestures",
+        "deprecation_note": "`Gesture.Simultaneous()` is deprecated and will be removed in the future. Please use `useSimultaneousGestures` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L108"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_Exclusive": {
+      "display": "Deprecated API: Exclusive in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useExclusiveGestures",
+        "deprecation_note": "`Gesture.Exclusive()` is deprecated and will be removed in the future. Please use `useExclusiveGestures` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureObjects.d.ts#L115"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_GestureStateManagerType": {
+      "display": "Deprecated API: GestureStateManagerType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "`LegacyGestureStateManagerType` is deprecated and will be removed in the future. Please use the new, hook-based API instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureStateManager.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_GestureStateManager": {
+      "display": "Deprecated API: GestureStateManager in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "`LegacyGestureStateManager` is deprecated and will be removed in the future. Please use the new, hook-based API instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/gestureStateManager.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_HoverGesture": {
+      "display": "Deprecated API: HoverGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useHoverGesture",
+        "deprecation_note": "`HoverGesture` is deprecated and will be removed in the future. Please use `useHoverGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/hoverGesture.d.ts#L14"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_HoverGestureType": {
+      "display": "Deprecated API: HoverGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "HoverGesture",
+        "deprecation_note": "`HoverGestureType` is deprecated and will be removed in the future. Please use `HoverGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/hoverGesture.d.ts#L20"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LongPressGesture": {
+      "display": "Deprecated API: LongPressGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useLongPressGesture",
+        "deprecation_note": "`LongPressGesture` is deprecated and will be removed in the future. Please use `useLongPressGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/longPressGesture.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LongPressGestureType": {
+      "display": "Deprecated API: LongPressGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "LongPressGesture",
+        "deprecation_note": "`LongPressGestureType` is deprecated and will be removed in the future. Please use `LongPressGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/longPressGesture.d.ts#L11"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ManualGesture": {
+      "display": "Deprecated API: ManualGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useManualGesture",
+        "deprecation_note": "`ManualGesture` is deprecated and will be removed in the future. Please use `useManualGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/manualGesture.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_ManualGestureType": {
+      "display": "Deprecated API: ManualGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ManualGesture",
+        "deprecation_note": "`ManualGestureType` is deprecated and will be removed in the future. Please use `ManualGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/manualGesture.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_NativeGesture": {
+      "display": "Deprecated API: NativeGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useNativeGesture",
+        "deprecation_note": "`NativeGesture` is deprecated and will be removed in the future. Please use `useNativeGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/nativeGesture.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_NativeGestureType": {
+      "display": "Deprecated API: NativeGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "NativeGesture",
+        "deprecation_note": "`NativeGestureType` is deprecated and will be removed in the future. Please use `NativeGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/nativeGesture.d.ts#L11"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PanGestureChangeEventPayload": {
+      "display": "Deprecated API: PanGestureChangeEventPayload in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "PanGestureActiveEvent",
+        "deprecation_note": "`PanGestureChangeEventPayload` is deprecated and will be removed in the future. Please use `PanGestureActiveEvent` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/panGesture.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PanGesture": {
+      "display": "Deprecated API: PanGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "usePanGesture",
+        "deprecation_note": "`PanGesture` is deprecated and will be removed in the future. Please use `usePanGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/panGesture.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PanGestureType": {
+      "display": "Deprecated API: PanGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "PanGesture",
+        "deprecation_note": "`PanGestureType` is deprecated and will be removed in the future. Please use `PanGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/panGesture.d.ts#L19"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PinchGestureChangeEventPayload": {
+      "display": "Deprecated API: PinchGestureChangeEventPayload in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "PinchGestureActiveEvent",
+        "deprecation_note": "`PinchGestureChangeEventPayload` is deprecated and will be removed in the future. Please use `PinchGestureActiveEvent` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/pinchGesture.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PinchGesture": {
+      "display": "Deprecated API: PinchGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "usePinchGesture",
+        "deprecation_note": "`PinchGesture` is deprecated and will be removed in the future. Please use `usePinchGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/pinchGesture.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PinchGestureType": {
+      "display": "Deprecated API: PinchGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "PinchGesture",
+        "deprecation_note": "`PinchGestureType` is deprecated and will be removed in the future. Please use `PinchGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/pinchGesture.d.ts#L17"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RotationGesture": {
+      "display": "Deprecated API: RotationGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useRotationGesture",
+        "deprecation_note": "`RotationGesture` is deprecated and will be removed in the future. Please use `useRotationGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/rotationGesture.d.ts#L7"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RotationGestureType": {
+      "display": "Deprecated API: RotationGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RotationGesture",
+        "deprecation_note": "`RotationGestureType` is deprecated and will be removed in the future. Please use `RotationGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/rotationGesture.d.ts#L14"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TapGesture": {
+      "display": "Deprecated API: TapGesture in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useTapGesture",
+        "deprecation_note": "`TapGesture` is deprecated and will be removed in the future. Please use `useTapGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/tapGesture.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TapGestureType": {
+      "display": "Deprecated API: TapGestureType in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TapGesture",
+        "deprecation_note": "`TapGestureType` is deprecated and will be removed in the future. Please use `TapGesture` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/gestures/tapGesture.d.ts#L11"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LongPressGestureHandlerProps": {
+      "display": "Deprecated API: LongPressGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.LongPress",
+        "deprecation_note": "LongPressGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.LongPress()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/LongPressGestureHandler.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_LongPressGestureHandler": {
+      "display": "Deprecated API: LongPressGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.LongPress",
+        "deprecation_note": "LongPressGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.LongPress()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/LongPressGestureHandler.d.ts#L28"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_NativeViewGestureHandlerProps": {
+      "display": "Deprecated API: NativeViewGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Native",
+        "deprecation_note": "NativeViewGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Native()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/NativeViewGestureHandler.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_NativeViewGestureHandler": {
+      "display": "Deprecated API: NativeViewGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Native",
+        "deprecation_note": "NativeViewGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Native()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/NativeViewGestureHandler.d.ts#L25"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PanGestureHandlerProps": {
+      "display": "Deprecated API: PanGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Pan",
+        "deprecation_note": "PanGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Pan()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/PanGestureHandler.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PanGestureHandler": {
+      "display": "Deprecated API: PanGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Pan",
+        "deprecation_note": "PanGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Pan()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/PanGestureHandler.d.ts#L64"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PinchGestureHandlerProps": {
+      "display": "Deprecated API: PinchGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Pinch",
+        "deprecation_note": "PinchGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Pinch()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/PinchGestureHandler.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_PinchGestureHandler": {
+      "display": "Deprecated API: PinchGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Pinch",
+        "deprecation_note": "PinchGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Pinch()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/PinchGestureHandler.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RotationGestureHandlerProps": {
+      "display": "Deprecated API: RotationGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Rotation",
+        "deprecation_note": "RotationGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Rotation()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/RotationGestureHandler.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RotationGestureHandler": {
+      "display": "Deprecated API: RotationGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Rotation",
+        "deprecation_note": "RotationGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Rotation()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/RotationGestureHandler.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TapGestureHandlerProps": {
+      "display": "Deprecated API: TapGestureHandlerProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Tap",
+        "deprecation_note": "TapGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Tap()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/TapGestureHandler.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_TapGestureHandler": {
+      "display": "Deprecated API: TapGestureHandler in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Gesture.Tap",
+        "deprecation_note": "TapGestureHandler will be removed in the future version of Gesture Handler. Use `Gesture.Tap()` instead.",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/handlers/TapGestureHandler.d.ts#L54"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RawButton": {
+      "display": "Deprecated API: RawButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Touchable",
+        "deprecation_note": "`RawButton` is deprecated, use `Touchable` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtons.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_BaseButton": {
+      "display": "Deprecated API: BaseButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Touchable",
+        "deprecation_note": "`BaseButton` is deprecated, use `Touchable` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtons.d.ts#L7"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RectButton": {
+      "display": "Deprecated API: RectButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Touchable",
+        "deprecation_note": "`RectButton` is deprecated, use `Touchable` with `activeUnderlayOpacity={0.7}` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtons.d.ts#L11"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_BorderlessButton": {
+      "display": "Deprecated API: BorderlessButton in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Touchable",
+        "deprecation_note": "`BorderlessButton` is deprecated, use `Touchable` with `activeOpacity={0.3}` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtons.d.ts#L15"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RawButtonProps": {
+      "display": "Deprecated API: RawButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableProps",
+        "deprecation_note": "`RawButtonProps` is deprecated, use `TouchableProps` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtonsProps.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_BaseButtonProps": {
+      "display": "Deprecated API: BaseButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableProps",
+        "deprecation_note": "`BaseButtonProps` is deprecated, use `TouchableProps` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtonsProps.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_RectButtonProps": {
+      "display": "Deprecated API: RectButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableProps",
+        "deprecation_note": "`RectButtonProps` is deprecated, use `TouchableProps` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtonsProps.d.ts#L14"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_gesture_handler_dep_BorderlessButtonProps": {
+      "display": "Deprecated API: BorderlessButtonProps in react-native-gesture-handler",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.3.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableProps",
+        "deprecation_note": "`BorderlessButtonProps` is deprecated, use `TouchableProps` instead",
+        "substrate_declaration": "node_modules/react-native-gesture-handler/lib/typescript/v3/components/GestureButtonsProps.d.ts#L41"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

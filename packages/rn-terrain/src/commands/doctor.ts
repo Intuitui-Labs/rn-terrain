@@ -380,15 +380,15 @@ export function registerDoctorCommands(cli: CAC): void {
 
   // ─── Unified Multi-Diagnostic ──────────────────────────────────────────────
   cli
-    .command('doctor:all [projectDir]', 'Unified Multi-Diagnostic: Run 5-Layer Ecosystem Audit (Rust, Substrate, Deps, Stack AST, Seams)')
-    .action((projectDir = '.') => {
+    .command('doctor:all [projectDir]', 'Unified Multi-Diagnostic: Run 7-Layer Ecosystem Audit (Rust, Substrate, Deps, Stack AST, Seams, Anti-Slop, Toolchain)')
+    .action(async (projectDir = '.') => {
       try {
         const resolved = path.resolve(projectDir);
         const isDir = fs.existsSync(resolved) && fs.statSync(resolved).isDirectory();
         const rootDir = isDir ? resolved : path.dirname(resolved);
         const pkgPath = path.join(rootDir, 'package.json');
 
-        console.log(`\n${chalk.bold.bgBlue(' 🩺  RN-TERRAIN UNIFIED 5-LAYER ECOSYSTEM DOCTOR ')}`);
+        console.log(`\n${chalk.bold.bgBlue(' 🩺  RN-TERRAIN UNIFIED 7-LAYER ECOSYSTEM DOCTOR ')}`);
         console.log(chalk.dim('═════════════════════════════════════════════════════════════════'));
         console.log(`  Auditing workspace: ${chalk.cyan.bold(rootDir)}\n`);
 
@@ -590,6 +590,52 @@ export function registerDoctorCommands(cli: CAC): void {
         console.log('');
 
         // ─────────────────────────────────────────────────────────────
+        // LAYER 6: Native Mobile Anti-Slop AST Sentinel
+        // ─────────────────────────────────────────────────────────────
+        console.log(chalk.bold('LAYER 6: NATIVE MOBILE ANTI-SLOP SENTINEL'));
+        const { NativeAntiSlopEngine } = await import('@intuitui-labs/rn-terrain-scanner');
+        const antiSlop = new NativeAntiSlopEngine();
+        const antiSlopCandidatePattern = 'useEffect|EXPO_PUBLIC_|<ScrollView|React\\.forwardRef|forwardRef';
+        const antiSlopExecution = pipeline.execute(
+          rootDir,
+          { candidatePattern: antiSlopCandidatePattern },
+          (filePath, content) => antiSlop.diagnoseSource(content, filePath)
+        );
+
+        let slopErrors = 0;
+        let slopWarnings = 0;
+        for (const findings of antiSlopExecution.results) {
+          if (Array.isArray(findings)) {
+            for (const f of findings) {
+              if (f.severity === 'error') slopErrors++;
+              else slopWarnings++;
+            }
+          }
+        }
+
+        if (slopErrors === 0 && slopWarnings === 0) {
+          console.log(`  ${chalk.green('✓')} Zero anti-slop violations (raw useEffect fetch, secret leaks, unvirtualized lists) across ${antiSlopExecution.complexity.filesMatched} files.`);
+        } else {
+          console.log(`  ${chalk.yellow('⚠️')} Detected ${chalk.red.bold(`${slopErrors} errors`)}, ${chalk.yellow.bold(`${slopWarnings} warnings`)} in agentic mobile anti-slop rules.`);
+        }
+        console.log('');
+
+        // ─────────────────────────────────────────────────────────────
+        // LAYER 7: Physical Capabilities & Toolchain SSoT
+        // ─────────────────────────────────────────────────────────────
+        console.log(chalk.bold('LAYER 7: PHYSICAL CAPABILITIES & TOOLCHAIN SSoT'));
+        const { ToolchainSyncer } = await import('@intuitui-labs/rn-terrain-core');
+        const syncer = new ToolchainSyncer(rootDir);
+        const toolchainReport = syncer.audit();
+        if (!toolchainReport.hasDrift) {
+          console.log(`  ${chalk.green('✓')} Toolchain substrates (.nvmrc, pnpm, TS, mise) are in lockstep.`);
+        } else {
+          const drifted = toolchainReport.items.filter((i) => i.hasDrift).map((i) => i.substrate).join(', ');
+          console.log(`  ${chalk.yellow('⚠️')} Toolchain drift detected in: ${chalk.yellow.bold(drifted)} (run ${chalk.green('rn-terrain toolchain --fix')}).`);
+        }
+        console.log('');
+
+        // ─────────────────────────────────────────────────────────────
         // COMPOSITE EXECUTIVE SCORECARD
         // ─────────────────────────────────────────────────────────────
         let executiveScore = 100;
@@ -599,6 +645,8 @@ export function registerDoctorCommands(cli: CAC): void {
         executiveScore -= (depErrors * 15) + (depWarnings * 3);
         executiveScore -= (stackErrors * 15) + (stackWarnings * 4);
         executiveScore -= (seamsErrors * 15) + (seamsWarnings * 4);
+        executiveScore -= (slopErrors * 15) + (slopWarnings * 3);
+        if (toolchainReport.hasDrift) executiveScore -= 10;
 
         if (executiveScore < 0) executiveScore = 0;
 
@@ -608,16 +656,18 @@ export function registerDoctorCommands(cli: CAC): void {
         else if (executiveScore < 90) statusBadge = chalk.blue.bold('HEALTHY');
 
         const totalLatency =
-          stackExecution.complexity.latency.totalMs + seamsExecution.complexity.latency.totalMs;
+          stackExecution.complexity.latency.totalMs +
+          seamsExecution.complexity.latency.totalMs +
+          antiSlopExecution.complexity.latency.totalMs;
 
         console.log(chalk.dim('─────────────────────────────────────────────────────────────────'));
         console.log(`  COMPOSITE EXECUTIVE SCORE: ${executiveScore >= 80 ? chalk.green.bold(executiveScore) : executiveScore >= 50 ? chalk.yellow.bold(executiveScore) : chalk.red.bold(executiveScore)} / 100  [${statusBadge}]`);
-        console.log(`  Audited Invariants:       ${chalk.bold('5 Layers (Tooling, Substrate, Deps, AST Stack, Seams)')}`);
+        console.log(`  Audited Invariants:       ${chalk.bold('7 Layers (Tooling, Substrate, Deps, AST Stack, Seams, Anti-Slop, Toolchain)')}`);
         console.log(`  Total Scan Latency:       ${chalk.bold(`${totalLatency}ms`)} (Sovereign Rust Accelerated)`);
         console.log(chalk.dim('═════════════════════════════════════════════════════════════════\n'));
 
         if (executiveScore >= 80) {
-          consola.success('Ecosystem health verified! Clean architecture across all 5 dimensions.');
+          consola.success('Ecosystem health verified! Clean architecture across all 7 dimensions.');
         } else {
           consola.warn('Action required: Address the identified discrepancies to restore physical reality alignment.');
         }

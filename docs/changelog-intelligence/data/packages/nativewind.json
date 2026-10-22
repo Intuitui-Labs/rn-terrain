@@ -50,6 +50,36 @@
       },
       "code_smell": "withNativeWind\\(",
       "impact_severity": "HIGH"
+    },
+    "nativewind_dep_withNativeWind": {
+      "display": "Deprecated API: withNativeWind in nativewind",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "5.0.0-rc.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "withNativewind",
+        "deprecation_note": "use `withNativewind` instead",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/nativewind/dist/typescript/commonjs/src/metro.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "nativewind_dep_useColorScheme": {
+      "display": "Deprecated API: useColorScheme in nativewind",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "5.0.0-rc.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use useColorScheme from \"react-native\" instead",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/nativewind/dist/typescript/commonjs/src/stylesheet.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

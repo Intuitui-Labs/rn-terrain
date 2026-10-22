@@ -289,6 +289,1581 @@
         "benefit": "Enables native dependency resolution via Apple SwiftPM alongside or replacing CocoaPods"
       },
       "impact_severity": "OPPORTUNITY"
+    },
+    "react_native_dep_AccessibilityInfoStatic": {
+      "display": "Deprecated API: AccessibilityInfoStatic in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Maps to 'screenReaderChanged'",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/AccessibilityInfo/AccessibilityInfo.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_Clipboard": {
+      "display": "Deprecated API: Clipboard in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/Clipboard/Clipboard.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_DrawerLayoutAndroidProps": {
+      "display": "Deprecated API: DrawerLayoutAndroidProps in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/DrawerAndroid/DrawerLayoutAndroid.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_DrawerLayoutAndroid": {
+      "display": "Deprecated API: DrawerLayoutAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/DrawerAndroid/DrawerLayoutAndroid.d.ts#L29"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ProgressBarAndroidProps": {
+      "display": "Deprecated API: ProgressBarAndroidProps in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/ProgressBarAndroid/ProgressBarAndroid.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ProgressBarAndroid": {
+      "display": "Deprecated API: ProgressBarAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/ProgressBarAndroid/ProgressBarAndroid.d.ts#L23"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_SafeAreaViewComponent": {
+      "display": "Deprecated API: SafeAreaViewComponent in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/SafeAreaView/SafeAreaView.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_SafeAreaView": {
+      "display": "Deprecated API: SafeAreaView in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/SafeAreaView/SafeAreaView.d.ts#L29"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_scrollWithoutAnimationTo": {
+      "display": "Deprecated API: scrollWithoutAnimationTo in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "scrollTo",
+        "deprecation_note": "Use scrollTo instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/ScrollView/ScrollView.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_onTintColor": {
+      "display": "Deprecated API: onTintColor in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "trackColor",
+        "deprecation_note": "use trackColor instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/Switch/Switch.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_thumbTintColor": {
+      "display": "Deprecated API: thumbTintColor in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "thumbColor",
+        "deprecation_note": "use thumbColor instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/Switch/Switch.d.ts#L26"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_tintColor": {
+      "display": "Deprecated API: tintColor in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "trackColor",
+        "deprecation_note": "use trackColor instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/Switch/Switch.d.ts#L33"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_SwitchChangeEventData": {
+      "display": "Deprecated API: SwitchChangeEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "SwitchChangeEvent",
+        "deprecation_note": "Use `SwitchChangeEvent` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/Switch/Switch.d.ts#L41"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_InputAccessoryView": {
+      "display": "Deprecated API: InputAccessoryView in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/InputAccessoryView.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_InputAccessoryViewProps": {
+      "display": "Deprecated API: InputAccessoryViewProps in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/InputAccessoryView.d.ts#L26"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputFocusEventData": {
+      "display": "Deprecated API: TextInputFocusEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "FocusEvent",
+        "deprecation_note": "Use `FocusEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputFocusEvent": {
+      "display": "Deprecated API: TextInputFocusEvent in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "FocusEvent",
+        "deprecation_note": "Use `FocusEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L432"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputScrollEventData": {
+      "display": "Deprecated API: TextInputScrollEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputScrollEvent",
+        "deprecation_note": "Use `TextInputScrollEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L438"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputSelectionChangeEventData": {
+      "display": "Deprecated API: TextInputSelectionChangeEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputSelectionChangeEvent",
+        "deprecation_note": "Use `TextInputSelectionChangeEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L446"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputKeyPressEventData": {
+      "display": "Deprecated API: TextInputKeyPressEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputKeyPressEvent",
+        "deprecation_note": "Use `TextInputKeyPressEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L462"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputChangeEventData": {
+      "display": "Deprecated API: TextInputChangeEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputChangeEvent",
+        "deprecation_note": "Use `TextInputChangeEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L476"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputContentSizeChangeEventData": {
+      "display": "Deprecated API: TextInputContentSizeChangeEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputContentSizeChangeEvent",
+        "deprecation_note": "Use `TextInputContentSizeChangeEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L496"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputEndEditingEventData": {
+      "display": "Deprecated API: TextInputEndEditingEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputEndEditingEvent",
+        "deprecation_note": "Use `TextInputEndEditingEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L509"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputSubmitEditingEventData": {
+      "display": "Deprecated API: TextInputSubmitEditingEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputSubmitEditingEvent",
+        "deprecation_note": "Use `TextInputSubmitEditingEvent` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L522"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_blurOnSubmit": {
+      "display": "Deprecated API: blurOnSubmit in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L535"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_currentlyFocusedField": {
+      "display": "Deprecated API: currentlyFocusedField in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "currentlyFocusedInput",
+        "deprecation_note": "Use currentlyFocusedInput Returns the ID of the currently focused text field, if one exists If no text field is focused it returns null",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/TextInput/TextInput.d.ts#L743"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_hasTVPreferredFocus": {
+      "display": "Deprecated API: hasTVPreferredFocus in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "focusable",
+        "deprecation_note": "Use `focusable` instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/Touchable/TouchableOpacity.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TVViewPropsIOS": {
+      "display": "Deprecated API: TVViewPropsIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "These properties are not implemented natively.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Components/View/ViewPropTypes.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImageProgressEventDataIOS": {
+      "display": "Deprecated API: ImageProgressEventDataIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImageProgressEventIOS",
+        "deprecation_note": "Use `ImageProgressEventIOS` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Image/Image.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImageLoadEventData": {
+      "display": "Deprecated API: ImageLoadEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImageLoadEvent",
+        "deprecation_note": "Use `ImageLoadEvent` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Image/Image.d.ts#L29"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImageErrorEventData": {
+      "display": "Deprecated API: ImageErrorEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImageErrorEvent",
+        "deprecation_note": "Use `ImageErrorEvent` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Image/Image.d.ts#L115"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_setEnabled": {
+      "display": "Deprecated API: setEnabled in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "we",
+        "deprecation_note": "This function is now a no-op but it's left for backwards compatibility. `isEnabled` will now synchronously check if we're actively profiling or not. This is necessary because we don't have callbacks to know when profiling has started/stopped on Android APIs.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Performance/Systrace.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_checkPermission": {
+      "display": "Deprecated API: checkPermission in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "check",
+        "deprecation_note": "Use check instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/PermissionsAndroid/PermissionsAndroid.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_requestPermission": {
+      "display": "Deprecated API: requestPermission in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "request",
+        "deprecation_note": "Use request instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/PermissionsAndroid/PermissionsAndroid.d.ts#L130"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_PushNotificationIOS": {
+      "display": "Deprecated API: PushNotificationIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/PushNotificationIOS/PushNotificationIOS.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_IPerformanceLogger": {
+      "display": "Deprecated API: IPerformanceLogger in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "The scoped performance logger argument passed to the `componentProviderInstrumentationHook` is no longer used by `react-native` itself and will be removed in a future release. The instance supplied today is a no-op stub.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/ReactNative/IPerformanceLogger.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_measure": {
+      "display": "Deprecated API: measure in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ref.measure",
+        "deprecation_note": "Use `ref.measure` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/ReactNative/UIManager.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_measureInWindow": {
+      "display": "Deprecated API: measureInWindow in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ref.measureInWindow",
+        "deprecation_note": "Use `ref.measureInWindow` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/ReactNative/UIManager.d.ts#L39"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_measureLayout": {
+      "display": "Deprecated API: measureLayout in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ref.measureLayout",
+        "deprecation_note": "Use `ref.measureLayout` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/ReactNative/UIManager.d.ts#L61"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_transformMatrix": {
+      "display": "Deprecated API: transformMatrix in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "matrix",
+        "deprecation_note": "Use matrix in transform prop instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/StyleSheet/StyleSheetTypes.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_rotation": {
+      "display": "Deprecated API: rotation in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "rotate",
+        "deprecation_note": "Use rotate in transform prop instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/StyleSheet/StyleSheetTypes.d.ts#L290"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_scaleX": {
+      "display": "Deprecated API: scaleX in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use scaleX in transform prop instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/StyleSheet/StyleSheetTypes.d.ts#L294"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_scaleY": {
+      "display": "Deprecated API: scaleY in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use scaleY in transform prop instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/StyleSheet/StyleSheetTypes.d.ts#L298"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_translateX": {
+      "display": "Deprecated API: translateX in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use translateX in transform prop instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/StyleSheet/StyleSheetTypes.d.ts#L302"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_translateY": {
+      "display": "Deprecated API: translateY in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use translateY in transform prop instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/StyleSheet/StyleSheetTypes.d.ts#L306"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextLayoutEventData": {
+      "display": "Deprecated API: TextLayoutEventData in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextLayoutEvent",
+        "deprecation_note": "Use `TextLayoutEvent` instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Types/CoreEventTypes.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_getColorScheme": {
+      "display": "Deprecated API: getColorScheme in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "auto",
+        "deprecation_note": "Use 'auto' instead",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/Libraries/Utilities/Appearance.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextProperties": {
+      "display": "Deprecated API: TextProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextProps",
+        "deprecation_note": "Use TextProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextPropertiesIOS": {
+      "display": "Deprecated API: TextPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextPropsIOS",
+        "deprecation_note": "Use TextPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L63"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextPropertiesAndroid": {
+      "display": "Deprecated API: TextPropertiesAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextPropsAndroid",
+        "deprecation_note": "Use TextPropsAndroid",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L66"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_AccessibilityProperties": {
+      "display": "Deprecated API: AccessibilityProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "AccessibilityProps",
+        "deprecation_note": "Use AccessibilityProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L69"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_AccessibilityPropertiesIOS": {
+      "display": "Deprecated API: AccessibilityPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "AccessibilityPropsIOS",
+        "deprecation_note": "Use AccessibilityPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L72"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_AccessibilityPropertiesAndroid": {
+      "display": "Deprecated API: AccessibilityPropertiesAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "AccessibilityPropsAndroid",
+        "deprecation_note": "Use AccessibilityPropsAndroid",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L75"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputProperties": {
+      "display": "Deprecated API: TextInputProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputProps",
+        "deprecation_note": "Use TextInputProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L78"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputIOSProperties": {
+      "display": "Deprecated API: TextInputIOSProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputIOSProps",
+        "deprecation_note": "Use TextInputIOSProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L81"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputAndroidProperties": {
+      "display": "Deprecated API: TextInputAndroidProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TextInputAndroidProps",
+        "deprecation_note": "Use TextInputAndroidProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L84"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ViewProperties": {
+      "display": "Deprecated API: ViewProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ViewProps",
+        "deprecation_note": "Use ViewProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L87"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ViewPropertiesIOS": {
+      "display": "Deprecated API: ViewPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ViewPropsIOS",
+        "deprecation_note": "Use ViewPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L90"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ViewPropertiesAndroid": {
+      "display": "Deprecated API: ViewPropertiesAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ViewPropsAndroid",
+        "deprecation_note": "Use ViewPropsAndroid",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L93"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ScrollViewProperties": {
+      "display": "Deprecated API: ScrollViewProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ScrollViewProps",
+        "deprecation_note": "Use ScrollViewProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L96"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ScrollViewPropertiesIOS": {
+      "display": "Deprecated API: ScrollViewPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ScrollViewPropsIOS",
+        "deprecation_note": "Use ScrollViewPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L99"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ScrollViewPropertiesAndroid": {
+      "display": "Deprecated API: ScrollViewPropertiesAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ScrollViewPropsAndroid",
+        "deprecation_note": "Use ScrollViewPropsAndroid",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L102"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_InputAccessoryViewProperties": {
+      "display": "Deprecated API: InputAccessoryViewProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "InputAccessoryViewProps",
+        "deprecation_note": "Use InputAccessoryViewProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L105"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ActivityIndicatorProperties": {
+      "display": "Deprecated API: ActivityIndicatorProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ActivityIndicatorProps",
+        "deprecation_note": "Use ActivityIndicatorProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L108"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ActivityIndicatorIOSProperties": {
+      "display": "Deprecated API: ActivityIndicatorIOSProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ActivityIndicatorIOSProps",
+        "deprecation_note": "Use ActivityIndicatorIOSProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L111"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_DrawerLayoutAndroidProperties": {
+      "display": "Deprecated API: DrawerLayoutAndroidProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "DrawerLayoutAndroidProps",
+        "deprecation_note": "Use DrawerLayoutAndroidProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L114"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ProgressBarAndroidProperties": {
+      "display": "Deprecated API: ProgressBarAndroidProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ProgressBarAndroidProps",
+        "deprecation_note": "Use ProgressBarAndroidProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L117"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_RefreshControlProperties": {
+      "display": "Deprecated API: RefreshControlProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RefreshControlProps",
+        "deprecation_note": "Use RefreshControlProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L120"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_RefreshControlPropertiesIOS": {
+      "display": "Deprecated API: RefreshControlPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RefreshControlPropsIOS",
+        "deprecation_note": "Use RefreshControlPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L123"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_RefreshControlPropertiesAndroid": {
+      "display": "Deprecated API: RefreshControlPropertiesAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "RefreshControlPropsAndroid",
+        "deprecation_note": "Use RefreshControlPropsAndroid",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L126"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImagePropertiesSourceOptions": {
+      "display": "Deprecated API: ImagePropertiesSourceOptions in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImageSourcePropType",
+        "deprecation_note": "Use ImageSourcePropType",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L129"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImageProperties": {
+      "display": "Deprecated API: ImageProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImageProps",
+        "deprecation_note": "Use ImageProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L132"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImagePropertiesIOS": {
+      "display": "Deprecated API: ImagePropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImagePropsIOS",
+        "deprecation_note": "Use ImagePropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L135"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImagePropertiesAndroid": {
+      "display": "Deprecated API: ImagePropertiesAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImagePropsAndroid",
+        "deprecation_note": "Use ImagePropsAndroid",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L138"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImageBackgroundProperties": {
+      "display": "Deprecated API: ImageBackgroundProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ImageBackgroundProps",
+        "deprecation_note": "Use ImageBackgroundProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L141"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_FlatListProperties": {
+      "display": "Deprecated API: FlatListProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "FlatListProps",
+        "deprecation_note": "Use FlatListProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L144"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_VirtualizedListProperties": {
+      "display": "Deprecated API: VirtualizedListProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "VirtualizedListProps",
+        "deprecation_note": "Use VirtualizedListProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L147"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_SectionListProperties": {
+      "display": "Deprecated API: SectionListProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "SectionListProps",
+        "deprecation_note": "Use SectionListProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L150"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ModalProperties": {
+      "display": "Deprecated API: ModalProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ModalProps",
+        "deprecation_note": "Use ModalProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L153"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TouchableWithoutFeedbackProperties": {
+      "display": "Deprecated API: TouchableWithoutFeedbackProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableWithoutFeedbackProps",
+        "deprecation_note": "Use TouchableWithoutFeedbackProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L156"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TouchableHighlightProperties": {
+      "display": "Deprecated API: TouchableHighlightProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableHighlightProps",
+        "deprecation_note": "Use TouchableHighlightProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L159"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TouchableOpacityProperties": {
+      "display": "Deprecated API: TouchableOpacityProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableOpacityProps",
+        "deprecation_note": "Use TouchableOpacityProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L162"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TouchableNativeFeedbackProperties": {
+      "display": "Deprecated API: TouchableNativeFeedbackProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "TouchableNativeFeedbackProps",
+        "deprecation_note": "Use TouchableNativeFeedbackProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L165"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ButtonProperties": {
+      "display": "Deprecated API: ButtonProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ButtonProps",
+        "deprecation_note": "Use ButtonProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L168"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_StatusBarProperties": {
+      "display": "Deprecated API: StatusBarProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "StatusBarProps",
+        "deprecation_note": "Use StatusBarProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L171"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_StatusBarPropertiesIOS": {
+      "display": "Deprecated API: StatusBarPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "StatusBarPropsIOS",
+        "deprecation_note": "Use StatusBarPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L174"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_SwitchProperties": {
+      "display": "Deprecated API: SwitchProperties in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "SwitchProps",
+        "deprecation_note": "Use SwitchProps",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L177"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_SwitchPropertiesIOS": {
+      "display": "Deprecated API: SwitchPropertiesIOS in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "SwitchPropsIOS",
+        "deprecation_note": "Use SwitchPropsIOS",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/DeprecatedPropertiesAlias.d.ts#L180"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_NativeMethods": {
+      "display": "Deprecated API: NativeMethods in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "HostInstance",
+        "deprecation_note": "Use HostInstance instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/ReactNativeTypes.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_NativeMethodsMixin": {
+      "display": "Deprecated API: NativeMethodsMixin in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "HostInstance",
+        "deprecation_note": "Use HostInstance instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/ReactNativeTypes.d.ts#L48"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_NativeMethodsMixinType": {
+      "display": "Deprecated API: NativeMethodsMixinType in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "HostInstance",
+        "deprecation_note": "Use HostInstance instead.",
+        "substrate_declaration": "node_modules/react-native/types_DEPRECATED/public/ReactNativeTypes.d.ts#L120"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_add": {
+      "display": "Deprecated API: add in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Animated.Interpolation",
+        "deprecation_note": "Use Animated.Interpolation instead",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Animated/AnimatedExports.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_setAccessibilityFocus": {
+      "display": "Deprecated API: setAccessibilityFocus in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "sendAccessibilityEvent",
+        "deprecation_note": "Use `sendAccessibilityEvent` with eventType `focus` instead.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/AccessibilityInfo/AccessibilityInfo.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep___Clipboard": {
+      "display": "Deprecated API: $$Clipboard in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/Clipboard/Clipboard.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep___ProgressBarAndroid": {
+      "display": "Deprecated API: $$ProgressBarAndroid in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/ProgressBarAndroid/ProgressBarAndroid.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep___SafeAreaView": {
+      "display": "Deprecated API: $$SafeAreaView in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "react",
+        "deprecation_note": "Use `react-native-safe-area-context` instead.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/SafeAreaView/SafeAreaView.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_experimental_endDraggingSensitivityMultiplier": {
+      "display": "Deprecated API: experimental_endDraggingSensitivityMultiplier in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/ScrollView/ScrollView.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep___InputAccessoryView": {
+      "display": "Deprecated API: $$InputAccessoryView in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/TextInput/InputAccessoryView.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_TextInputBlurEvent": {
+      "display": "Deprecated API: TextInputBlurEvent in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "BlurEvent",
+        "deprecation_note": "Use `BlurEvent` instead.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Components/TextInput/TextInput.flow.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_version": {
+      "display": "Deprecated API: version in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Compatibility export — please import `ReactNativeVersion` from `react-native`. See https://github.com/react-native-community/discussions-and-proposals/pull/894.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Core/ReactNativeVersion.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_EmitterSubscription": {
+      "display": "Deprecated API: EmitterSubscription in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "EventSubscription",
+        "deprecation_note": "Use `EventSubscription` instead.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/EventEmitter/NativeEventEmitter.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_NativeEventSubscription": {
+      "display": "Deprecated API: NativeEventSubscription in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "EventSubscription",
+        "deprecation_note": "Use `EventSubscription` instead.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/EventEmitter/NativeEventEmitter.d.ts#L40"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ImageBackground": {
+      "display": "Deprecated API: ImageBackground in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Image/ImageBackground.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_OpaqueColorValue": {
+      "display": "Deprecated API: OpaqueColorValue in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "NativeColorValue",
+        "deprecation_note": "Use NativeColorValue instead.",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/StyleSheet/StyleSheet.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_dep_ScaledSize": {
+      "display": "Deprecated API: ScaledSize in react-native",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.88.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "DisplayMetrics",
+        "deprecation_note": "Use DisplayMetrics",
+        "substrate_declaration": "node_modules/react-native/types_generated/Libraries/Utilities/Dimensions.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

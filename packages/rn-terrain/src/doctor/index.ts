@@ -56,3 +56,10 @@ export {
   type DoctorReport,
   type RustToolCheck,
 } from '@intuitui-labs/rn-terrain-core';
+
+export {
+  classifyDependencyReachability,
+  getProductionImports,
+  type ReachabilityTier,
+  type ReachabilityResult,
+} from '@intuitui-labs/rn-terrain-scanner';

@@ -548,6 +548,351 @@
         "status": "`fixed`",
         "heat": "medium–high"
       }
+    },
+    "react_native_reanimated_dep_isReanimated3": {
+      "display": "Deprecated API: isReanimated3 in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Please use the exported variable `reanimatedVersion` instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/core.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_isConfigured": {
+      "display": "Deprecated API: isConfigured in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Please use the exported variable `reanimatedVersion` instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/core.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_enableLayoutAnimations": {
+      "display": "Deprecated API: enableLayoutAnimations in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This function no longer has any effect in Reanimated and will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/core.d.ts#L24"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_createAnimatedComponent": {
+      "display": "Deprecated API: createAnimatedComponent in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Animated.FlatList",
+        "deprecation_note": "Please use `Animated.FlatList` component instead of calling `Animated.createAnimatedComponent(FlatList)` manually.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/createAnimatedComponent/createAnimatedComponent.d.ts#L20"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_addWhitelistedNativeProps": {
+      "display": "Deprecated API: addWhitelistedNativeProps in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This function is a no-op in Reanimated 4.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/deprecated.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_addWhitelistedUIProps": {
+      "display": "Deprecated API: addWhitelistedUIProps in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This function is a no-op in Reanimated 4.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/deprecated.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_useAnimatedKeyboard": {
+      "display": "Deprecated API: useAnimatedKeyboard in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "react",
+        "deprecation_note": "Please use `react-native-keyboard-controller` instead. See https://docs.swmansion.com/react-native-reanimated/docs/device/useAnimatedKeyboard#migration-guide",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/hook/useAnimatedKeyboard.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_set": {
+      "display": "Deprecated API: set in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "this",
+        "deprecation_note": "Derived values are readonly, don't use this method. It's here only to prevent breaking changes in TypeScript types. It will be removed in the future.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/hook/useDerivedValueCommon.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_Extrapolate": {
+      "display": "Deprecated API: Extrapolate in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Extrapolation",
+        "deprecation_note": "Please use Extrapolation instead",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/interpolateColor.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_restDisplacementThreshold": {
+      "display": "Deprecated API: restDisplacementThreshold in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link energyThreshold} instead. This method currently does nothing and will be removed in the upcoming major version. /",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/ComplexAnimationBuilder.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_restSpeedThreshold": {
+      "display": "Deprecated API: restSpeedThreshold in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link energyThreshold} instead. This method currently does nothing and will be removed in a future version. /",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/ComplexAnimationBuilder.d.ts#L111"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_transform": {
+      "display": "Deprecated API: transform in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "flat",
+        "deprecation_note": "Use flat top-level props instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/layoutReanimation/defaultAnimations/types.d.ts#L34"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_Layout": {
+      "display": "Deprecated API: Layout in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please use {@link LinearTransition} instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/layoutReanimation/defaultTransitions/LinearTransition.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_makeShareableCloneRecursive": {
+      "display": "Deprecated API: makeShareableCloneRecursive in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please use [`createSerializable` from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/memory/createSerializable/) instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_createWorkletRuntime": {
+      "display": "Deprecated API: createWorkletRuntime in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please import [`createWorkletRuntime` directly from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/threading/createWorkletRuntime/) instead of `react-native-reanimated`.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_executeOnUIRuntimeSync": {
+      "display": "Deprecated API: executeOnUIRuntimeSync in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please use [`runOnUISync` from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/threading/scheduleOnRN/) instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L19"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_runOnJS": {
+      "display": "Deprecated API: runOnJS in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please use [`scheduleOnRN` from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/threading/scheduleOnRN/) instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L29"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_runOnUI": {
+      "display": "Deprecated API: runOnUI in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please use [`scheduleOnUI` from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/threading/scheduleOnUI/) instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L39"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_runOnRuntime": {
+      "display": "Deprecated API: runOnRuntime in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please use [`scheduleOnRuntime` from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/threading/scheduleOnRuntime/) instead.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L49"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_WorkletRuntime": {
+      "display": "Deprecated API: WorkletRuntime in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please import `WorkletRuntime` directly from `react-native-worklets` instead of `react-native-reanimated`.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L59"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep_isWorkletFunction": {
+      "display": "Deprecated API: isWorkletFunction in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Please import [`isWorkletFunction` directly from `react-native-worklets`](https://docs.swmansion.com/react-native-worklets/docs/utility/isWorkletFunction/) instead of `react-native-reanimated`.",
+        "substrate_declaration": "node_modules/react-native-reanimated/lib/typescript/workletFunctions.d.ts#L64"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep__getAnimationTimestamp": {
+      "display": "Deprecated API: _getAnimationTimestamp in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Internals of `react-native-worklets`, abstain from using in the future.",
+        "substrate_declaration": "node_modules/react-native-reanimated/src/privateGlobals.d.ts#L71"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_reanimated_dep___frameTimestamp": {
+      "display": "Deprecated API: __frameTimestamp in react-native-reanimated",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.7.1",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Internals of `react-native-worklets`, abstain from using in the future.",
+        "substrate_declaration": "node_modules/react-native-reanimated/src/privateGlobals.d.ts#L76"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

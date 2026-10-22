@@ -80,6 +80,36 @@
       },
       "code_smell": "\\.byteSize",
       "impact_severity": "MEDIUM"
+    },
+    "react_native_mmkv_dep_set": {
+      "display": "Deprecated API: set in react-native-mmkv",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.3.2",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@linkcode byteSize} instead. /",
+        "substrate_declaration": "node_modules/react-native-mmkv/lib/specs/MMKV.nitro.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_mmkv_dep_recrypt": {
+      "display": "Deprecated API: recrypt in react-native-mmkv",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.3.2",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@linkcode encrypt | encrypt(...)} or {@linkcode decrypt | decrypt()} instead.",
+        "substrate_declaration": "node_modules/react-native-mmkv/lib/specs/MMKV.nitro.d.ts#L46"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

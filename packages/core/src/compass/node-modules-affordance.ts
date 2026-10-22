@@ -13,6 +13,7 @@
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PhysicalCapabilityEngine } from '../capabilities/node-modules-inspector.js';
 
 export interface ExportedSymbolAffordance {
   name: string;
@@ -272,22 +273,19 @@ export class NodeModulesAffordanceEngine {
   }
 
   /**
-   * Inspects physical package.json to determine if the package is New Architecture (Fabric / TurboModules) ready.
+   * Inspects physical package.json and native assets to determine if the package is New Architecture (Fabric / TurboModules) ready.
    */
   public static checkNewArchSupport(packageName: string, projectRoot: string = process.cwd()): boolean {
-    const engine = new NodeModulesAffordanceEngine(projectRoot);
-    const pkgDir = engine.resolvePackageDir(packageName);
-    if (!pkgDir) return false;
-    const pkgJsonPath = path.join(pkgDir, 'package.json');
-    if (!fs.existsSync(pkgJsonPath)) return false;
-
     try {
+      const inspector = new PhysicalCapabilityEngine(projectRoot);
+      const pkgDir = inspector.resolvePackageDir(packageName);
+      if (!pkgDir) return false;
+      const pkgJsonPath = path.join(pkgDir, 'package.json');
+      if (!fs.existsSync(pkgJsonPath)) return false;
+
       const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf-8'));
-      if (pkgJson.codegenConfig) return true;
-      if (pkgJson.fabric === true || pkgJson.turbo === true) return true;
-      const allDeps = { ...pkgJson.dependencies, ...pkgJson.peerDependencies };
-      if (allDeps['react-native-nitro-modules'] || allDeps['react-native-worklets']) return true;
-      return false;
+      const native = inspector.inspectNativeProfile(pkgDir, pkgJson);
+      return native.isFabric || native.isTurboModule || native.hasCxxBridge;
     } catch {
       return false;
     }

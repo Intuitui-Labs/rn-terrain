@@ -219,6 +219,261 @@
         "status": "`open` (meta gap)",
         "heat": "low (documentation gap)"
       }
+    },
+    "react_native_worklets_dep_ShareableRef": {
+      "display": "Deprecated API: ShareableRef in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link SerializableRef} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/deprecated.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_MakeShareableClone": {
+      "display": "Deprecated API: MakeShareableClone in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "It will be removed in the next major version.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/deprecated.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_makeShareableCloneRecursive": {
+      "display": "Deprecated API: makeShareableCloneRecursive in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link createSerializable} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/deprecated.d.ts#L8"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_isShareableRef": {
+      "display": "Deprecated API: isShareableRef in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link isSerializableRef} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/deprecated.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_shareableMappingCache": {
+      "display": "Deprecated API: shareableMappingCache in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link serializableMappingCache} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/deprecated.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_callMicrotasks": {
+      "display": "Deprecated API: callMicrotasks in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "NOOP, don't use.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/deprecated.d.ts#L17"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_makeShareableCloneOnUIRecursive": {
+      "display": "Deprecated API: makeShareableCloneOnUIRecursive in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This function is no longer supported.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/memory/serializable.native.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_makeShareable": {
+      "display": "Deprecated API: makeShareable in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This function is no longer supported.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/memory/serializable.native.d.ts#L28"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_createWorkletRuntime": {
+      "display": "Deprecated API: createWorkletRuntime in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Please use the new config object signature instead: `createWorkletRuntime({ name, initializer })`",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/runtimes.native.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_runOnRuntime": {
+      "display": "Deprecated API: runOnRuntime in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "scheduleOnRuntime",
+        "deprecation_note": "Use `scheduleOnRuntime` instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/runtimes.native.d.ts#L32"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_runOnUI": {
+      "display": "Deprecated API: runOnUI in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "scheduleOnUI",
+        "deprecation_note": "Use `scheduleOnUI` instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/threads.native.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_runOnJS": {
+      "display": "Deprecated API: runOnJS in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "scheduleOnRN",
+        "deprecation_note": "Use `scheduleOnRN` instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/threads.native.d.ts#L43"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep__WORKLET": {
+      "display": "Deprecated API: _WORKLET in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link __RUNTIME_KIND} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/types.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_useDefaultQueue": {
+      "display": "Deprecated API: useDefaultQueue in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link queue} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/types.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_customQueue": {
+      "display": "Deprecated API: customQueue in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link queue} instead.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/types.d.ts#L160"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep_createSerializableLEGACY": {
+      "display": "Deprecated API: createSerializableLEGACY in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "unless",
+        "deprecation_note": "Don't use unless you have to.",
+        "substrate_declaration": "node_modules/react-native-worklets/lib/typescript/WorkletsModule/workletsModuleProxy.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "react_native_worklets_dep___flushAnimationFrame": {
+      "display": "Deprecated API: __flushAnimationFrame in react-native-worklets",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.13.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Kept for backwards compatibility. Remove it after support for Reanimated 4.3 is dropped. Reanimated uses it to handle event updates synchronously.",
+        "substrate_declaration": "node_modules/react-native-worklets/src/privateGlobals.d.ts#L18"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

@@ -1,0 +1,1344 @@
+{
+  "$schema": "../../schemas/package-features.schema.json",
+  "package": "zod",
+  "vendor": "community",
+  "category": "LIBRARY",
+  "canonical_docs": "https://www.npmjs.com/package/zod",
+  "features": {
+    "zod_dep_nonstrict": {
+      "display": "Deprecated API: nonstrict in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": ".passthrough",
+        "deprecation_note": "In most cases, this is no longer needed - unknown properties are now silently stripped. If you want to pass through unknown properties, use `.passthrough()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v3/types.d.ts#L69"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_augment": {
+      "display": "Deprecated API: augment in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": ".extend",
+        "deprecation_note": "Use `.extend` instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v3/types.d.ts#L549"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_deepPartial": {
+      "display": "Deprecated API: deepPartial in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v3/types.d.ts#L553"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_fatal": {
+      "display": "Deprecated API: fatal in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v3/types.d.ts#L619"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_TypeOf": {
+      "display": "Deprecated API: TypeOf in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.output",
+        "deprecation_note": "Use `z.output<T>` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_Infer": {
+      "display": "Deprecated API: Infer in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.output",
+        "deprecation_note": "Use `z.output<T>` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodFirstPartySchemaTypes": {
+      "display": "Deprecated API: ZodFirstPartySchemaTypes in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodTypes",
+        "deprecation_note": "Use `z.core.$ZodTypes` instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L7"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodIssueCode": {
+      "display": "Deprecated API: ZodIssueCode in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Use the raw string literal codes instead, e.g. \"invalid_type\".",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_inferFlattenedErrors": {
+      "display": "Deprecated API: inferFlattenedErrors in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodFlattenedError",
+        "deprecation_note": "Use `z.core.$ZodFlattenedError<z.output<T>>` instead; it takes an inferred type, not a schema.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L23"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_inferFormattedError": {
+      "display": "Deprecated API: inferFormattedError in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodFormattedError",
+        "deprecation_note": "Use `z.core.$ZodFormattedError<z.output<T>>` instead; it takes an inferred type, not a schema.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L25"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_setErrorMap": {
+      "display": "Deprecated API: setErrorMap in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.config",
+        "deprecation_note": "Use `z.config(params)` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L27"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_getErrorMap": {
+      "display": "Deprecated API: getErrorMap in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.config",
+        "deprecation_note": "Use `z.config()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L36"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodTypeAny": {
+      "display": "Deprecated API: ZodTypeAny in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ZodType",
+        "deprecation_note": "Use z.ZodType (without generics) instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L38"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodSchema": {
+      "display": "Deprecated API: ZodSchema in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ZodType",
+        "deprecation_note": "Use `z.ZodType`",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L40"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_Schema": {
+      "display": "Deprecated API: Schema in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ZodType",
+        "deprecation_note": "Use `z.ZodType`",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L42"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodFirstPartyTypeKind": {
+      "display": "Deprecated API: ZodFirstPartyTypeKind in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Do not use. Stub definition, only included for zod-to-json-schema compatibility.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/compat.d.ts#L44"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodIssue": {
+      "display": "Deprecated API: ZodIssue in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodIssue",
+        "deprecation_note": "Use `z.core.$ZodIssue` from `@zod/core` instead, especially if you are building a library on top of Zod.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_format": {
+      "display": "Deprecated API: format in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Use the `z.treeifyError(err)` function instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_flatten": {
+      "display": "Deprecated API: flatten in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Use the `z.treeifyError(err)` function instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_addIssue": {
+      "display": "Deprecated API: addIssue in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Push directly to `.issues` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_addIssues": {
+      "display": "Deprecated API: addIssues in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Push directly to `.issues` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L15"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_isEmpty": {
+      "display": "Deprecated API: isEmpty in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Check `err.issues.length === 0` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L17"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodFlattenedError": {
+      "display": "Deprecated API: ZodFlattenedError in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodFlattenedError",
+        "deprecation_note": "Use `z.core.$ZodFlattenedError` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L22"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodFormattedError": {
+      "display": "Deprecated API: ZodFormattedError in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodFormattedError",
+        "deprecation_note": "Use `z.core.$ZodFormattedError` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L24"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodErrorMap": {
+      "display": "Deprecated API: ZodErrorMap in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodErrorMap",
+        "deprecation_note": "Use `z.core.$ZodErrorMap` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L26"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_IssueData": {
+      "display": "Deprecated API: IssueData in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.core.$ZodRawIssue",
+        "deprecation_note": "Use `z.core.$ZodRawIssue` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/errors.d.ts#L28"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__def": {
+      "display": "Deprecated API: _def in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": ".def",
+        "deprecation_note": "Use `.def` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__output": {
+      "display": "Deprecated API: _output in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.output",
+        "deprecation_note": "Use `z.output<typeof schema>` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__input": {
+      "display": "Deprecated API: _input in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.input",
+        "deprecation_note": "Use `z.input<typeof schema>` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L14"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_isOptional": {
+      "display": "Deprecated API: isOptional in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Try safe-parsing `undefined` (this is what `isOptional` does internally):",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L17"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_isNullable": {
+      "display": "Deprecated API: isNullable in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Try safe-parsing `null` (this is what `isNullable` does internally):",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L76"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_email": {
+      "display": "Deprecated API: email in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.email",
+        "deprecation_note": "Use `z.email()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L110"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_url": {
+      "display": "Deprecated API: url in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.url",
+        "deprecation_note": "Use `z.url()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L115"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_jwt": {
+      "display": "Deprecated API: jwt in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.jwt",
+        "deprecation_note": "Use `z.jwt()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L117"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_emoji": {
+      "display": "Deprecated API: emoji in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.emoji",
+        "deprecation_note": "Use `z.emoji()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L119"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_guid": {
+      "display": "Deprecated API: guid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.guid",
+        "deprecation_note": "Use `z.guid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L121"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_uuid": {
+      "display": "Deprecated API: uuid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.uuid",
+        "deprecation_note": "Use `z.uuid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L123"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_uuidv4": {
+      "display": "Deprecated API: uuidv4 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.uuid",
+        "deprecation_note": "Use `z.uuid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L125"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_uuidv6": {
+      "display": "Deprecated API: uuidv6 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.uuid",
+        "deprecation_note": "Use `z.uuid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L127"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_uuidv7": {
+      "display": "Deprecated API: uuidv7 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.uuid",
+        "deprecation_note": "Use `z.uuid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L129"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_nanoid": {
+      "display": "Deprecated API: nanoid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.nanoid",
+        "deprecation_note": "Use `z.nanoid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L131"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_cuid": {
+      "display": "Deprecated API: cuid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.cuid2",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use `z.cuid2()` instead. See https://github.com/paralleldrive/cuid.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L135"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_cuid2": {
+      "display": "Deprecated API: cuid2 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.cuid2",
+        "deprecation_note": "Use `z.cuid2()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L141"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ulid": {
+      "display": "Deprecated API: ulid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ulid",
+        "deprecation_note": "Use `z.ulid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L143"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_base64": {
+      "display": "Deprecated API: base64 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.base64",
+        "deprecation_note": "Use `z.base64()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L145"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_base64url": {
+      "display": "Deprecated API: base64url in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.base64url",
+        "deprecation_note": "Use `z.base64url()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L147"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_xid": {
+      "display": "Deprecated API: xid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.xid",
+        "deprecation_note": "Use `z.xid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L149"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ksuid": {
+      "display": "Deprecated API: ksuid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ksuid",
+        "deprecation_note": "Use `z.ksuid()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L151"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ipv4": {
+      "display": "Deprecated API: ipv4 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ipv4",
+        "deprecation_note": "Use `z.ipv4()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L153"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ipv6": {
+      "display": "Deprecated API: ipv6 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.ipv6",
+        "deprecation_note": "Use `z.ipv6()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L155"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_cidrv4": {
+      "display": "Deprecated API: cidrv4 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.cidrv4",
+        "deprecation_note": "Use `z.cidrv4()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L157"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_cidrv6": {
+      "display": "Deprecated API: cidrv6 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.cidrv6",
+        "deprecation_note": "Use `z.cidrv6()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L159"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_e164": {
+      "display": "Deprecated API: e164 in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.e164",
+        "deprecation_note": "Use `z.e164()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L161"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_datetime": {
+      "display": "Deprecated API: datetime in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.iso.datetime",
+        "deprecation_note": "Use `z.iso.datetime()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L163"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_date": {
+      "display": "Deprecated API: date in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.iso.date",
+        "deprecation_note": "Use `z.iso.date()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L165"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_time": {
+      "display": "Deprecated API: time in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.iso.time",
+        "deprecation_note": "Use `z.iso.time()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L167"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_duration": {
+      "display": "Deprecated API: duration in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.iso.duration",
+        "deprecation_note": "Use `z.iso.duration()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L169"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodCUID": {
+      "display": "Deprecated API: ZodCUID in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L228"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_safe": {
+      "display": "Deprecated API: safe in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This is now identical to `.int()`. Only numbers in the safe integer range are accepted.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L339"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_step": {
+      "display": "Deprecated API: step in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": ".multipleOf",
+        "deprecation_note": "Use `.multipleOf()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L355"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_finite": {
+      "display": "Deprecated API: finite in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "In v4 and later, z.number() does not allow infinite values by default. This is a no-op.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L357"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_isInt": {
+      "display": "Deprecated API: isInt in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Check the `format` property instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L361"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_isFinite": {
+      "display": "Deprecated API: isFinite in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Number schemas no longer accept infinite values, so this always returns `true`.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L363"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_minDate": {
+      "display": "Deprecated API: minDate in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Not recommended.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L398"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_maxDate": {
+      "display": "Deprecated API: maxDate in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Not recommended.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L464"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_passthrough": {
+      "display": "Deprecated API: passthrough in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.looseObject",
+        "deprecation_note": "Use `z.looseObject()` or `.loose()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L487"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_merge": {
+      "display": "Deprecated API: merge in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use [`A.extend(B.shape)`](https://zod.dev/api?id=extend) instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L496"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_nativeEnum": {
+      "display": "Deprecated API: nativeEnum in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.enum",
+        "deprecation_note": "This API has been merged into `z.enum()`. Use `z.enum()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L544"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_removeDefault": {
+      "display": "Deprecated API: removeDefault in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": ".unwrap",
+        "deprecation_note": "Use `.unwrap()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L624"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_removeCatch": {
+      "display": "Deprecated API: removeCatch in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": ".unwrap",
+        "deprecation_note": "Use `.unwrap()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/classic/schemas.d.ts#L691"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_message": {
+      "display": "Deprecated API: message in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "error",
+        "deprecation_note": "This parameter is deprecated. Use `error` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/api.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__ZodCUIDParams": {
+      "display": "Deprecated API: $ZodCUIDParams in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/api.d.ts#L54"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__ZodCheckCUIDParams": {
+      "display": "Deprecated API: $ZodCheckCUIDParams in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/api.d.ts#L60"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__cuid": {
+      "display": "Deprecated API: _cuid in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/api.d.ts#L66"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__nativeEnum": {
+      "display": "Deprecated API: _nativeEnum in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "z.lte",
+        "deprecation_note": "Use `z.lte()` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/api.d.ts#L181"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_EmitParams": {
+      "display": "Deprecated API: EmitParams in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "toJSONSchema",
+        "deprecation_note": "Use toJSONSchema function instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/json-schema-generator.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_JSONSchemaGeneratorConstructorParams": {
+      "display": "Deprecated API: JSONSchemaGeneratorConstructorParams in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "toJSONSchema",
+        "deprecation_note": "Use toJSONSchema function instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/json-schema-generator.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_JSONSchemaGenerator": {
+      "display": "Deprecated API: JSONSchemaGenerator in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Use the `toJSONSchema` function instead for new code.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/json-schema-generator.d.ts#L15"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_process": {
+      "display": "Deprecated API: process in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Access via ctx instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/json-schema-generator.d.ts#L34"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_pattern": {
+      "display": "Deprecated API: pattern in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "with",
+        "deprecation_note": "Internal API, use with caution (not deprecated)",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_isst": {
+      "display": "Deprecated API: isst in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "with",
+        "deprecation_note": "Internal API, use with caution (not deprecated)",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L128"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__ZodCUIDDef": {
+      "display": "Deprecated API: $ZodCUIDDef in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L136"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__ZodCUIDInternals": {
+      "display": "Deprecated API: $ZodCUIDInternals in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L227"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep__ZodCUID": {
+      "display": "Deprecated API: $ZodCUID in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L234"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_values": {
+      "display": "Deprecated API: values in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "with",
+        "deprecation_note": "Internal API, use with caution (not deprecated)",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L492"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_error": {
+      "display": "Deprecated API: error in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ctx.issues",
+        "deprecation_note": "Use `ctx.issues`",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L916"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_input": {
+      "display": "Deprecated API: input in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "ctx.value",
+        "deprecation_note": "Use `ctx.value`",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/schemas.d.ts#L1060"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_createToJSONSchemaMethod": {
+      "display": "Deprecated API: createToJSONSchemaMethod in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Renamed to `processSchema`. An export alias declares no binding, so it is safe to keep.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/core/to-json-schema.d.ts#L7"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "zod_dep_ZodMiniCUID": {
+      "display": "Deprecated API: ZodMiniCUID in zod",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.6.5",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "CUID v1 is deprecated by its authors due to information leakage (timestamps embedded in the id). Use {",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/zod/v4/mini/schemas.d.ts#L62"
+      },
+      "impact_severity": "MEDIUM"
+    }
+  }
+}

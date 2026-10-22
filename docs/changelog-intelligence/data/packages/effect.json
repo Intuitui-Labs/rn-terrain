@@ -1,0 +1,264 @@
+{
+  "$schema": "../../schemas/package-features.schema.json",
+  "package": "effect",
+  "vendor": "community",
+  "category": "LIBRARY",
+  "canonical_docs": "https://www.npmjs.com/package/effect",
+  "features": {
+    "effect_dep_LegacyTitledEnum": {
+      "display": "Deprecated API: LegacyTitledEnum in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.0.2",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link TitledSingleSelectEnum} instead.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/effect/dist/ai/McpSchema.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_neighborsDirected": {
+      "display": "Deprecated API: neighborsDirected in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.0.2",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link successors} for outgoing neighbors or {@link predecessors} for incoming neighbors.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/effect/dist/Graph.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_GraphVizOptions": {
+      "display": "Deprecated API: GraphVizOptions in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.0.2",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link successors} for outgoing neighbors or {@link predecessors} for incoming neighbors.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/effect/dist/Graph.d.ts#L3580"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_fromNumber": {
+      "display": "Deprecated API: fromNumber in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use {@link unsafeFromNumber} instead.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/BigDecimal.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_secret": {
+      "display": "Deprecated API: secret in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Config.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_ProhibitedType": {
+      "display": "Deprecated API: ProhibitedType in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated API",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Effect.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_SecretTypeId": {
+      "display": "Deprecated API: SecretTypeId in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_Secret": {
+      "display": "Deprecated API: Secret in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L19"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_Proto": {
+      "display": "Deprecated API: Proto in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L26"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_isSecret": {
+      "display": "Deprecated API: isSecret in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L40"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_make": {
+      "display": "Deprecated API: make in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L46"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_fromIterable": {
+      "display": "Deprecated API: fromIterable in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L52"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_fromString": {
+      "display": "Deprecated API: fromString in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L58"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_value": {
+      "display": "Deprecated API: value in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L64"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_unsafeWipe": {
+      "display": "Deprecated API: unsafeWipe in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Secret.d.ts#L70"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_DynamicTuple": {
+      "display": "Deprecated API: DynamicTuple in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Types.TupleOf",
+        "deprecation_note": "use Types.TupleOf instead",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Stream.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "effect_dep_DynamicTupleOf": {
+      "display": "Deprecated API: DynamicTupleOf in effect",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "3.21.0",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Types.TupleOf",
+        "deprecation_note": "use Types.TupleOf instead",
+        "substrate_declaration": "node_modules/.pnpm/effect@3.21.0/node_modules/effect/dist/dts/Stream.d.ts#L143"
+      },
+      "impact_severity": "MEDIUM"
+    }
+  }
+}

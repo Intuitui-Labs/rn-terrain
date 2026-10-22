@@ -132,6 +132,651 @@
         "benefit": "Renders HTML on each incoming HTTP request instead of static export"
       },
       "impact_severity": "HIGH"
+    },
+    "expo_router_dep_primary_text_dark": {
+      "display": "Deprecated API: primary_text_dark in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_primary_text_dark_nodisable": {
+      "display": "Deprecated API: primary_text_dark_nodisable in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1214"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_primary_text_light": {
+      "display": "Deprecated API: primary_text_light in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1221"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_primary_text_light_nodisable": {
+      "display": "Deprecated API: primary_text_light_nodisable in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1228"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_secondary_text_dark": {
+      "display": "Deprecated API: secondary_text_dark in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1235"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_secondary_text_dark_nodisable": {
+      "display": "Deprecated API: secondary_text_dark_nodisable in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1242"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_secondary_text_light": {
+      "display": "Deprecated API: secondary_text_light in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1249"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_secondary_text_light_nodisable": {
+      "display": "Deprecated API: secondary_text_light_nodisable in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1256"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_tertiary_text_dark": {
+      "display": "Deprecated API: tertiary_text_dark in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1263"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_tertiary_text_light": {
+      "display": "Deprecated API: tertiary_text_light in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in Android SDK 28",
+        "substrate_declaration": "node_modules/expo-router/build/color/android.color.types.d.ts#L1270"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_useRootNavigation": {
+      "display": "Deprecated API: useRootNavigation in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use [`useNavigationContainerRef`](#usenavigationcontainerref) instead, which returns a React `ref`.",
+        "substrate_declaration": "node_modules/expo-router/build/hooks/useRootNavigation.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_StackScreenTitleProps": {
+      "display": "Deprecated API: StackScreenTitleProps in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "StackTitleProps",
+        "deprecation_note": "Use `StackTitleProps` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/layouts/stack-utils/screen/StackScreenTitle.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_StackScreenTitle": {
+      "display": "Deprecated API: StackScreenTitle in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Stack.Title",
+        "deprecation_note": "Use `Stack.Title` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/layouts/stack-utils/screen/StackScreenTitle.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_appendStackScreenTitlePropsToOptions": {
+      "display": "Deprecated API: appendStackScreenTitlePropsToOptions in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "appendStackTitlePropsToOptions",
+        "deprecation_note": "Use `appendStackTitlePropsToOptions` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/layouts/stack-utils/screen/StackScreenTitle.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_getId": {
+      "display": "Deprecated API: getId in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "dangerouslySingular",
+        "deprecation_note": "Use `dangerouslySingular` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/layouts/stack-utils/StackScreen.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_Title": {
+      "display": "Deprecated API: Title in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Stack.Title",
+        "deprecation_note": "Use `Stack.Title` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/layouts/stack-utils/StackScreen.d.ts#L39"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_withLayoutContext": {
+      "display": "Deprecated API: withLayoutContext in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "integrateWithRouter",
+        "deprecation_note": "Use `integrateWithRouter` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/layouts/withLayoutContext.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_title": {
+      "display": "Deprecated API: title in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "children",
+        "deprecation_note": "Use `children` prop instead.",
+        "substrate_declaration": "node_modules/expo-router/build/link/elements.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_displayAsPalette": {
+      "display": "Deprecated API: displayAsPalette in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "palette",
+        "deprecation_note": "Use `palette` prop instead.",
+        "substrate_declaration": "node_modules/expo-router/build/link/elements.d.ts#L85"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_displayInline": {
+      "display": "Deprecated API: displayInline in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "inline",
+        "deprecation_note": "Use `inline` prop instead.",
+        "substrate_declaration": "node_modules/expo-router/build/link/elements.d.ts#L151"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_freezeOnBlur": {
+      "display": "Deprecated API: freezeOnBlur in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This option has no effect in Expo Router.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/bottom-tabs/types.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_createNavigatorFactory": {
+      "display": "Deprecated API: createNavigatorFactory in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "This function may be replaced in the future version of expo-router.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/core/createNavigatorFactory.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_Group": {
+      "display": "Deprecated API: Group in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/core/Group.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_getDrawerStatusFromState": {
+      "display": "Deprecated API: getDrawerStatusFromState in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "useDrawerStatus",
+        "deprecation_note": "Use `useDrawerStatus` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/drawer/utils/getDrawerStatusFromState.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_Assets": {
+      "display": "Deprecated API: Assets in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Copy the component into your codebase to keep using it. Will be removed in a future SDK. /",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/elements/index.d.ts#L1"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_LocaleDirection": {
+      "display": "Deprecated API: LocaleDirection in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "the",
+        "deprecation_note": "Use the `I18nManager` API from `react-native` to read locale direction. Will be removed in a future SDK.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native/types.d.ts#L32"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_ServerContainerRef": {
+      "display": "Deprecated API: ServerContainerRef in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Will be removed in a future SDK.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native/types.d.ts#L38"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_NativeStackHeaderLeftProps": {
+      "display": "Deprecated API: NativeStackHeaderLeftProps in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "NativeStackHeaderBackProps",
+        "deprecation_note": "Use `NativeStackHeaderBackProps` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L7"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_NativeStackHeaderRightProps": {
+      "display": "Deprecated API: NativeStackHeaderRightProps in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "NativeStackHeaderItemProps",
+        "deprecation_note": "Use `NativeStackHeaderItemProps` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L127"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_headerBackImageSource": {
+      "display": "Deprecated API: headerBackImageSource in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "headerBackIcon",
+        "deprecation_note": "Use `headerBackIcon` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L132"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_headerLargeTitle": {
+      "display": "Deprecated API: headerLargeTitle in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "headerLargeTitleEnabled",
+        "deprecation_note": "Use `headerLargeTitleEnabled` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L197"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_navigationBarColor": {
+      "display": "Deprecated API: navigationBarColor in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "For all apps targeting Android SDK 35 or above edge-to-edge is enabled by default. This prop is subject to removal in the future. See: https://developer.android.com/about/versions/15/behavior-changes-15#ux.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L230"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_navigationBarTranslucent": {
+      "display": "Deprecated API: navigationBarTranslucent in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "For all apps targeting Android SDK 35 or above edge-to-edge is enabled by default. This prop is subject to removal in the future. See: https://developer.android.com/about/versions/15/behavior-changes-15#ux.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L449"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_statusBarBackgroundColor": {
+      "display": "Deprecated API: statusBarBackgroundColor in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "For all apps targeting Android SDK 35 or above edge-to-edge is enabled by default. This prop is subject to removal in the future. See: https://developer.android.com/about/versions/15/behavior-changes-15#ux.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L459"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_statusBarTranslucent": {
+      "display": "Deprecated API: statusBarTranslucent in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "For all apps targeting Android SDK 35 or above edge-to-edge is enabled by default. This prop is subject to removal in the future. See: https://developer.android.com/about/versions/15/behavior-changes-15#ux.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L487"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_fullScreenGestureShadowEnabled": {
+      "display": "Deprecated API: fullScreenGestureShadowEnabled in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "since iOS 26.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/types.d.ts#L518"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_enableLegacyHeaderAppearance": {
+      "display": "Deprecated API: enableLegacyHeaderAppearance in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "In a future release, the native iOS header appearance becomes the only behavior and this function will be removed.",
+        "substrate_declaration": "node_modules/expo-router/build/react-navigation/native-stack/views/headerAppearance.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_unstable_createStandardRouterNavigator": {
+      "display": "Deprecated API: unstable_createStandardRouterNavigator in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "createStandardRouterNavigator",
+        "deprecation_note": "Use `createStandardRouterNavigator` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/standard-navigation/index.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_unstable_integrateWithRouter": {
+      "display": "Deprecated API: unstable_integrateWithRouter in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "integrateWithRouter",
+        "deprecation_note": "Use `integrateWithRouter` instead.",
+        "substrate_declaration": "node_modules/expo-router/build/standard-navigation/index.d.ts#L55"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_unstable_useServerMiddleware": {
+      "display": "Deprecated API: unstable_useServerMiddleware in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/expo-router/plugin/build/withRouter.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_unstable_useServerDataLoaders": {
+      "display": "Deprecated API: unstable_useServerDataLoaders in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/expo-router/plugin/build/withRouter.d.ts#L135"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_unstable_useServerRendering": {
+      "display": "Deprecated API: unstable_useServerRendering in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "node_modules/expo-router/plugin/build/withRouter.d.ts#L140"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "expo_router_dep_unstable_headers": {
+      "display": "Deprecated API: unstable_headers in expo-router",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.22",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "requestHeaders",
+        "deprecation_note": "Use `requestHeaders` from `expo-server` instead",
+        "substrate_declaration": "node_modules/expo-router/rsc/headers.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

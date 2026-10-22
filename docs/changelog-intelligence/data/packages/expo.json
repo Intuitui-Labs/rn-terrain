@@ -73,6 +73,21 @@
         "benefit": "Zero-overhead native UI controls (Buttons, Switches, Sliders) directly binding SwiftUI and Jetpack Compose"
       },
       "impact_severity": "OPPORTUNITY"
+    },
+    "expo_dep_disableErrorHandling": {
+      "display": "Deprecated API: disableErrorHandling in expo",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "58.0.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Will be removed in the future.",
+        "substrate_declaration": "node_modules/expo/build/errors/ExpoErrorManager.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

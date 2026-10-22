@@ -57,6 +57,981 @@
         "benefit": "Type-safe request-scoped RLS client with withRequiredClaims() and withSupabaseClient()"
       },
       "impact_severity": "OPPORTUNITY"
+    },
+    "hono_dep_getConnInfo": {
+      "display": "Deprecated API: getConnInfo in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/conninfo.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_LambdaEvent": {
+      "display": "Deprecated API: LambdaEvent in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_LatticeProxyEventV2": {
+      "display": "Deprecated API: LatticeProxyEventV2 in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_APIGatewayProxyEventV2": {
+      "display": "Deprecated API: APIGatewayProxyEventV2 in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L22"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_APIGatewayProxyEvent": {
+      "display": "Deprecated API: APIGatewayProxyEvent in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L46"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ALBProxyEvent": {
+      "display": "Deprecated API: ALBProxyEvent in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L68"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_APIGatewayProxyResult": {
+      "display": "Deprecated API: APIGatewayProxyResult in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L92"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_streamHandle": {
+      "display": "Deprecated API: streamHandle in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L102"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_handle": {
+      "display": "Deprecated API: handle in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L109"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_EventV2Processor": {
+      "display": "Deprecated API: EventV2Processor in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead. /",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L153"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_EventV1Processor": {
+      "display": "Deprecated API: EventV1Processor in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L180"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ALBProcessor": {
+      "display": "Deprecated API: ALBProcessor in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L191"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_LatticeV2Processor": {
+      "display": "Deprecated API: LatticeV2Processor in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L202"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_getProcessor": {
+      "display": "Deprecated API: getProcessor in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L213"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_defaultIsContentTypeBinary": {
+      "display": "Deprecated API: defaultIsContentTypeBinary in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L217"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_isContentEncodingBinary": {
+      "display": "Deprecated API: isContentEncodingBinary in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/handler.d.ts#L225"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_CognitoIdentity": {
+      "display": "Deprecated API: CognitoIdentity in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ClientContext": {
+      "display": "Deprecated API: ClientContext in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ClientContextClient": {
+      "display": "Deprecated API: ClientContextClient in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L17"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ClientContextEnv": {
+      "display": "Deprecated API: ClientContextEnv in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L27"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_LambdaContext": {
+      "display": "Deprecated API: LambdaContext in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L37"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_Handler": {
+      "display": "Deprecated API: Handler in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L56"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ApiGatewayRequestContext": {
+      "display": "Deprecated API: ApiGatewayRequestContext in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L85"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ApiGatewayRequestContextV2": {
+      "display": "Deprecated API: ApiGatewayRequestContextV2 in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L123"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ALBRequestContext": {
+      "display": "Deprecated API: ALBRequestContext in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L152"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_LatticeRequestContextV2": {
+      "display": "Deprecated API: LatticeRequestContextV2 in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/aws-lambda` will be removed in v5. Install `@hono/aws-lambda` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/aws-lambda/types.d.ts#L160"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_serveStatic": {
+      "display": "Deprecated API: serveStatic in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/serve-static.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_getBunServer": {
+      "display": "Deprecated API: getBunServer in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/server.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_bunFileSystemModule": {
+      "display": "Deprecated API: bunFileSystemModule in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/ssg.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_toSSG": {
+      "display": "Deprecated API: toSSG in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/ssg.d.ts#L10"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_BunServerWebSocket": {
+      "display": "Deprecated API: BunServerWebSocket in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_BunWebSocketHandler": {
+      "display": "Deprecated API: BunWebSocketHandler in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L13"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_BunWebSocketData": {
+      "display": "Deprecated API: BunWebSocketData in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L27"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_createWSContext": {
+      "display": "Deprecated API: createWSContext in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L35"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_upgradeWebSocket": {
+      "display": "Deprecated API: upgradeWebSocket in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L40"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_websocket": {
+      "display": "Deprecated API: websocket in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/bun` will be removed in v5. Install `@hono/bun` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L44"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_createBunWebSocket": {
+      "display": "Deprecated API: createBunWebSocket in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Import `upgradeWebSocket` and `websocket` directly from `hono/bun` instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/bun/websocket.d.ts#L48"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_EventContext": {
+      "display": "Deprecated API: EventContext in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "hono",
+        "deprecation_note": "`hono/cloudflare-pages` will be removed in v5. Cloudflare recommends Workers with static assets; use `hono` on Workers instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/cloudflare-pages/handler.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_handleMiddleware": {
+      "display": "Deprecated API: handleMiddleware in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "hono",
+        "deprecation_note": "`hono/cloudflare-pages` will be removed in v5. Cloudflare recommends Workers with static assets; use `hono` on Workers instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/cloudflare-pages/handler.d.ts#L28"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_ServeStaticOptions": {
+      "display": "Deprecated API: ServeStaticOptions in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/cloudflare-workers` will be removed in v5. Install `@hono/cloudflare-workers` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/cloudflare-workers/serve-static.d.ts#L4"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_KVAssetOptions": {
+      "display": "Deprecated API: KVAssetOptions in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/cloudflare-workers` will be removed in v5. Install `@hono/cloudflare-workers` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/cloudflare-workers/utils.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_getContentFromKVAsset": {
+      "display": "Deprecated API: getContentFromKVAsset in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/cloudflare-workers` will be removed in v5. Install `@hono/cloudflare-workers` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/cloudflare-workers/utils.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_denoFileSystemModule": {
+      "display": "Deprecated API: denoFileSystemModule in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/deno` will be removed in v5. Install `@hono/deno` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/deno/ssg.d.ts#L3"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_CloudFrontRequest": {
+      "display": "Deprecated API: CloudFrontRequest in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L34"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_CloudFrontResponse": {
+      "display": "Deprecated API: CloudFrontResponse in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L51"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_CloudFrontConfig": {
+      "display": "Deprecated API: CloudFrontConfig in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L59"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_CloudFrontEdgeEvent": {
+      "display": "Deprecated API: CloudFrontEdgeEvent in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L75"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_Callback": {
+      "display": "Deprecated API: Callback in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L82"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_createBody": {
+      "display": "Deprecated API: createBody in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L104"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_isContentTypeBinary": {
+      "display": "Deprecated API: isContentTypeBinary in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/lambda-edge` will be removed in v5. Install `@hono/lambda-edge` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/lambda-edge/handler.d.ts#L108"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_HandleOptions": {
+      "display": "Deprecated API: HandleOptions in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/service-worker` will be removed in v5. Install `@hono/service-worker` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/service-worker/handler.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_FetchEvent": {
+      "display": "Deprecated API: FetchEvent in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "`hono/service-worker` will be removed in v5. Install `@hono/service-worker` and import from there instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/adapter/service-worker/types.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_SSG_DISABLED_RESPONSE": {
+      "display": "Deprecated API: SSG_DISABLED_RESPONSE in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/helper/ssg/middleware.d.ts#L6"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_beforeRequestHook": {
+      "display": "Deprecated API: beforeRequestHook in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "plugins",
+        "deprecation_note": "Use plugins[].beforeRequestHook instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/helper/ssg/ssg.d.ts#L5"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_afterResponseHook": {
+      "display": "Deprecated API: afterResponseHook in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "plugins",
+        "deprecation_note": "Use plugins[].afterResponseHook instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/helper/ssg/ssg.d.ts#L44"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_afterGenerateHook": {
+      "display": "Deprecated API: afterGenerateHook in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "plugins",
+        "deprecation_note": "Use plugins[].afterGenerateHook instead.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/helper/ssg/ssg.d.ts#L48"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_mount": {
+      "display": "Deprecated API: mount in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Use `mount()` from `hono/mount` instead. `.mount()` will be removed in v5.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/hono-base.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_fire": {
+      "display": "Deprecated API: fire in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/hono-base.d.ts#L175"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_noAuthenticationHeaderMessage": {
+      "display": "Deprecated API: noAuthenticationHeaderMessage in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "noAuthenticationHeader.message",
+        "deprecation_note": "Use noAuthenticationHeader.message instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/middleware/bearer-auth/index.d.ts#L15"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_invalidAuthenticationHeaderMessage": {
+      "display": "Deprecated API: invalidAuthenticationHeaderMessage in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "invalidAuthenticationHeader.message",
+        "deprecation_note": "Use invalidAuthenticationHeader.message instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/middleware/bearer-auth/index.d.ts#L20"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_invalidTokenMessage": {
+      "display": "Deprecated API: invalidTokenMessage in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "invalidToken.message",
+        "deprecation_note": "Use invalidToken.message instead",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/middleware/bearer-auth/index.d.ts#L25"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_pathResolve": {
+      "display": "Deprecated API: pathResolve in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Currently, `pathResolve` is no longer used.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/middleware/serve-static/index.d.ts#L8"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_cloneRawRequest": {
+      "display": "Deprecated API: cloneRawRequest in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/request.d.ts#L18"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_UnOfficalStatusCode": {
+      "display": "Deprecated API: UnOfficalStatusCode in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/utils/http-status.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "hono_dep_getQueryStrings": {
+      "display": "Deprecated API: getQueryStrings in hono",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "4.13.13",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/sanctuary-api/node_modules/hono/dist/types/utils/url.d.ts#L2"
+      },
+      "impact_severity": "MEDIUM"
     }
   }
 }

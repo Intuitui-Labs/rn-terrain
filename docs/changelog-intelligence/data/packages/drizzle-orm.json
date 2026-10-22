@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schemas/package-features.schema.json",
+  "package": "drizzle-orm",
+  "vendor": "community",
+  "category": "LIBRARY",
+  "canonical_docs": "https://www.npmjs.com/package/drizzle-orm",
+  "features": {
+    "drizzle_orm_dep_primaryKey": {
+      "display": "Deprecated API: primaryKey in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated API",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/gel-core/primary-keys.d.ts#L12"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_where": {
+      "display": "Deprecated API: where in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "either",
+        "deprecation_note": "use either `targetWhere` or `setWhere`",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/gel-core/query-builders/insert.d.ts#L61"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_isMySqlSchema": {
+      "display": "Deprecated API: isMySqlSchema in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "instanceof",
+        "deprecation_note": "- use `instanceof MySqlSchema`",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/mysql-core/schema.d.ts#L11"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_isSingleStoreSchema": {
+      "display": "Deprecated API: isSingleStoreSchema in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "instanceof",
+        "deprecation_note": "- use `instanceof SingleStoreSchema`",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/singlestore-core/schema.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_as": {
+      "display": "Deprecated API: as in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "Deprecated in upstream TypeScript declarations.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sql/sql.d.ts#L9"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_name": {
+      "display": "Deprecated API: name in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "sql.identifier",
+        "deprecation_note": "Use `sql.identifier` instead.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sql/sql.d.ts#L87"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_param": {
+      "display": "Deprecated API: param in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "sql.param",
+        "deprecation_note": "Use `sql.param` instead.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sql/sql.d.ts#L123"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_fromList": {
+      "display": "Deprecated API: fromList in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "sql.join",
+        "deprecation_note": "- use `sql.join()`",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sql/sql.d.ts#L138"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_placeholder": {
+      "display": "Deprecated API: placeholder in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "sql.placeholder",
+        "deprecation_note": "Use `sql.placeholder` instead.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sql/sql.d.ts#L147"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_defaultNow": {
+      "display": "Deprecated API: defaultNow in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "default",
+        "deprecation_note": "Use `default()` with your own expression instead.",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sqlite-core/columns/integer.d.ts#L59"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_foreignKey": {
+      "display": "Deprecated API: foreignKey in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "Consult package documentation for modern alternative",
+        "deprecation_note": "please use `foreignKey({ columns: [], foreignColumns: [] })` syntax without callback",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/sqlite-core/foreign-keys.d.ts#L42"
+      },
+      "impact_severity": "MEDIUM"
+    },
+    "drizzle_orm_dep_InferModel": {
+      "display": "Deprecated API: InferModel in drizzle-orm",
+      "transition_milestones": {
+        "experimental": null,
+        "added": null,
+        "deprecated": "0.45.4",
+        "removed": null
+      },
+      "rules": {
+        "replacement": "one",
+        "deprecation_note": "Use one of the alternatives: {@link InferSelectModel} / {@link InferInsertModel}, or `table.$inferSelect` / `table.$inferInsert`",
+        "substrate_declaration": "apps/gurudevi-mobile/node_modules/drizzle-orm/table.d.ts#L31"
+      },
+      "impact_severity": "MEDIUM"
+    }
+  }
+}
