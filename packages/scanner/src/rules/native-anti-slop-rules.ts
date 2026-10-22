@@ -45,20 +45,25 @@ export class NativeAntiSlopEngine {
     const lines = sourceCode.split(/\r?\n/);
 
     // 1. RAW_EFFECT_FETCH (error)
-    const rawEffectRegex = /useEffect\s*\(\s*(?:async\s*)?\(\)\s*=>\s*\{[\s\S]*?(?:fetch\(|axios\.|supabase\.from|client\.query\()/m;
-    if (rawEffectRegex.test(sourceCode)) {
-      const lineIdx = lines.findIndex((l) => /useEffect\s*\(/.test(l));
-      findings.push({
-        ruleId: 'RAW_EFFECT_FETCH',
-        severity: 'error',
-        title: 'Raw Data-Fetching in useEffect',
-        message: 'Raw data-fetching inside useEffect detected. Use TanStack Query (useQuery) or PowerSync useLiveQuery.',
-        filePath,
-        line: lineIdx >= 0 ? lineIdx + 1 : 1,
-        column: 1,
-        snippet: lines[lineIdx >= 0 ? lineIdx : 0] || 'useEffect(...)',
-        remediationAdvice: 'Migrate to useQuery() from @tanstack/react-query or useLiveQuery() from @powersync/react.',
-      });
+    // Precise block matching: match useEffect block specifically containing data fetch
+    const effectBlockRegex = /useEffect\s*\(\s*(?:async\s*)?\(\)\s*=>\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g;
+    let effectMatch: RegExpExecArray | null;
+    while ((effectMatch = effectBlockRegex.exec(sourceCode)) !== null) {
+      const blockBody = effectMatch[1] ?? '';
+      if (/(?:fetch\(|axios\.|supabase\.from|client\.query\()/.test(blockBody)) {
+        const lineIdx = sourceCode.slice(0, effectMatch.index).split(/\r?\n/).length;
+        findings.push({
+          ruleId: 'RAW_EFFECT_FETCH',
+          severity: 'error',
+          title: 'Raw Data-Fetching in useEffect',
+          message: 'Raw data-fetching inside useEffect detected. Use TanStack Query (useQuery) or PowerSync useLiveQuery.',
+          filePath,
+          line: lineIdx,
+          column: 1,
+          snippet: lines[lineIdx - 1] || 'useEffect(...)',
+          remediationAdvice: 'Migrate to useQuery() from @tanstack/react-query or useLiveQuery() from @powersync/react.',
+        });
+      }
     }
 
     // 2. EXPO_PUBLIC_SECRET_LEAK (error)
@@ -85,18 +90,20 @@ export class NativeAntiSlopEngine {
     }
 
     // 3. UNVIRTUALIZED_COLLECTION (error)
-    const unvirtualizedRegex = /<ScrollView[^>]*>[\s\S]*?\{[a-zA-Z0-9_?.()]+\.map\(/m;
+    // Match unvirtualized collection rendering (dynamic domain arrays mapped inside vertical ScrollView)
+    // Ignore horizontal toolbars (<ScrollView horizontal), static tuples, option sets, or component wrappers
+    const unvirtualizedRegex = /<ScrollView(?![^>]*\bhorizontal\b)[^>]*>[\s\S]*?\{(?:data|items|surveys|historyItems|users|entities|results|records|submissions|rows|columns|products|cards|list)\.map\(/m;
     if (unvirtualizedRegex.test(sourceCode)) {
-      const lineIdx = lines.findIndex((l) => /<ScrollView/.test(l));
+      const mapLineIdx = lines.findIndex((l) => /\{(?:data|items|surveys|historyItems|users|entities|results|records|submissions|rows|columns|products|cards|list)\.map\(/.test(l));
       findings.push({
         ruleId: 'UNVIRTUALIZED_COLLECTION',
         severity: 'error',
         title: 'Non-Virtualized Collection in ScrollView',
         message: 'Non-virtualized collection (.map) inside ScrollView detected. Degrades memory and frame rate on mobile.',
         filePath,
-        line: lineIdx >= 0 ? lineIdx + 1 : 1,
+        line: mapLineIdx >= 0 ? mapLineIdx + 1 : 1,
         column: 1,
-        snippet: lines[lineIdx >= 0 ? lineIdx : 0] || '<ScrollView>',
+        snippet: lines[mapLineIdx >= 0 ? mapLineIdx : 0] || '<ScrollView>',
         remediationAdvice: 'Replace ScrollView + .map with FlashList (@shopify/flash-list) or LegendList.',
       });
     }
