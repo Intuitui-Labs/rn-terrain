@@ -616,7 +616,17 @@ export function registerDoctorCommands(cli: CAC): void {
         if (slopErrors === 0 && slopWarnings === 0) {
           console.log(`  ${chalk.green('✓')} Zero anti-slop violations (raw useEffect fetch, secret leaks, unvirtualized lists) across ${antiSlopExecution.complexity.filesMatched} files.`);
         } else {
-          console.log(`  ${chalk.yellow('⚠️')} Detected ${chalk.red.bold(`${slopErrors} errors`)}, ${chalk.yellow.bold(`${slopWarnings} warnings`)} in agentic mobile anti-slop rules.`);
+          console.log(`  ${chalk.yellow('⚠️')} Detected ${chalk.red.bold(`${slopErrors} errors`)}, ${chalk.yellow.bold(`${slopWarnings} warnings`)} in agentic mobile anti-slop rules:`);
+          for (const findings of antiSlopExecution.results) {
+            if (Array.isArray(findings)) {
+              for (const f of findings) {
+                console.log(`     • ${f.severity === 'error' ? chalk.red('❌') : chalk.yellow('⚠️')} ${chalk.bold(f.ruleId)} at ${chalk.cyan(f.filePath)}:${f.line} - ${f.message}`);
+                if (f.remediationAdvice) {
+                  console.log(chalk.dim(`       💡 ${f.remediationAdvice}`));
+                }
+              }
+            }
+          }
         }
         console.log('');
 

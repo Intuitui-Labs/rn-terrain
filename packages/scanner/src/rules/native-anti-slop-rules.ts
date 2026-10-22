@@ -18,6 +18,7 @@ export interface AntiSlopFinding {
   severity: 'error' | 'warning';
   title: string;
   message: string;
+  filePath?: string;
   line: number;
   column: number;
   snippet: string;
@@ -52,6 +53,7 @@ export class NativeAntiSlopEngine {
         severity: 'error',
         title: 'Raw Data-Fetching in useEffect',
         message: 'Raw data-fetching inside useEffect detected. Use TanStack Query (useQuery) or PowerSync useLiveQuery.',
+        filePath,
         line: lineIdx >= 0 ? lineIdx + 1 : 1,
         column: 1,
         snippet: lines[lineIdx >= 0 ? lineIdx : 0] || 'useEffect(...)',
@@ -73,6 +75,7 @@ export class NativeAntiSlopEngine {
           severity: 'error',
           title: 'Potential Secret Leaked in Client Environment Variable',
           message: `Variable ${keyName} appears to contain a secret token/key. Client bundles expose all EXPO_PUBLIC_* variables.`,
+          filePath,
           line: lineIdx,
           column: 1,
           snippet: keyName,
@@ -90,6 +93,7 @@ export class NativeAntiSlopEngine {
         severity: 'error',
         title: 'Non-Virtualized Collection in ScrollView',
         message: 'Non-virtualized collection (.map) inside ScrollView detected. Degrades memory and frame rate on mobile.',
+        filePath,
         line: lineIdx >= 0 ? lineIdx + 1 : 1,
         column: 1,
         snippet: lines[lineIdx >= 0 ? lineIdx : 0] || '<ScrollView>',
@@ -107,6 +111,7 @@ export class NativeAntiSlopEngine {
         severity: 'error',
         title: 'Severed Reanimated Worklet Import',
         message: 'Worklet primitives must be imported from `react-native-worklets`, NEVER from `react-native-reanimated`.',
+        filePath,
         line: lineIdx >= 0 ? lineIdx + 1 : 1,
         column: 1,
         snippet: workletMatch[0],
@@ -123,6 +128,7 @@ export class NativeAntiSlopEngine {
         severity: 'warning',
         title: 'Deprecated forwardRef in React 19',
         message: 'React 19 passes `ref` directly as a standard component prop. forwardRef is deprecated.',
+        filePath,
         line: lineIdx >= 0 ? lineIdx + 1 : 1,
         column: 1,
         snippet: lines[lineIdx >= 0 ? lineIdx : 0] || 'forwardRef(...)',
