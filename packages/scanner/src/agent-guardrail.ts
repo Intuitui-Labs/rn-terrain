@@ -10,6 +10,8 @@ import { TreeSitterCodeMatcher, type PatternFinding } from './tree-sitter-matche
 import { HermesBytecodeVerifier } from './hermes-bytecode-verifier.js';
 import { HoneypotEngine } from './honeypot-engine.js';
 import { YogaLayoutProver } from './yoga-layout-prover.js';
+import { NativeAntiSlopEngine } from './rules/native-anti-slop-rules.js';
+import { ScopedAstParser } from './ast-scoped-parser.js';
 
 export interface GuardrailCheckOptions {
   packageName: string;
@@ -72,6 +74,36 @@ export class AgentGuardrail {
     );
     const deprecatedWarnings = findings.filter((f) => f.severity === 'DEPRECATED');
 
+    // Run Scoped AST Invariant Visitor for 100% parity with .agents/gate.mjs
+    try {
+      const parser = new ScopedAstParser();
+      const astViolations = parser.parseAndScan(options.codeSnippet, { filePath });
+      for (const v of astViolations) {
+        const isHard = v.severity !== 'soft';
+        const finding: PatternFinding = {
+          ruleId: v.ruleId,
+          package: v.package,
+          severity: isHard ? 'UNSUPPORTED_REMOVED' : 'DEPRECATED',
+          filePath,
+          line: v.line,
+          column: v.column,
+          matchedText: v.symbol,
+          symbol: v.symbol,
+          replacement: v.replacement,
+          message: v.message,
+        };
+        if (isHard) {
+          if (!severedViolations.some((f) => f.ruleId === v.ruleId && f.line === v.line)) {
+            severedViolations.push(finding);
+          }
+        } else {
+          if (!deprecatedWarnings.some((f) => f.ruleId === v.ruleId && f.line === v.line)) {
+            deprecatedWarnings.push(finding);
+          }
+        }
+      }
+    } catch {}
+
     // Check Yoga Layout Prover for warnings/errors
     const yogaProver = new YogaLayoutProver();
     const layoutReport = yogaProver.diagnoseLayout(options.codeSnippet, filePath);
@@ -113,6 +145,50 @@ export class AgentGuardrail {
         replacement: lw.remediation,
         line: lw.line ?? 1,
         column: 1,
+      });
+    }
+
+    // Check Native Anti-Slop Engine
+    const antiSlopEngine = new NativeAntiSlopEngine();
+    const antiSlopFindings = antiSlopEngine.diagnoseSource(options.codeSnippet, filePath);
+    const hardAntiSlop = antiSlopFindings.filter((f) => f.severity === 'error');
+    if (hardAntiSlop.length > 0) {
+      const details = hardAntiSlop
+        .map((f) => `- [${f.ruleId}] ${f.title}: ${f.message}\n  Remediation: ${f.remediationAdvice}`)
+        .join('\n');
+      return {
+        allowed: false,
+        status: 'BLOCKED_SEVERED_API',
+        severedViolations: hardAntiSlop.map((f) => ({
+          ruleId: f.ruleId,
+          package: 'react-native',
+          symbol: f.ruleId,
+          severity: 'UNSUPPORTED_REMOVED',
+          filePath,
+          message: f.message,
+          matchedText: f.snippet,
+          replacement: f.remediationAdvice,
+          line: f.line,
+          column: f.column,
+        })),
+        deprecatedWarnings,
+        remediationPrompt: `[RN-TERRAIN MOBILE ANTI-SLOP INTERCEPTION]\nYour proposed code violates mobile architectural invariants:\n${details}`,
+        latencyMs: Math.round(performance.now() - startTime),
+      };
+    }
+
+    for (const sw of antiSlopFindings.filter((f) => f.severity === 'warning')) {
+      deprecatedWarnings.push({
+        ruleId: sw.ruleId,
+        package: 'react-native',
+        symbol: sw.ruleId,
+        severity: 'DEPRECATED',
+        filePath,
+        message: sw.message,
+        matchedText: sw.snippet,
+        replacement: sw.remediationAdvice,
+        line: sw.line,
+        column: sw.column,
       });
     }
 

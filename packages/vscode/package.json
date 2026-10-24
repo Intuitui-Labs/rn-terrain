@@ -12,6 +12,14 @@
     "Linters",
     "Other"
   ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:json",
+    "workspaceContains:**/package.json"
+  ],
   "main": "./dist/extension.js",
   "scripts": {
     "vscode:prepublish": "pnpm run compile",

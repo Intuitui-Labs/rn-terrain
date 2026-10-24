@@ -8,6 +8,8 @@ Welcome to the documentation vault for `RN Terrain`. This file serves as the ent
 
 | Date | Document | Category | Status | Summary |
 | :--- | :--- | :--- | :--- | :--- |
+| **2026-10-24** | [Spec 04: Capability Differential & Substrate Hierarchy](./capabilities/04-feature-expansion-and-api-compass.md#capability-47-dependency-capability--utilization-differential-engine-compassutilization_differential) | Capabilities Spec | `active` | Bidirectional AST differential analysis (`caps-diff`), 7-tier substrate topology (`hierarchy`), and dynamic Agent Guidance Dossier. |
+| **2026-10-24** | [Master Living Capabilities Matrix](./capabilities/README.md) | Living Architecture | `active` | Expanded to 41 Grounded Capabilities across 8 moments with zero-hardcoding physical affordances. |
 | **2026-09-26** | [Chronology: react-native-reanimated](./changelog-intelligence/chronology/react-native-reanimated.md) | Audit Ledger | `active` | Reverse-chronological forensic ledger: 4.7.0 ➔ 3.16.0 (93 versions, 16 Chronos signals). |
 | **2026-09-26** | [Chronology: react-native-gesture-handler](./changelog-intelligence/chronology/react-native-gesture-handler.md) | Audit Ledger | `active` | Reverse-chronological ledger: 3.3.0 ➔ 2.0.0 (76 versions, 11 Chronos signals). |
 | **2026-09-26** | [Chronology: expo](./changelog-intelligence/chronology/expo.md) | Audit Ledger | `active` | Reverse-chronological ledger: 57.0.24 ➔ 56.0.0 (48 versions, SDK bundledNativeModules per patch). |
@@ -34,6 +36,17 @@ Welcome to the documentation vault for `RN Terrain`. This file serves as the ent
 ---
 
 ## 📁 Document Categories
+
+### ⚡ Living Capabilities & Use-Case Architecture
+* [Master Living Capabilities Matrix](./capabilities/README.md) - Exhaustive developer lifecycle catalog of all capabilities, use cases, anti-use cases, and persona contracts across RN Terrain.
+  * [01: Day-0 Discovery, Workspace Profiling & Stepping Stone](./capabilities/01-day-zero-discovery-and-triage.md)
+  * [02: Pre-Flight Grounding, Invariant Gates & Agent Shielding](./capabilities/02-pre-flight-and-agent-shielding.md)
+  * [03: Mystery Crash Forensics, C++ ABI Hazards & Runtime Traps](./capabilities/03-mystery-crash-and-abi-traps.md)
+  * [04: Feature Expansion, Capability Resolution & API Compass](./capabilities/04-feature-expansion-and-api-compass.md)
+  * [05: Dependency Evolution, Smart Upgrades & Codemods](./capabilities/05-dependency-upgrades-and-evolution.md)
+  * [06: Seam Collisions & Cross-Library Interaction Friction](./capabilities/06-seam-collisions-and-cross-library-friction.md)
+  * [07: Pre-Commit Quality Gates, Sovereign Tooling & CI Verification](./capabilities/07-pre-commit-and-ci-quality-gates.md)
+  * [08: Ecosystem Radar, OpenEval Intelligence & Swarm Antibodies](./capabilities/08-ecosystem-radar-and-swarm-intelligence.md)
 
 ### 🧭 Conceptual Frameworks
 * [OpenEval+ Framework](./concepts/openeval-plus-framework.md) - Reusable framework for transparent, contextual, living evaluation.

@@ -3,6 +3,8 @@
  * Package Audit, Scan, Jump, Policy Gate, OpenEval, and Benchmark commands.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
 import type { CAC } from 'cac';
 import { consola } from 'consola';
 import chalk from 'chalk';
@@ -19,14 +21,26 @@ import { printBenchmarkReport } from '../benchmark/harness-benchmark.js';
 import { runStatisticalBenchmark } from '../benchmark/statistical-ttest.js';
 
 export function registerAuditCommands(cli: CAC): void {
-  // ─── Single Package Evaluation ─────────────────────────────────────────────
+  // ─── Single Package Evaluation / Interactive Stepping Stone ─────────────────
   cli
-    .command('<package-name>', 'Evaluate a React Native package')
+    .command('[package-name]', 'Evaluate a React Native package or launch interactive project triage')
     .option('--breakdown', 'Show detailed score breakdown')
     .option('--full', 'Show full package capabilities card')
     .option('--json', 'Output raw JSON for machine consumption')
+    .option('--mode <mode>', 'Interaction persona mode (humane | robotic)', { default: 'humane' })
+    .option('--robotic', 'Launch directly in robotic telemetry HUD mode')
+    .option('--humane', 'Launch directly in humane story mode')
     .action(async (packageName, options) => {
       try {
+        const isDirectory = packageName && fs.existsSync(packageName) && fs.statSync(packageName).isDirectory();
+        if (!packageName || isDirectory) {
+          const { createSteppingStone } = await import('../stepping-stone/index.js');
+          const targetMode = options.robotic ? 'robotic' : options.humane ? 'humane' : options.mode;
+          const steppingStone = createSteppingStone(undefined, targetMode);
+          await steppingStone.executeZeroArgTriage(isDirectory ? path.resolve(packageName) : process.cwd());
+          return;
+        }
+
         const card = await getVitalityCard(packageName);
 
         if (!card) {

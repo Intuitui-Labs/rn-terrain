@@ -67,7 +67,7 @@ interface InternalRuleDefinition {
   package?: string;
   targetSymbol?: string;
   pattern?: string;
-  matcher?: (root: SgNode) => SgNode[];
+  matcher?: (root: SgNode, importNodes?: SgNode[]) => SgNode[];
   triggerWords?: string[];
   title: string;
   message: string;
@@ -404,9 +404,10 @@ export class TcdiStackDoctor {
     const importedSymbols = new Map<string, string>(); // symbolName -> sourceModule
     const importedNamespaces = new Map<string, string>(); // namespaceName -> sourceModule
     const importedModules = new Set<string>();
+    let importNodes: SgNode[] = [];
 
     try {
-      const importNodes = rootNode.findAll({ rule: { kind: 'import_statement' } });
+      importNodes = rootNode.findAll({ rule: { kind: 'import_statement' } });
       for (const imp of importNodes) {
         const text = imp.text();
         const fromMatch = text.match(/from\s+['"]([^'"]+)['"]/);
@@ -492,7 +493,7 @@ export class TcdiStackDoctor {
       }
       if (rule.matcher) {
         try {
-          matches.push(...rule.matcher(rootNode));
+          matches.push(...rule.matcher(rootNode, importNodes));
         } catch {}
       }
 
@@ -538,7 +539,7 @@ export class TcdiStackDoctor {
       const symbolRegex = new RegExp(`\\b${rule.symbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`);
 
       // Provide matcher to catch self-closing JSX and direct package imports
-      matcher = (root: SgNode) => {
+      matcher = (root: SgNode, importNodes?: SgNode[]) => {
         const results: SgNode[] = [];
         // Self-closing JSX element for component symbols
         if (/^[A-Z]/.test(rule.symbol) && !rule.symbol.endsWith('Props')) {
@@ -548,7 +549,7 @@ export class TcdiStackDoctor {
         }
         // Named or default imports from the affected package
         try {
-          const imports = root.findAll({ rule: { kind: 'import_statement' } });
+          const imports = importNodes || root.findAll({ rule: { kind: 'import_statement' } });
           for (const imp of imports) {
             const text = imp.text();
             if (text.includes(rule.package) && symbolRegex.test(text)) {

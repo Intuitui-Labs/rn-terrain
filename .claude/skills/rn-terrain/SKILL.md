@@ -20,7 +20,7 @@ description: |
 Before writing or refactoring any code touching major React Native libraries, query the grounded compass:
 * **MCP Tool**: `tcdi_compass(package_name: "react-native-reanimated", version: "4.x")`
 * **CLI Command**: `rn-eval compass react-native-reanimated`
-* **Agent Views**: Query `tcdi_agent_views(view: "danger_zones")` or view [DANGER-ZONES.md](../../docs/agent-views/DANGER-ZONES.md).
+* **Agent Views**: Query `tcdi_agent_views(view: "danger_zones")` or view [DANGER-ZONES.md](file:///c:/projects/rn-terrain/docs/agent-views/DANGER-ZONES.md).
 
 ### RULE 2: Inspect Physical Disk Affordances (`.d.ts` Truth)
 If a package is already installed in `node_modules`, do NOT assume its exports. Scrape the real declaration file on disk:
@@ -38,6 +38,24 @@ Before declaring a code edit complete, verify the proposed diff against the Tree
 Do not install or select packages blindly. Query the canonical capability registry:
 * **MCP Tool**: `tcdi_resolve_capability(capability_id: "gesture.pan_recognition")`
 * **CLI Command**: `rn-eval capability:resolve gesture.pan_recognition`
+
+### RULE 5: Audit Capability Utilization & Dead-Weight Differential
+Before adding or refactoring code that imports from heavy platform packages, audit real application usage vs declared types:
+* **MCP Tool**: `tcdi_caps_diff(package_name: "react-native", project_dir: "src")`
+* **CLI Command**: `rn-terrain caps-diff react-native --dir src`
+* Review the **Agent Guidance Dossier** for dynamic canonical snippets, architectural displacements (e.g. `FlatList` -> `@shopify/flash-list`), and React Compiler flags before introducing legacy code.
+
+### RULE 6: Ground in the 7-Tier Bedrock-to-Leaf Substrate Topology
+Respect the architectural boundaries of the application stack:
+* **Tier 0 (Bedrock Virtual Runtime)**: `react`, `react-dom` (Fiber reconciler, React Compiler runtime).
+* **Tier 1 (Native Platform Substrate)**: `react-native` (Fabric ShadowNodes, TurboModules, Yoga 3 Flexbox).
+* **Tier 2 (Universal Framework)**: `expo`, `expo-*` (Modules Core autolinking, typed routing).
+* **Tier 3 (Hardware Bridges)**: `@shopify/flash-list`, `react-native-reanimated`, `react-native-skia`, `react-native-mmkv`.
+* **Tier 4 (Data Synapses & Offline State)**: `@tanstack/react-query`, SQLite, MMKV state caches.
+* **Tier 5 (Domain Spine & Design System)**: Monorepo `@repo/*` packages.
+* **Tier 6 (Leaf App Shell)**: Application screens and routes.
+* **MCP Tool**: `tcdi_hierarchy(project_dir: ".")`
+* **CLI Command**: `rn-terrain hierarchy`
 
 ---
 
@@ -87,24 +105,42 @@ Do not invoke slow legacy shell scripts or Python tools when sovereign Rust util
 * **Fast Edits**: Use `sd` instead of sed.
 * **Diffs**: Use `delta` for side-by-side terminal syntax diffs.
 * **Linting**: Use `oxlint` (Oxc Rust engine, 50-100x faster than ESLint).
-* **Audit Tools**: Run `rn-eval doctor` to inspect installed Rust shiny tools.
+* **Audit Tools**: Run `rn-terrain doctor` or `rn-terrain doctor:recipes` to inspect and install Rust shiny tools.
+* **Stack Doctor**: Run `rn-terrain doctor:stack <path>` for Rust `fd` + `rg` accelerated New Architecture auditing.
+* **Unified Health**: Run `rn-terrain doctor:all <path>` for Rust tools, Sacred Pins, and Expo SDK compliance.
 
 ---
 
 ## 🚑 Quick Diagnostic Runbook
 
 ```bash
-# 1. Audit project dependencies and New Arch readiness
-rn-eval scan
-rn-eval v1-check
+# 1. Audit project dependencies and New Arch readiness (Multi-Tiered Sovereign Hydration)
+rn-terrain scan [path/to/package.json]
+rn-terrain v1-check [path/to/package.json]
 
-# 2. Plan safe migration jump across breaking majors
-rn-eval jump react-native-reanimated 3.16.0 4.7.1
+# 2. Sync React Native Directory metadata for repository (Offline sovereignty)
+rn-terrain sync:directory --cwd <path>
 
-# 3. Inspect physical node_modules exports
-rn-eval affordance react-native-reanimated
+# 3. Sovereign Rust Stack Doctor (Sub-1.5s multi-threaded New Arch & Fabric audit)
+rn-terrain doctor:stack [path]
 
-# 4. Ingest vault updates and refresh agent views
-rn-terrain seed:curated [vaultDir]
-rn-terrain agent:views
+# 4. Sovereign Rust Tooling Inspection & Upgrade Recipes
+rn-terrain doctor
+rn-terrain doctor:recipes
+
+# 5. Plan safe migration jump across breaking majors
+rn-terrain jump react-native-reanimated 3.16.0 4.7.1
+
+# 6. Inspect physical node_modules exports
+rn-terrain affordance react-native-reanimated
+
+# 7. Unified Multi-Diagnostic (Rust Tools + Sacred Pins + Expo SDK)
+rn-terrain doctor:all [path]
+
+# 8. Dependency Capability & Utilization Differential (with Agent Guidance Dossier)
+rn-terrain caps-diff react-native --dir src
+rn-terrain caps-diff react --dir src
+
+# 9. 7-Tier Bedrock-to-Leaf Substrate Topology & Dead-Weight Audit
+rn-terrain hierarchy [path]
 ```

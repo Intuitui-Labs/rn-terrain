@@ -7,6 +7,7 @@
  */
 
 import { execSync } from 'node:child_process';
+import { resolveSovereignBinary } from '../compass/sovereign-binary-resolver.js';
 
 export interface RustToolCheck {
   id: string;
@@ -197,6 +198,11 @@ export class RustToolingDoctor {
         let cmd = tool.command;
         if (tool.id === 'lld' && process.platform === 'win32') {
           cmd = 'lld --version 2>nul || lld-link --version 2>nul || ld.lld --version 2>nul || "C:\\Program Files\\LLVM\\bin\\lld.exe" --version 2>nul';
+        } else if (tool.id === 'rg' && process.platform === 'win32') {
+          const rgBin = resolveSovereignBinary('rg');
+          if (rgBin && rgBin !== 'rg') {
+            cmd = `"${rgBin}" --version`;
+          }
         }
         const raw = execSync(cmd, { stdio: 'pipe', timeout: 1000 }).toString();
         const firstLine = raw.split('\n')[0]?.trim();

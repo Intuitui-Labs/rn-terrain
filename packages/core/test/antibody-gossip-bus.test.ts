@@ -85,4 +85,30 @@ describe('AntibodyGossipBus', () => {
     expect(reanimResults.length).toBe(1);
     expect(reanimResults[0].severedSymbol).toBe('useAnimatedGestureHandler');
   });
+
+  it('safely handles concurrent parallel antibody publications', async () => {
+    const tasks = Array.from({ length: 25 }, (_, i) => ({
+      symbol: `severedSymbol_${i}`,
+      package: `package_${i % 5}`,
+      fix: `useModernReplacement_${i}`,
+    }));
+
+    await Promise.all(
+      tasks.map((t) =>
+        new Promise<void>((resolve) => {
+          setTimeout(() => {
+            bus.publishAntibody({
+              severedSymbol: t.symbol,
+              culpritPackage: t.package,
+              canonicalRemediation: t.fix,
+            });
+            resolve();
+          }, Math.floor(Math.random() * 15));
+        })
+      )
+    );
+
+    const all = bus.queryAntibodies();
+    expect(all.length).toBe(25);
+  });
 });

@@ -1,6 +1,6 @@
 # 🧭 CURRENT STATE: Sacred Platform Pins & Grounded APIs
-*Auto-synthesized by rn-terrain CuratedKnowledgeBridge from C:\x knowledge vault*
-*Last updated: 2026-10-10T13:23:31.372Z*
+*Auto-synthesized by rn-terrain CuratedKnowledgeBridge from curated architectural knowledge vault*
+*Last updated: 2026-10-23T20:03:57.662Z*
 
 > **AUTHORITATIVE DIRECTIVE**:
 > All generated code in this repository MUST comply with the sacred versions and New Architecture standards listed below.
@@ -11,10 +11,7 @@
 | Package | Sacred Pin | Category | New Architecture | Role & Architectural Purpose |
 | :--- | :--- | :--- | :--- | :--- |
 | `@shopify/react-native-skia` | `3.0.2` | `graphics` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
-| `react-native-gesture-handler` | `3.3.0` | `ui-kit` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
-| `react-native-mmkv` | `4.3.2` | `storage` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
 | `react-native-nitro-modules` | `0.37.1` | `native` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
-| `react-native-reanimated` | `4.7.1` | `animation` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
 | `react-native-skia` | `3.0.2` | `graphics` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
 | `react-native-worklets` | `0.13.0` | `animation` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
 | `typescript` | `7.0.2` | `tooling` | Fabric / TurboModule | Grounded in `dependency-annotations.yaml` |
@@ -47,3 +44,10 @@
 * **Treesitter AST Verification**: `@ast-grep/napi` ($<5\text{ms}$ pre-flight gate)
 * **Native Rust Bindings**: UniFFI bridge (`react-native-uniffi-bridge`) evaluated for custom native capabilities
 * **Host Utilities**: `rg` (ripgrep), `fd`, `sd`, `bat`, `eza`, `delta`, `oxlint`, `biome`
+
+---
+
+## 🧭 Capability Differential & Substrate Hierarchy Commands
+* **Capability Differential**: `$ rn-terrain caps-diff <package> [--dir <path>]` (Audits declared physical `.d.ts` capabilities vs active consumer application AST imports, computes utilization ratios, shields config plugins, and synthesizes Agent Guidance Dossiers).
+* **Substrate Hierarchy**: `$ rn-terrain hierarchy [path]` (Classifies dependency graph across the 7-tier Bedrock-to-Leaf substrate topology, evaluating cross-tier tensions and dead-weight).
+* **MCP Equivalents**: `tcdi_caps_diff`, `tcdi_hierarchy`.

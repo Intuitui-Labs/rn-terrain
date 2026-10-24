@@ -424,6 +424,9 @@ importers:
       '@babel/types':
         specifier: ^7.29.8
         version: 7.29.8
+      '@intuitui-labs/rn-terrain-core':
+        specifier: workspace:*
+        version: link:../core
       semver:
         specifier: ^7.8.5
         version: 7.8.5

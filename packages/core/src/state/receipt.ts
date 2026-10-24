@@ -28,6 +28,32 @@ export interface ReceiptInspectionResult {
   ageMs: number;
 }
 
+export function atomicWriteJson(targetPath: string, data: unknown): void {
+  const dir = path.dirname(targetPath);
+  if (!fs.existsSync(dir)) {
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+    } catch {}
+  }
+  const tempPath = `${targetPath}.${process.pid}.${Date.now()}.${Math.random().toString(36).substring(2, 8)}.tmp`;
+  const serialized = JSON.stringify(data, null, 2);
+  fs.writeFileSync(tempPath, serialized, 'utf8');
+  try {
+    fs.renameSync(tempPath, targetPath);
+  } catch {
+    // Windows file-locking retry
+    try {
+      if (fs.existsSync(targetPath)) {
+        fs.unlinkSync(targetPath);
+      }
+      fs.renameSync(tempPath, targetPath);
+    } catch {
+      fs.writeFileSync(targetPath, serialized, 'utf8');
+      try { fs.unlinkSync(tempPath); } catch {}
+    }
+  }
+}
+
 /**
  * Calculates a deterministic worktree receipt key based on projectRoot and git HEAD.
  */
@@ -93,13 +119,8 @@ export function writeGroundingReceipt(
     timestamp: now,
   };
 
-  const serialized = JSON.stringify(receipt, null, 2);
-  try {
-    fs.writeFileSync(worktreeReceiptPath, serialized, 'utf8');
-  } catch {}
-  try {
-    fs.writeFileSync(rootReceiptPath, serialized, 'utf8');
-  } catch {}
+  atomicWriteJson(worktreeReceiptPath, receipt);
+  atomicWriteJson(rootReceiptPath, receipt);
 
   return receipt;
 }

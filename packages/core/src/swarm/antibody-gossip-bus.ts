@@ -10,6 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
+import { atomicWriteJson } from '../state/receipt.js';
+
+export const MAX_SWARM_ANTIBODIES = 1000; // Bounded ring-buffer capacity to prevent memory bloat
 
 let BetterSqlite3Constructor: any = null;
 try {
@@ -85,7 +88,7 @@ export class AntibodyGossipBus {
     // JSON fallback
     if (!fs.existsSync(this.jsonPath)) {
       try {
-        fs.writeFileSync(this.jsonPath, JSON.stringify({ antibodies: [] }, null, 2), 'utf8');
+        atomicWriteJson(this.jsonPath, { antibodies: [] });
       } catch {}
     }
   }
@@ -146,7 +149,7 @@ export class AntibodyGossipBus {
       } catch {}
     }
 
-    // Fallback JSON persistence
+    // Fallback JSON persistence (Atomic & Bounded FIFO Ring Buffer)
     try {
       const data = this.readJsonFallback();
       const existingIdx = data.antibodies.findIndex((a: SwarmAntibody) => a.antibodyId === antibodyId);
@@ -155,7 +158,17 @@ export class AntibodyGossipBus {
       } else {
         data.antibodies.push(antibody);
       }
-      fs.writeFileSync(this.jsonPath, JSON.stringify(data, null, 2), 'utf8');
+
+      // Ring buffer bounding: drop expired first, then keep newest MAX_SWARM_ANTIBODIES
+      if (data.antibodies.length > MAX_SWARM_ANTIBODIES) {
+        const nowIso = new Date().toISOString();
+        data.antibodies = data.antibodies.filter((a: SwarmAntibody) => a.expiresAt > nowIso);
+        if (data.antibodies.length > MAX_SWARM_ANTIBODIES) {
+          data.antibodies = data.antibodies.slice(data.antibodies.length - MAX_SWARM_ANTIBODIES);
+        }
+      }
+
+      atomicWriteJson(this.jsonPath, data);
     } catch {}
 
     return antibody;

@@ -254,6 +254,63 @@ export const CANONICAL_CAPABILITIES: CanonicalCapabilityDefinition[] = [
         performanceProfile: 'UI_THREAD_NATIVE'
       }
     ]
+  },
+
+  // ─── Capability Differential & Substrate Topology ───────────────────────────
+  {
+    capability: {
+      id: 'analysis.capability_differential',
+      name: 'Bidirectional Capability & Utilization Differential Engine',
+      category: 'ANALYSIS',
+      description: 'Differential analysis between declared physical .d.ts exports and consumer AST imports with dead-weight detection and manifest shielding.',
+      level: 'COMPOSED',
+      fabric_native_required: 0
+    },
+    providedBy: [
+      {
+        packageId: '@intuitui-labs/rn-terrain-scanner',
+        versionIntroduced: '0.4.0',
+        qualityTier: 'CANONICAL',
+        performanceProfile: 'UI_THREAD_NATIVE',
+        caveats: 'Supports full monorepos and standalone React / React Native applications'
+      }
+    ]
+  },
+  {
+    capability: {
+      id: 'architecture.substrate_hierarchy',
+      name: '7-Tier Bedrock-to-Leaf Substrate Topology Engine',
+      category: 'ARCHITECTURE',
+      description: 'Classifies dependency graphs across 7 architectural layers (Tier 0 Bedrock Reconciler to Tier 6 Leaf App Shell), evaluating cross-tier tensions and layer dead weight.',
+      level: 'ARCHITECTURAL',
+      fabric_native_required: 0
+    },
+    providedBy: [
+      {
+        packageId: '@intuitui-labs/rn-terrain-scanner',
+        versionIntroduced: '0.4.0',
+        qualityTier: 'CANONICAL',
+        performanceProfile: 'UI_THREAD_NATIVE'
+      }
+    ]
+  },
+  {
+    capability: {
+      id: 'devtools.agent_guidance_dossier',
+      name: 'Dynamic Semantic Capability Guidance & Affordance Contracts',
+      category: 'DEVTOOLS',
+      description: 'Zero-hardcoding synthesis of intent, canonical snippets, architectural displacements, and React Compiler status directly from physical node_modules AST and JSDoc.',
+      level: 'COMPOSED',
+      fabric_native_required: 0
+    },
+    providedBy: [
+      {
+        packageId: '@intuitui-labs/rn-terrain-scanner',
+        versionIntroduced: '0.4.0',
+        qualityTier: 'CANONICAL',
+        performanceProfile: 'UI_THREAD_NATIVE'
+      }
+    ]
   }
 ];
 

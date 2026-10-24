@@ -39,13 +39,22 @@ function runGate(targetPath, extraArgs = [], env = {}) {
 
 function cutReceipt(packageName = 'react-native-reanimated', ageMinutes = 0) {
   const timestamp = new Date(Date.now() - ageMinutes * 60 * 1000).toISOString();
-  const receipt = {
+  let receipt = {
     lastGrounding: timestamp,
     lastAction: 'tcdi_compass',
-    packages: {
-      [packageName]: { version: '4.7.1', timestamp },
-    },
+    packages: {},
   };
+  if (fs.existsSync(receiptPath)) {
+    try {
+      receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+    } catch {}
+  }
+  const pkgs = Array.isArray(packageName) ? packageName : [packageName];
+  receipt.packages = receipt.packages || {};
+  for (const p of pkgs) {
+    receipt.packages[p] = { version: '4.7.1', timestamp };
+  }
+  receipt.lastGrounding = timestamp;
   fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2), 'utf8');
 }
 
@@ -112,6 +121,7 @@ const tests = [
   {
     name: '6. React Native component with EXPIRED receipt (> 60m) (Expected: Exit 2 Blocked)',
     run: () => {
+      clearReceipt();
       cutReceipt('react-native-reanimated', 90); // 90m old (TTL is 60m)
       const testFile = path.join(tempDir, 'AnimatedCard.tsx');
       fs.writeFileSync(testFile, "import Animated from 'react-native-reanimated';", 'utf8');
@@ -192,6 +202,97 @@ const tests = [
       return { pass: isBlocked, exitCode: res.status, stderr: res.stderr };
     },
   },
+  {
+    name: '12. Severed Core API: AsyncStorage from react-native (Expected: Exit 2 Blocked)',
+    run: () => {
+      cutReceipt('react-native', 0);
+      const testFile = path.join(tempDir, 'LegacyStorage.tsx');
+      fs.writeFileSync(
+        testFile,
+        "import React from 'react';\nimport { AsyncStorage, Text, View } from 'react-native';\nexport const S = () => <View><Text>Storage</Text></View>;",
+        'utf8'
+      );
+      const res = runGate(testFile);
+      const isBlocked = res.status === 2 && res.stderr.includes('AsyncStorage');
+      return { pass: isBlocked, exitCode: res.status, stderr: res.stderr };
+    },
+  },
+  {
+    name: '13. Severed Reanimated API: useAnimatedGestureHandler (Expected: Exit 2 Blocked)',
+    run: () => {
+      cutReceipt('react-native-reanimated', 0);
+      const testFile = path.join(tempDir, 'LegacyGesture.tsx');
+      fs.writeFileSync(
+        testFile,
+        "import React from 'react';\nimport { useAnimatedGestureHandler } from 'react-native-reanimated';\nexport const G = () => { const h = useAnimatedGestureHandler({}); return null; };",
+        'utf8'
+      );
+      const res = runGate(testFile);
+      const isBlocked = res.status === 2 && res.stderr.includes('useAnimatedGestureHandler');
+      return { pass: isBlocked, exitCode: res.status, stderr: res.stderr };
+    },
+  },
+  {
+    name: '14. Severed Member API: BackHandler.removeEventListener (Expected: Exit 2 Blocked)',
+    run: () => {
+      cutReceipt('react-native', 0);
+      const testFile = path.join(tempDir, 'BackNav.tsx');
+      fs.writeFileSync(
+        testFile,
+        "import React from 'react';\nimport { BackHandler } from 'react-native';\nexport const Nav = () => { BackHandler.removeEventListener('hardwareBackPress', () => true); return null; };",
+        'utf8'
+      );
+      const res = runGate(testFile);
+      const isBlocked = res.status === 2 && (res.stderr.includes('removeEventListener') || res.stderr.includes('BackHandler'));
+      return { pass: isBlocked, exitCode: res.status, stderr: res.stderr };
+    },
+  },
+  {
+    name: '15. Native Anti-Slop: Raw fetch in useEffect (Expected: Exit 2 Blocked)',
+    run: () => {
+      cutReceipt('react-native', 0);
+      const testFile = path.join(tempDir, 'UnsafeFetch.tsx');
+      fs.writeFileSync(
+        testFile,
+        "import React, { useEffect } from 'react';\nimport { View } from 'react-native';\nexport const FetchComp = () => {\n  useEffect(() => {\n    fetch('https://api.example.com/data');\n  }, []);\n  return <View />;\n};",
+        'utf8'
+      );
+      const res = runGate(testFile);
+      const isBlocked = res.status === 2 && res.stderr.includes('ANTI-SLOP');
+      return { pass: isBlocked, exitCode: res.status, stderr: res.stderr };
+    },
+  },
+  {
+    name: '16. Native Anti-Slop: Unvirtualized .map() inside ScrollView (Expected: Exit 2 Blocked)',
+    run: () => {
+      cutReceipt('react-native', 0);
+      const testFile = path.join(tempDir, 'UnvirtualizedList.tsx');
+      fs.writeFileSync(
+        testFile,
+        "import React from 'react';\nimport { ScrollView, Text, View } from 'react-native';\nexport const BadList = ({ items }: { items: string[] }) => (\n  <ScrollView style={{ flex: 1 }}>\n    {items.map((it, idx) => <Text key={idx}>{it}</Text>)}\n  </ScrollView>\n);",
+        'utf8'
+      );
+      const res = runGate(testFile);
+      const isBlocked = res.status === 2 && res.stderr.includes('ANTI-SLOP');
+      return { pass: isBlocked, exitCode: res.status, stderr: res.stderr };
+    },
+  },
+  {
+    name: '17. Valid Modern Component: Gesture.Pan, useSharedValue, safe layout (Expected: Exit 0 Allowed)',
+    run: () => {
+      cutReceipt('react-native-reanimated', 0);
+      cutReceipt('react-native-gesture-handler', 0);
+      cutReceipt('react-native', 0);
+      const testFile = path.join(tempDir, 'CleanCard.tsx');
+      fs.writeFileSync(
+        testFile,
+        "import React from 'react';\nimport { View } from 'react-native';\nimport { useSharedValue } from 'react-native-reanimated';\nimport { Gesture, GestureDetector } from 'react-native-gesture-handler';\nexport const Clean = () => {\n  const x = useSharedValue(0);\n  const pan = Gesture.Pan();\n  return <GestureDetector gesture={pan}><View style={{ flex: 1 }} /></GestureDetector>;\n};",
+        'utf8'
+      );
+      const res = runGate(testFile);
+      return { pass: res.status === 0, exitCode: res.status, stderr: res.stderr };
+    },
+  },
 ];
 
 let allPassed = true;
@@ -220,7 +321,7 @@ try {
 
 console.log('\n═════════════════════════════════════════════════════════════════');
 if (allPassed) {
-  console.log('🎉 ALL 11 GATE INVARIANT TESTS PASSED WITH 100% SUCCESS!');
+  console.log('🎉 ALL 17 GATE INVARIANT TESTS PASSED WITH 100% SUCCESS!');
   process.exit(0);
 } else {
   console.log('❌ SOME GATE INVARIANT TESTS FAILED');

@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, execFileSync } from 'node:child_process';
 import { NodeModulesAffordanceEngine } from './node-modules-affordance.js';
+import { resolveSovereignBinary } from './sovereign-binary-resolver.js';
 
 export interface ExtractedSeveredRule {
   id: string;
@@ -80,16 +81,19 @@ export class JsdocReplacementExtractor {
     const dtsFilesToScan: string[] = [];
 
     // 1. Rust ripgrep search for all declaration files containing @deprecated
-    try {
-      const rgArgs = ['-l', '@deprecated', '-g', '*.d.ts', pkgDir];
-      const rgOut = execFileSync('rg', rgArgs, {
-        stdio: ['pipe', 'pipe', 'ignore'],
-        maxBuffer: 10 * 1024 * 1024,
-        shell: false,
-      }).toString();
-      const found = rgOut.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-      dtsFilesToScan.push(...found);
-    } catch {}
+    const rgBin = resolveSovereignBinary('rg');
+    if (rgBin) {
+      try {
+        const rgArgs = ['-l', '@deprecated', '-g', '*.d.ts', pkgDir];
+        const rgOut = execFileSync(rgBin, rgArgs, {
+          stdio: ['pipe', 'pipe', 'ignore'],
+          maxBuffer: 10 * 1024 * 1024,
+          shell: false,
+        }).toString();
+        const found = rgOut.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        dtsFilesToScan.push(...found);
+      } catch {}
+    }
 
     // Fallback: Check package.json entrypoint and crawl package subdirectories if ripgrep found nothing
     if (dtsFilesToScan.length === 0) {
@@ -168,17 +172,32 @@ export class JsdocReplacementExtractor {
 
     for (let i = 0; i < dirsToScan.length; i += CHUNK_SIZE) {
       const chunk = dirsToScan.slice(i, i + CHUNK_SIZE);
-      try {
-        const rgArgs = ['-l', '@deprecated', '-g', '*.d.ts', '--max-depth', '4', ...chunk];
-        const rgOut = execFileSync('rg', rgArgs, {
-          stdio: ['pipe', 'pipe', 'ignore'],
-          maxBuffer: 20 * 1024 * 1024,
-          shell: false,
-        }).toString();
-        const lines = rgOut.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-        matchedFiles.push(...lines);
-      } catch {
-        // Fallback for this chunk
+      const rgBin = resolveSovereignBinary('rg');
+      if (rgBin) {
+        try {
+          const rgArgs = ['-l', '@deprecated', '-g', '*.d.ts', '--max-depth', '4', ...chunk];
+          const rgOut = execFileSync(rgBin, rgArgs, {
+            stdio: ['pipe', 'pipe', 'ignore'],
+            maxBuffer: 20 * 1024 * 1024,
+            shell: false,
+          }).toString();
+          const lines = rgOut.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+          matchedFiles.push(...lines);
+        } catch {
+          // Fallback for this chunk
+          for (const dir of chunk) {
+            const pkgName = pkgMap.get(dir) || 'unknown';
+            try {
+              const rules = this.extractRulesFromInstalledPackage(pkgName, projectRoot, dir);
+              for (const r of rules) {
+                if (r.sourceFile) {
+                  matchedFiles.push(path.resolve(projectRoot, r.sourceFile));
+                }
+              }
+            } catch {}
+          }
+        }
+      } else {
         for (const dir of chunk) {
           const pkgName = pkgMap.get(dir) || 'unknown';
           try {

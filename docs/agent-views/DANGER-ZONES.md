@@ -1,6 +1,6 @@
 # 🚨 AGENT DANGER ZONES: Severed APIs & Banned Patterns
-*Auto-synthesized by rn-terrain CuratedKnowledgeBridge from C:\x knowledge vault*
-*Last updated: 2026-10-10T13:23:31.370Z*
+*Auto-synthesized by rn-terrain CuratedKnowledgeBridge from curated architectural knowledge vault*
+*Last updated: 2026-10-23T20:03:57.661Z*
 
 > **CRITICAL FOR AI CODING AGENTS**:
 > Probabilistic next-token prediction causes LLMs to generate outdated 2021–2023 APIs.
@@ -34,7 +34,7 @@
 
 ---
 
-## 4. React Native New Architecture (Target: 0.88.0-rc.3 / Fabric)
+## 4. React Native New Architecture (Target: ^0.76.0+ / Fabric)
 | ❌ Severed / Banned Symbol | Status | ✅ Canonical Modern Replacement | Root Cause |
 | :--- | :--- | :--- | :--- |
 | `NativeModules.CustomModule` | **DEPRECATED** | `TurboModuleRegistry.getEnforcing(...)` | Legacy asynchronous JSON bridge eliminated. |

@@ -10,12 +10,27 @@ import {
 } from '@intuitui-labs/rn-terrain-scanner';
 import path from 'node:path';
 import * as vscode from 'vscode';
+import {
+  DEBOUNCE_DELAY_MS,
+  createTokenHash,
+  resolveTargetRange,
+  type ShiftResolution,
+} from './drift-resolver.js';
+
+export {
+  DEBOUNCE_DELAY_MS,
+  createTokenHash,
+  resolveTargetRange,
+  type ShiftResolution,
+};
 
 interface DiagnosticWithFix {
   diagnostic: vscode.Diagnostic;
   finding?: TcdiDoctorFinding | IntegrativeSeamFinding;
   replacement?: string;
   template?: string;
+  expectedToken: string;
+  tokenHash: string;
 }
 
 const diagnosticFixMap = new Map<string, DiagnosticWithFix>();
@@ -81,9 +96,11 @@ export function activate(context: vscode.ExtensionContext) {
       const rule = ruleLookup.get(finding.ruleId);
       const replacement = rule?.replacement;
       const template = rule?.template;
+      const expectedToken = finding.matchedText || text.substring(document.offsetAt(range.start), document.offsetAt(range.end));
+      const tokenHash = createTokenHash(expectedToken);
 
       const key = makeFixKey(document.uri, range, finding.ruleId);
-      diagnosticFixMap.set(key, { diagnostic, finding, replacement, template });
+      diagnosticFixMap.set(key, { diagnostic, finding, replacement, template, expectedToken, tokenHash });
     }
 
     // Run Integrative Cross-Package Seams Engine
@@ -110,11 +127,16 @@ export function activate(context: vscode.ExtensionContext) {
 
       diagnostics.push(diagnostic);
 
+      const expectedToken = seam.matchedText || text.substring(document.offsetAt(range.start), document.offsetAt(range.end));
+      const tokenHash = createTokenHash(expectedToken);
+
       const key = makeFixKey(document.uri, range, seam.ruleId);
       diagnosticFixMap.set(key, {
         diagnostic,
         finding: seam,
         replacement: seam.autoFixSnippet,
+        expectedToken,
+        tokenHash,
       });
     }
 
@@ -218,7 +240,32 @@ export function activate(context: vscode.ExtensionContext) {
           const fixInfo = diagnosticFixMap.get(key);
           if (!fixInfo) continue;
 
-          const { finding, replacement, template } = fixInfo;
+          const { finding, replacement, template, expectedToken } = fixInfo;
+
+          // Token-hash and line-shift verification: ensure the target symbol still exists at or near the range
+          const lines = document.getText().split('\n');
+          const resolved = resolveTargetRange(
+            lines,
+            {
+              line: diagnostic.range.start.line,
+              startCol: diagnostic.range.start.character,
+              endCol: diagnostic.range.end.character,
+            },
+            expectedToken,
+          );
+
+          if (!resolved) {
+            // Target symbol drifted beyond threshold, was deleted, or was heavily modified.
+            // Safely skip this action to prevent off-by-line file corruption.
+            continue;
+          }
+
+          const targetRange = new vscode.Range(
+            resolved.line,
+            resolved.startCol,
+            resolved.line,
+            resolved.endCol,
+          );
 
           if (replacement) {
             const action = new vscode.CodeAction(
@@ -228,7 +275,7 @@ export function activate(context: vscode.ExtensionContext) {
             action.diagnostics = [diagnostic];
             action.isPreferred = true;
             action.edit = new vscode.WorkspaceEdit();
-            action.edit.replace(document.uri, diagnostic.range, replacement);
+            action.edit.replace(document.uri, targetRange, replacement);
             actions.push(action);
           }
 
@@ -239,7 +286,7 @@ export function activate(context: vscode.ExtensionContext) {
             );
             action.diagnostics = [diagnostic];
             action.edit = new vscode.WorkspaceEdit();
-            action.edit.replace(document.uri, diagnostic.range, template);
+            action.edit.replace(document.uri, targetRange, template);
             actions.push(action);
           }
         }
@@ -326,8 +373,8 @@ export function activate(context: vscode.ExtensionContext) {
     },
   );
 
-  // 5. Wire editor lifecycle events (debounced)
-  let debounceTimer: NodeJS.Timeout | null = null;
+  // 5. Wire editor lifecycle events (debounced per-document URI)
+  const debounceTimers = new Map<string, NodeJS.Timeout>();
 
   context.subscriptions.push(
     diagnosticCollection,
@@ -337,15 +384,26 @@ export function activate(context: vscode.ExtensionContext) {
       triggerDiagnostics(doc);
     }),
     vscode.workspace.onDidChangeTextDocument((e) => {
-      if (debounceTimer) clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => {
+      const uriStr = e.document.uri.toString();
+      const existing = debounceTimers.get(uriStr);
+      if (existing) clearTimeout(existing);
+
+      const timer = setTimeout(() => {
+        debounceTimers.delete(uriStr);
         triggerDiagnostics(e.document);
-      }, 150);
+      }, DEBOUNCE_DELAY_MS);
+      debounceTimers.set(uriStr, timer);
     }),
     vscode.workspace.onDidCloseTextDocument((doc) => {
+      const uriStr = doc.uri.toString();
+      const existing = debounceTimers.get(uriStr);
+      if (existing) {
+        clearTimeout(existing);
+        debounceTimers.delete(uriStr);
+      }
       diagnosticCollection.delete(doc.uri);
       for (const [key] of diagnosticFixMap.entries()) {
-        if (key.startsWith(doc.uri.toString())) {
+        if (key.startsWith(uriStr)) {
           diagnosticFixMap.delete(key);
         }
       }

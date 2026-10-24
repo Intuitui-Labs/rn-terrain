@@ -32,6 +32,7 @@ export * from './rn-terrain-linter.js';
 export * from './topological-substrate-profiler.js';
 export * from './ecosystem-stack-classifier.js';
 export * from './rules/native-anti-slop-rules.js';
+export * from './differential/index.js';
 
 export type {
   ScanOptions,

@@ -43,9 +43,27 @@ import {
   YogaLayoutProver,
   HoneypotEngine,
   NitroAuditor,
+  DifferentialEngine,
+  DtsAstIntrospectorAdapter,
+  BabelAstScannerAdapter,
+  ConfigManifestScannerAdapter,
+  SemanticGuidanceAdapter,
+  SubstrateHierarchyEngine,
 } from '@intuitui-labs/rn-terrain-scanner';
 import { TerminalRenderer, renderComponentToTerminal } from '../preview/terminal-renderer.js';
 import { evaluatePackage, type WeightProfileName } from '@intuitui-labs/openeval';
+
+export const MAX_PAYLOAD_BYTES = 500 * 1024; // 500 KB response budget to prevent client buffer exhaustion
+
+export function enforcePayloadBudget(text: string, budget = MAX_PAYLOAD_BYTES): string {
+  const byteLength = Buffer.byteLength(text, 'utf8');
+  if (byteLength <= budget) {
+    return text;
+  }
+  const sliceLength = Math.max(0, Math.floor(budget * 0.95));
+  const truncatedText = text.slice(0, sliceLength);
+  return `${truncatedText}\n\n[TRUNCATED: Response exceeded payload budget (${Math.round(byteLength / 1024)}KB > ${Math.round(budget / 1024)}KB). Narrow your query scope or inspect specific files/packages directly.]`;
+}
 
 export function createMcpServer(): Server {
   const server = new Server(
@@ -185,6 +203,20 @@ export function createMcpServer(): Server {
               project_dir: {
                 type: 'string',
                 description: 'Project directory to audit.',
+              },
+            },
+          },
+        },
+        {
+          name: 'tcdi_doctor',
+          description:
+            'Unified Multi-Diagnostic: Run Stack, Dependency, Expo SDK, and Rust Tooling diagnostics in one combined scorecard (alias for tcdi_doctor_all).',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              project_dir: {
+                type: 'string',
+                description: 'Project directory to audit (accepts project_dir, target_dir, or path).',
               },
             },
           },
@@ -757,6 +789,39 @@ export function createMcpServer(): Server {
             required: ['package_name'],
           },
         },
+        {
+          name: 'tcdi_caps_diff',
+          description:
+            'Dependency Capability & Utilization Differential Engine: Bidirectional differential analysis between Declared Capabilities (.d.ts AST exports) and Actively Utilized Capabilities in consumer application code, with dead-weight detection, manifest shielding, and Agent Guidance Dossier.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              package_name: {
+                type: 'string',
+                description: 'Package name to analyze (e.g. react, react-native, @shopify/flash-list).',
+              },
+              project_dir: {
+                type: 'string',
+                description: 'Target consumer app source directory to scan (defaults to src or cwd).',
+              },
+            },
+            required: ['package_name'],
+          },
+        },
+        {
+          name: 'tcdi_hierarchy',
+          description:
+            'Substrate Hierarchy & 7-Tier Bedrock-to-Leaf Topology Engine: Classifies the entire project dependency tree into 7 architectural tiers (Tier 0 Bedrock Reconciler to Tier 6 Leaf App Shell), evaluating cross-tier tensions and stack-wide dead weight.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              project_dir: {
+                type: 'string',
+                description: 'Project root directory (defaults to current working directory).',
+              },
+            },
+          },
+        },
       ],
     };
   });
@@ -790,34 +855,41 @@ export function createMcpServer(): Server {
 
   server.setRequestHandler(ReadResourceRequestSchema, async (request) => {
     const { uri } = request.params;
-    const db = createCatalog();
-    const bridge = new CuratedKnowledgeBridge(db);
-    const tempViewsDir = path.resolve(process.cwd(), 'docs/agent-views');
-    const views = bridge.synthesizeAgentViews(tempViewsDir);
-
-    if (uri === 'terrain://agent-views/danger-zones') {
-      const text = fs.readFileSync(views.dangerZones, 'utf-8');
-      return {
-        contents: [{ uri, mimeType: 'text/markdown', text }],
-      };
-    }
-
-    if (uri === 'terrain://agent-views/current-state') {
-      const text = fs.readFileSync(views.currentState, 'utf-8');
-      return {
-        contents: [{ uri, mimeType: 'text/markdown', text }],
-      };
-    }
-
-    if (uri === 'terrain://radar/records') {
+    try {
       const db = createCatalog();
-      const records = db.getRadarRecords();
+      const bridge = new CuratedKnowledgeBridge(db);
+      const tempViewsDir = path.resolve(process.cwd(), 'docs/agent-views');
+      const views = bridge.synthesizeAgentViews(tempViewsDir);
+
+      if (uri === 'terrain://agent-views/danger-zones') {
+        const text = fs.readFileSync(views.dangerZones, 'utf-8');
+        return {
+          contents: [{ uri, mimeType: 'text/markdown', text: enforcePayloadBudget(text) }],
+        };
+      }
+
+      if (uri === 'terrain://agent-views/current-state') {
+        const text = fs.readFileSync(views.currentState, 'utf-8');
+        return {
+          contents: [{ uri, mimeType: 'text/markdown', text: enforcePayloadBudget(text) }],
+        };
+      }
+
+      if (uri === 'terrain://radar/records') {
+        const db = createCatalog();
+        const records = db.getRadarRecords();
+        return {
+          contents: [{ uri, mimeType: 'application/json', text: enforcePayloadBudget(JSON.stringify(records, null, 2)) }],
+        };
+      }
+
+      throw new Error(`Resource not found: ${uri}`);
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
       return {
-        contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(records, null, 2) }],
+        contents: [{ uri, mimeType: 'text/plain', text: `Error reading resource "${uri}": ${errorMessage}` }],
       };
     }
-
-    throw new Error(`Resource not found: ${uri}`);
   });
 
   // ─── Prompts ────────────────────────────────────────────────────────────────
@@ -936,7 +1008,7 @@ export function createMcpServer(): Server {
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
 
-    try {
+    const executeTool = async (): Promise<{ content: Array<{ type: string; text: string }>; isError?: boolean }> => {
       if (name === 'tcdi_compass') {
         const packageName = args?.package_name as string;
         const targetVersion = (args?.target_version as string) || 'latest';
@@ -1007,8 +1079,8 @@ export function createMcpServer(): Server {
         };
       }
 
-      if (name === 'tcdi_doctor_all') {
-        const projectDir = (args?.project_dir as string) || process.cwd();
+      if (name === 'tcdi_doctor_all' || name === 'tcdi_doctor') {
+        const projectDir = (args?.project_dir as string) || (args?.target_dir as string) || (args?.path as string) || process.cwd();
         const rustDoctor = new RustToolingDoctor();
         const rustReport = rustDoctor.runDiagnostic();
 
@@ -1537,11 +1609,103 @@ export function createMcpServer(): Server {
         };
       }
 
+      if (name === 'tcdi_caps_diff') {
+        const packageName = args?.package_name as string;
+        const targetDir = (args?.project_dir as string) || process.cwd();
+
+        let resolvedProjectRoot = targetDir;
+        let cur = targetDir;
+        while (cur && cur !== path.dirname(cur)) {
+          if (fs.existsSync(path.join(cur, 'package.json'))) {
+            resolvedProjectRoot = cur;
+            break;
+          }
+          cur = path.dirname(cur);
+        }
+
+        let packageDir: string | null = null;
+        let pCur = targetDir;
+        while (pCur && pCur !== path.dirname(pCur)) {
+          const candidate = path.join(pCur, 'node_modules', packageName);
+          if (fs.existsSync(candidate)) {
+            packageDir = candidate;
+            break;
+          }
+          pCur = path.dirname(pCur);
+        }
+
+        if (!packageDir) {
+          throw new Error(`Could not locate installed package '${packageName}' in node_modules from ${targetDir}`);
+        }
+
+        const sourceFiles: string[] = [];
+        const exts = ['.ts', '.tsx', '.js', '.jsx'];
+        const scanSourceDir = (dir: string) => {
+          try {
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (ent.isDirectory()) {
+                if (['node_modules', '.git', 'dist', '.turbo', 'build', '.expo', 'coverage', 'public', 'assets', 'archives', 'supabase'].includes(ent.name)) continue;
+                scanSourceDir(path.join(dir, ent.name));
+              } else if (ent.isFile() && exts.some((e) => ent.name.endsWith(e))) {
+                sourceFiles.push(path.join(dir, ent.name));
+              }
+            }
+          } catch {}
+        };
+        scanSourceDir(targetDir);
+
+        const engine = new DifferentialEngine({
+          introspector: new DtsAstIntrospectorAdapter(),
+          scanner: new BabelAstScannerAdapter(),
+          manifestScanner: new ConfigManifestScannerAdapter(),
+          guidance: new SemanticGuidanceAdapter(resolvedProjectRoot),
+        });
+
+        const diff = await engine.evaluatePackage(
+          packageName,
+          {
+            packageDir,
+            sourceFiles,
+            projectRoot: resolvedProjectRoot,
+          },
+          {
+            reactCompilerEnabled: true,
+          },
+        );
+        const report = engine.formatReport(diff);
+        return {
+          content: [{ type: 'text', text: report }],
+        };
+      }
+
+      if (name === 'tcdi_hierarchy') {
+        const projectDir = (args?.project_dir as string) || process.cwd();
+        const hierarchyEngine = new SubstrateHierarchyEngine(projectDir);
+        const topology = await hierarchyEngine.analyzeProject(projectDir);
+        const report = hierarchyEngine.formatHierarchyTree(topology);
+        return {
+          content: [{ type: 'text', text: report }],
+        };
+      }
+
       throw new Error(`Tool not found: ${name}`);
+    };
+
+    try {
+      const response = await executeTool();
+      return {
+        ...response,
+        content: (response.content || []).map((c) => {
+          if (c.type === 'text' && typeof c.text === 'string') {
+            return { ...c, text: enforcePayloadBudget(c.text) };
+          }
+          return c;
+        }),
+      };
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       return {
-        content: [{ type: 'text', text: `Error executing tool "${name}": ${errorMessage}` }],
+        content: [{ type: 'text', text: enforcePayloadBudget(`Error executing tool "${name}": ${errorMessage}`) }],
         isError: true,
       };
     }

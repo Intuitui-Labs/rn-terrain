@@ -400,7 +400,7 @@ export interface DevToolRecord {
 export interface GranularCapabilityRecord {
   id: string;
   name: string;
-  category: 'GESTURE' | 'ANIMATION' | 'STORAGE' | 'NETWORKING' | 'MONOREPO' | 'AGENT_TOOLING' | 'RUST_COMPUTE' | 'UI_COMPONENT';
+  category: 'GESTURE' | 'ANIMATION' | 'STORAGE' | 'NETWORKING' | 'MONOREPO' | 'AGENT_TOOLING' | 'RUST_COMPUTE' | 'UI_COMPONENT' | 'ANALYSIS' | 'ARCHITECTURE' | 'DEVTOOLS';
   description: string | null;
   level: 'PRIMITIVE' | 'COMPOSED' | 'ARCHITECTURAL';
   fabric_native_required: number; // 0 or 1

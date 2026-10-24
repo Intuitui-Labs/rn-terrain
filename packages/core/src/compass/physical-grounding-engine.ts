@@ -246,10 +246,26 @@ export class PhysicalGroundingEngine {
         ...(rootPkg.devDependencies || {}),
       });
 
-      // Harvest live deprecation rules from all dependencies, excluding pure build/test tooling
+      // Harvest live deprecation rules from React Native ecosystem dependencies
       const toolchainPrefixes = ['@types/', 'typescript', 'eslint', 'prettier', 'vitest', 'jest', 'babel', 'metro'];
+      const isMobileEcosystem = (d: string) =>
+        d.includes('react-native') ||
+        d.startsWith('expo') ||
+        d.startsWith('@expo') ||
+        d.startsWith('@react-native') ||
+        d.startsWith('@react-navigation') ||
+        d.startsWith('@shopify/flash-list') ||
+        d.startsWith('@shopify/react-native') ||
+        d.includes('reanimated') ||
+        d.includes('gesture-handler') ||
+        d.includes('nativewind') ||
+        d.includes('tamagui') ||
+        d.includes('gluestack');
+
       const packagesToHarvest = deps.filter(
-        (d) => !toolchainPrefixes.some((tool) => d.startsWith(tool))
+        (d) =>
+          isMobileEcosystem(d) &&
+          !toolchainPrefixes.some((tool) => d.startsWith(tool))
       );
 
       return this.jsdocExtractor.extractRulesFromPackagesBatch(packagesToHarvest, this.projectRoot);

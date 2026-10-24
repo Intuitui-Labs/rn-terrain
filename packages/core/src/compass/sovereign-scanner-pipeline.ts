@@ -15,10 +15,15 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { resolveSovereignBinary } from './sovereign-binary-resolver.js';
 
 export const CANONICAL_EXCLUDE_GLOBS = [
   'node_modules',
   '.git',
+  '.agents',
+  '.argent',
+  'android',
+  'ios',
   'dist*',
   'build*',
   '.expo*',
@@ -58,7 +63,7 @@ export interface TaskComplexityReport {
     totalMs: number;
   };
   throughputFilesPerSec: number;
-  engine: '⚡ Rust Sovereign Acceleration (fd + rg)' | '⚡ Rust fd Discovery' | 'Node.js Filesystem Fallback';
+  engine: '⚡ Rust Sovereign Acceleration (fd + rg)' | '⚡ Rust Ripgrep Acceleration' | '⚡ Rust fd Discovery' | 'Node.js Filesystem Fallback';
   activeTools: string[];
 }
 
@@ -71,6 +76,8 @@ export interface SovereignPipelineExecution<T> {
 export class SovereignScannerPipeline {
   private hasFd: boolean | null = null;
   private hasRg: boolean | null = null;
+  private fdCommand = 'fd';
+  private rgCommand = 'rg';
 
   constructor(private readonly defaultRoot: string = process.cwd()) {}
 
@@ -79,20 +86,14 @@ export class SovereignScannerPipeline {
    */
   public probeSovereignTools(): { hasFd: boolean; hasRg: boolean } {
     if (this.hasFd === null) {
-      try {
-        execFileSync('fd', ['--version'], { stdio: 'ignore', shell: false });
-        this.hasFd = true;
-      } catch {
-        this.hasFd = false;
-      }
+      const fd = resolveSovereignBinary('fd');
+      this.hasFd = Boolean(fd);
+      if (fd) this.fdCommand = fd;
     }
     if (this.hasRg === null) {
-      try {
-        execFileSync('rg', ['--version'], { stdio: 'ignore', shell: false });
-        this.hasRg = true;
-      } catch {
-        this.hasRg = false;
-      }
+      const rg = resolveSovereignBinary('rg');
+      this.hasRg = Boolean(rg);
+      if (rg) this.rgCommand = rg;
     }
     return { hasFd: this.hasFd, hasRg: this.hasRg };
   }
@@ -162,7 +163,7 @@ export class SovereignScannerPipeline {
         }
         rgArgs.push(resolvedPath);
 
-        const rgOut = execFileSync('rg', rgArgs, {
+        const rgOut = execFileSync(this.rgCommand, rgArgs, {
           stdio: ['pipe', 'pipe', 'ignore'],
           maxBuffer: 32 * 1024 * 1024,
           shell: false,
@@ -178,6 +179,22 @@ export class SovereignScannerPipeline {
           preFilterMs = Math.round(performance.now() - pfStart);
         }
       }
+    } else if (options.candidatePattern && filesDiscovered.length > 5) {
+      // In-memory fast regex pre-filter sieve when ripgrep binary is absent
+      const pfStart = performance.now();
+      try {
+        const candidateRegex = new RegExp(options.candidatePattern);
+        candidateFiles = filesDiscovered.filter((f) => {
+          try {
+            const raw = fs.readFileSync(f, 'utf8');
+            return candidateRegex.test(raw);
+          } catch {
+            return false;
+          }
+        });
+        preFilterUsed = true;
+        preFilterMs = Math.round(performance.now() - pfStart);
+      } catch {}
     }
 
     // STAGE 3: Task Execution & Complexity Calculation
@@ -211,9 +228,11 @@ export class SovereignScannerPipeline {
     const engine =
       hasFd && preFilterUsed && hasRg
         ? '⚡ Rust Sovereign Acceleration (fd + rg)'
-        : hasFd
-          ? '⚡ Rust fd Discovery'
-          : 'Node.js Filesystem Fallback';
+        : preFilterUsed && hasRg
+          ? '⚡ Rust Ripgrep Acceleration'
+          : hasFd
+            ? '⚡ Rust fd Discovery'
+            : 'Node.js Filesystem Fallback';
 
     const throughputFilesPerSec =
       totalMs > 0 ? Math.round((filesDiscovered.length / (totalMs / 1000))) : filesDiscovered.length * 1000;

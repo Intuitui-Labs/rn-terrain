@@ -14,6 +14,14 @@ import {
   SupabaseGrantAdapter,
   type CodebaseImportViolation
 } from '@intuitui-labs/rn-terrain-core';
+import {
+  DifferentialEngine,
+  DtsAstIntrospectorAdapter,
+  BabelAstScannerAdapter,
+  ConfigManifestScannerAdapter,
+  SubstrateHierarchyEngine,
+  SemanticGuidanceAdapter,
+} from '@intuitui-labs/rn-terrain-scanner';
 
 export function registerCapabilitiesCommands(cli: CAC): void {
   // ─── 1. Package Capabilities Inspection ────────────────────────────────────
@@ -242,4 +250,181 @@ export function registerCapabilitiesCommands(cli: CAC): void {
         process.exitCode = 1;
       }
     });
+
+  // ─── 4. Dependency Capability & Utilization Differential ──────────────────
+  cli
+    .command('caps-diff <package>', 'Audit physical package capabilities vs active consumer codebase utilization differential')
+    .alias('diff')
+    .alias('audit:capabilities')
+    .option('--dir <path>', 'Directory of the consumer app (default: current directory)')
+    .option('--platform <platform>', 'Target platform (native | web)', { default: 'native' })
+    .option('--compiler', 'Check for React Compiler redundancies (useMemo, useCallback)', { default: true })
+    .option('--json', 'Output differential report as JSON')
+    .action(async (packageName: string, options: { dir?: string; platform?: 'native' | 'web'; compiler?: boolean; json?: boolean }) => {
+      try {
+        const targetDir = options.dir
+          ? path.resolve(process.cwd(), options.dir)
+          : process.cwd();
+
+        let resolvedProjectRoot = targetDir;
+        let cur = targetDir;
+        while (cur && cur !== path.dirname(cur)) {
+          if (fs.existsSync(path.join(cur, 'package.json'))) {
+            resolvedProjectRoot = cur;
+            break;
+          }
+          cur = path.dirname(cur);
+        }
+
+        // Locate installed package directory (traverse up to workspace root if needed)
+        let packageDir: string | null = null;
+        let pCur = targetDir;
+        while (pCur && pCur !== path.dirname(pCur)) {
+          const candidate = path.join(pCur, 'node_modules', packageName);
+          if (fs.existsSync(candidate)) {
+            packageDir = candidate;
+            break;
+          }
+          pCur = path.dirname(pCur);
+        }
+
+        if (!packageDir) {
+          consola.error(`Could not locate installed package '${packageName}' in node_modules from ${targetDir}`);
+          process.exitCode = 1;
+          return;
+        }
+
+        // Collect consumer source files
+        const sourceFiles: string[] = [];
+        const exts = ['.ts', '.tsx', '.js', '.jsx'];
+        const scanSourceDir = (dir: string) => {
+          try {
+            for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (ent.isDirectory()) {
+                if (['node_modules', '.git', 'dist', '.turbo', 'build', '.expo', 'coverage', 'public', 'assets', 'archives', 'supabase'].includes(ent.name)) continue;
+                scanSourceDir(path.join(dir, ent.name));
+              } else if (ent.isFile() && exts.some((e) => ent.name.endsWith(e))) {
+                sourceFiles.push(path.join(dir, ent.name));
+              }
+            }
+          } catch {}
+        };
+
+        scanSourceDir(targetDir);
+
+        const engine = new DifferentialEngine({
+          introspector: new DtsAstIntrospectorAdapter(),
+          scanner: new BabelAstScannerAdapter(),
+          manifestScanner: new ConfigManifestScannerAdapter(),
+          guidance: new SemanticGuidanceAdapter(),
+        });
+
+        const diff = await engine.evaluatePackage(
+          packageName,
+          {
+            packageDir,
+            sourceFiles,
+            projectRoot: resolvedProjectRoot,
+          },
+          {
+            platform: options.platform,
+            reactCompilerEnabled: options.compiler,
+          },
+        );
+
+        if (options.json) {
+          console.log(JSON.stringify(diff, null, 2));
+          return;
+        }
+
+        console.log(`\n${chalk.bold.underline(`📦 DEPENDENCY CAPABILITY & UTILIZATION DIFFERENTIAL: ${chalk.cyan(diff.packageName)}@${chalk.green(diff.installedVersion)}`)}`);
+        console.log(chalk.dim('─────────────────────────────────────────────────────────────────'));
+        console.log(`  ${chalk.dim('Package Location:')}   ${chalk.italic(packageDir)}`);
+        console.log(`  ${chalk.dim('Consumer Location:')}  ${chalk.italic(targetDir)} (${sourceFiles.length} source files scanned)`);
+        console.log(`  ${chalk.dim('Declared Capabilities:')} ${chalk.bold(diff.totalCapabilitiesCount)}`);
+        console.log(`  ${chalk.dim('Actively Utilized:')}     ${chalk.bold.green(diff.utilizedCapabilitiesCount)}`);
+
+        const ratioColor = diff.utilizationRatio > 0.4 ? chalk.green.bold : diff.utilizationRatio > 0.15 ? chalk.yellow.bold : chalk.red.bold;
+        console.log(`  ${chalk.dim('Utilization Ratio:')}     ${ratioColor(`${(diff.utilizationRatio * 100).toFixed(1)}%`)}`);
+
+        if (diff.isManifestProtected) {
+          console.log(`  ${chalk.dim('Manifest Protection:')}   ${chalk.green('🛡️ SHIELDED')} (${diff.manifestReason})`);
+        }
+
+        if (diff.redundantUsages.length > 0) {
+          console.log(`\n  ${chalk.yellow.bold('⚠️  Redundant & Modernization Flags:')}`);
+          for (const red of diff.redundantUsages) {
+            console.log(`    • ${chalk.bold(red.capabilityId)} (${chalk.yellow(red.occurrences)} occurrences): ${chalk.dim(red.description)}`);
+          }
+        }
+
+        if (diff.activeCapabilities.length > 0) {
+          console.log(`\n  ${chalk.green.bold(`✅ Active Capabilities (${diff.activeCapabilities.length}):`)}`);
+          const names = diff.activeCapabilities.slice(0, 20).map((c) => `${chalk.bold(c.name)} ${chalk.dim(`[${c.kind}]`)}`);
+          console.log(`    ${names.join(', ')}${diff.activeCapabilities.length > 20 ? chalk.dim(` ... +${diff.activeCapabilities.length - 20} more`) : ''}`);
+        }
+
+        if (diff.unusedCapabilities.length > 0) {
+          console.log(`\n  ${chalk.red.bold(`❌ Unused / Dead Weight Capabilities (${diff.unusedCapabilities.length}):`)}`);
+          const unNames = diff.unusedCapabilities.slice(0, 15).map((c) => `${c.name} ${chalk.dim(`[${c.kind}]`)}`);
+          console.log(`    ${unNames.join(', ')}${diff.unusedCapabilities.length > 15 ? chalk.dim(` ... +${diff.unusedCapabilities.length - 15} more`) : ''}`);
+        }
+
+        if (diff.guidanceDossier && diff.guidanceDossier.length > 0) {
+          console.log(`\n  ${chalk.cyan.bold('🧠 Agent Guidance Dossier (Intent, Modern Snippets & Displacements):')}`);
+          for (const g of diff.guidanceDossier.slice(0, 5)) {
+            console.log(`\n    • ${chalk.bold.yellow(g.capabilityId)}: ${chalk.italic(g.intent)}`);
+            if (g.canonicalSnippet) {
+              const snippetLines = g.canonicalSnippet.split('\n').map((l) => `        ${chalk.dim(l)}`).join('\n');
+              console.log(`      ${chalk.dim('Canonical Snippet:')}\n${snippetLines}`);
+            }
+            if (g.displacementStatus?.isDisplaced) {
+              console.log(`      ⚡ ${chalk.magenta('Displacement:')} Displaced by ${chalk.bold(g.displacementStatus.displacedBy)} (${chalk.dim(g.displacementStatus.rationale)})`);
+            }
+            if (g.antiPatterns.length > 0) {
+              console.log(`      ⚠️  ${chalk.red('Anti-Pattern:')} ${chalk.dim(g.antiPatterns[0])}`);
+            }
+          }
+        }
+
+        console.log('\n');
+      } catch (err: any) {
+        consola.error(`Capability differential failed: ${err.message}`);
+        process.exitCode = 1;
+      }
+    });
+
+  // ─── 4. Hierarchical Bedrock-to-Leaf Substrate Topology ─────────────────────
+  cli
+    .command('hierarchy [dir]', 'Display hierarchical Bedrock-to-Leaf substrate topology and capability utilization across 7 architectural layers')
+    .alias('substrate')
+    .alias('topology')
+    .alias('stack-tree')
+    .option('--json', 'Output substrate topology report as JSON')
+    .action(async (targetDirArg: string | undefined, options: { json?: boolean }) => {
+      try {
+        const targetDir = path.resolve(targetArgOrCwd(targetDirArg));
+        if (!options.json) {
+          consola.info(`Analyzing hierarchical substrate topology for ${chalk.cyan(targetDir)}...`);
+        }
+
+        const hierarchyEngine = new SubstrateHierarchyEngine(targetDir);
+        const topology = await hierarchyEngine.analyzeProject(targetDir);
+
+        if (options.json) {
+          console.log(JSON.stringify(topology, null, 2));
+          return;
+        }
+
+        const formattedTree = hierarchyEngine.formatHierarchyTree(topology);
+        console.log(formattedTree);
+      } catch (err: any) {
+        consola.error(`Hierarchy analysis failed: ${err.message}`);
+        process.exitCode = 1;
+      }
+    });
+
+  function targetArgOrCwd(arg?: string): string {
+    return arg && arg.trim().length > 0 ? arg : process.cwd();
+  }
 }

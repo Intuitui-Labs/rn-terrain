@@ -41,8 +41,9 @@ for (let i = 0; i < args.length; i++) {
   }
 }
 
-// Built-in fallback rule catalog
+// Built-in fallback rule catalog (Synchronized with packages/scanner/src/rules/canonical-severed-rules.ts)
 const FALLBACK_SEVERED_RULES = [
+  // ── 0. Soft Advisory Rules ───────────────────────────────────────────────────
   {
     id: 'rn-core-alert-advisory',
     package: 'react-native',
@@ -52,13 +53,15 @@ const FALLBACK_SEVERED_RULES = [
     replacement: 'Custom Modal or modern dialog component',
     message: "'Alert.alert' has platform visual inconsistencies. Custom modal recommended."
   },
+  // ── 1. Reanimated Severed APIs ───────────────────────────────────────────────
   {
     id: 'reanimated-v2-gesture-handler-import',
     package: 'react-native-reanimated',
     symbol: 'useAnimatedGestureHandler',
     type: 'import',
     replacement: "Gesture.Pan().onUpdate(...) from 'react-native-gesture-handler' with <GestureDetector>",
-    message: "'useAnimatedGestureHandler' was removed/deprecated in Reanimated v3/v4 worklets. Use modern 'Gesture.Pan()' instead."
+    message: "'useAnimatedGestureHandler' was removed/deprecated in Reanimated v3/v4 worklets. Use modern 'Gesture.Pan()' instead.",
+    minBreakingVersion: '3.0.0'
   },
   {
     id: 'reanimated-v2-gesture-handler',
@@ -67,6 +70,7 @@ const FALLBACK_SEVERED_RULES = [
     type: 'call',
     replacement: "Gesture.Pan().onUpdate(...) from 'react-native-gesture-handler' with <GestureDetector>",
     message: "'useAnimatedGestureHandler' was removed/deprecated in Reanimated v3/v4 worklets. Use modern 'Gesture.Pan()' instead.",
+    minBreakingVersion: '3.0.0',
     template: `import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 const panGesture = Gesture.Pan()
@@ -87,7 +91,8 @@ const panGesture = Gesture.Pan()
     symbol: 'interpolateNode',
     type: 'import',
     replacement: "'interpolate()' from 'react-native-reanimated'",
-    message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead."
+    message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead.",
+    minBreakingVersion: '2.0.0'
   },
   {
     id: 'reanimated-v1-interpolate-node',
@@ -96,17 +101,53 @@ const panGesture = Gesture.Pan()
     type: 'call',
     replacement: "'interpolate()' from 'react-native-reanimated'",
     message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead.",
+    minBreakingVersion: '2.0.0',
     template: `import { interpolate, Extrapolation } from 'react-native-reanimated';
 
-const output = interpolate(progress.value, [0, 1], [0, 100], Extrapolation.CLAMP);`
+const output = interpolate(
+  progress.value,
+  [0, 1],
+  [0, 100],
+  Extrapolation.CLAMP
+);`
   },
+  {
+    id: 'reanimated-v1-transition',
+    package: 'react-native-reanimated',
+    symbol: 'Transition',
+    type: 'import',
+    replacement: 'Layout Animations (FadeIn, SlideIn, LinearTransition)',
+    message: "'Transition' from Reanimated v1 was removed. Use modern declarative layout transitions.",
+    minBreakingVersion: '2.0.0',
+    template: `import Animated, { FadeIn, SlideInRight, LinearTransition } from 'react-native-reanimated';
+
+<Animated.View
+  entering={FadeIn}
+  exiting={SlideInRight}
+  layout={LinearTransition}
+/>`
+  },
+  {
+    id: 'reanimated-v1-animated-value',
+    package: 'react-native-reanimated',
+    symbol: 'Value',
+    type: 'import',
+    replacement: "'useSharedValue()' from 'react-native-reanimated'",
+    message: "Reanimated v1 'Value' nodes are obsolete in the New Architecture worklet runtime. Use 'useSharedValue()'.",
+    minBreakingVersion: '2.0.0',
+    template: `import { useSharedValue } from 'react-native-reanimated';
+
+const progress = useSharedValue(0);`
+  },
+  // ── 2. Gesture Handler Severed APIs ─────────────────────────────────────────
   {
     id: 'rngh-v1-use-pan-gesture-import',
     package: 'react-native-gesture-handler',
     symbol: 'usePanGesture',
     type: 'import',
     replacement: "'Gesture.Pan()' with <GestureDetector>",
-    message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>."
+    message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>.",
+    minBreakingVersion: '2.0.0'
   },
   {
     id: 'rngh-v1-use-pan-gesture',
@@ -115,18 +156,34 @@ const output = interpolate(progress.value, [0, 1], [0, 100], Extrapolation.CLAMP
     type: 'call',
     replacement: "'Gesture.Pan()' with <GestureDetector>",
     message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>.",
+    minBreakingVersion: '2.0.0',
     template: `import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 const panGesture = Gesture.Pan().onUpdate(() => { 'worklet'; });
 <GestureDetector gesture={panGesture}><Animated.View style={animatedStyle} /></GestureDetector>`
   },
   {
+    id: 'rngh-v1-pan-gesture-handler-import',
+    package: 'react-native-gesture-handler',
+    symbol: 'PanGestureHandler',
+    type: 'import',
+    replacement: "'GestureDetector' and 'Gesture.Pan()'",
+    message: "Legacy component '<PanGestureHandler>' is deprecated in RNGH v2/v3. Migrate to '<GestureDetector gesture={Gesture.Pan()}>'.",
+    minBreakingVersion: '2.0.0',
+    template: `import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+
+const panGesture = Gesture.Pan().onUpdate(() => { 'worklet'; });
+<GestureDetector gesture={panGesture}><Animated.View style={animatedStyle} /></GestureDetector>`
+  },
+  // ── 3. React Native Core Severed / Extracted Modules ─────────────────────────
+  {
     id: 'rn-core-async-storage-removed',
     package: 'react-native',
     symbol: 'AsyncStorage',
     type: 'import',
     replacement: "Import from '@react-native-async-storage/async-storage'",
-    message: "AsyncStorage was removed from 'react-native' core. Import from '@react-native-async-storage/async-storage'.",
+    message: "AsyncStorage was removed from 'react-native' core in RN 0.60+. Import from '@react-native-async-storage/async-storage'.",
+    minBreakingVersion: '0.60.0',
     template: `// Option A: Community AsyncStorage
 import AsyncStorage from '@react-native-async-storage/async-storage';
 await AsyncStorage.setItem('key', value);
@@ -145,6 +202,7 @@ const item = storage.getString('key');`
     type: 'import',
     replacement: "'ViewProps' TypeScript type or 'deprecated-react-native-prop-types'",
     message: "'ViewPropTypes' was removed from 'react-native' core in RN 0.71+. Use TypeScript 'ViewProps' instead.",
+    minBreakingVersion: '0.71.0',
     template: `import type { ViewProps } from 'react-native';
 
 interface ComponentProps extends ViewProps {
@@ -152,19 +210,249 @@ interface ComponentProps extends ViewProps {
 }`
   },
   {
+    id: 'rn-find-node-handle-severed',
+    package: 'react-native',
+    symbol: 'findNodeHandle',
+    type: 'call',
+    replacement: "'useAnimatedRef' from 'react-native-reanimated' or native component ref",
+    message: "'findNodeHandle' is severed and removed in React Native New Architecture (Fabric). Use direct refs or 'useAnimatedRef'.",
+    minBreakingVersion: '0.76.0',
+    template: `import { useAnimatedRef, measure } from 'react-native-reanimated';
+
+const aRef = useAnimatedRef();`
+  },
+  {
+    id: 'rn-find-node-handle-import',
+    package: 'react-native',
+    symbol: 'findNodeHandle',
+    type: 'import',
+    replacement: "'useAnimatedRef' from 'react-native-reanimated' or native component ref",
+    message: "'findNodeHandle' is severed and removed in React Native New Architecture (Fabric). Use direct refs.",
+    minBreakingVersion: '0.76.0'
+  },
+  {
+    id: 'rn-uimanager-measure-severed',
+    package: 'react-native',
+    symbol: 'measureInWindow',
+    type: 'member',
+    memberObject: 'UIManager',
+    memberProperty: 'measureInWindow',
+    replacement: "Call '.measureInWindow()' directly on the component ref",
+    message: "'UIManager.measureInWindow' is synchronous legacy bridge method removed in Fabric. Call '.measureInWindow()' on the ref.",
+    minBreakingVersion: '0.76.0',
+    template: `ref.current?.measureInWindow((x, y, width, height) => {
+  // coordinates
+});`
+  },
+  {
     id: 'rn-core-back-handler-remove-listener',
     package: 'react-native',
-    symbol: 'BackHandler.removeEventListener',
-    type: 'call',
+    symbol: 'removeEventListener',
+    type: 'member',
+    memberObject: 'BackHandler',
+    memberProperty: 'removeEventListener',
     replacement: "Call '.remove()' on the subscription returned by 'BackHandler.addEventListener'",
     message: "'BackHandler.removeEventListener' is deprecated and removed in modern RN. Call '.remove()' on the returned subscription.",
+    minBreakingVersion: '0.70.0',
     template: `import { useEffect } from 'react';
 import { BackHandler } from 'react-native';
 
 useEffect(() => {
-  const subscription = BackHandler.addEventListener('hardwareBackPress', () => true);
+  const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+    return true; // prevent default action
+  });
   return () => subscription.remove();
 }, []);`
+  },
+  {
+    id: 'rn-core-safe-area-view-deprecated',
+    package: 'react-native',
+    symbol: 'SafeAreaView',
+    type: 'import',
+    severity: 'soft',
+    replacement: "Import 'SafeAreaView' from 'react-native-safe-area-context'",
+    message: "'SafeAreaView' from 'react-native' core does not support Edge-to-Edge on Android 15 / Fabric. Use 'react-native-safe-area-context'.",
+    minBreakingVersion: '0.76.0',
+    template: `import { SafeAreaView } from 'react-native-safe-area-context';
+
+<SafeAreaView style={{ flex: 1 }}>
+  {/* Content */}
+</SafeAreaView>`
+  },
+  {
+    id: 'rn-core-clipboard-removed',
+    package: 'react-native',
+    symbol: 'Clipboard',
+    type: 'import',
+    replacement: "Import from '@react-native-clipboard/clipboard'",
+    message: "'Clipboard' was extracted from 'react-native' core in RN 0.60+. Use '@react-native-clipboard/clipboard'.",
+    minBreakingVersion: '0.60.0',
+    template: `import Clipboard from '@react-native-clipboard/clipboard';
+
+Clipboard.setString('Hello World');
+const text = await Clipboard.getString();`
+  },
+  {
+    id: 'rn-core-netinfo-removed',
+    package: 'react-native',
+    symbol: 'NetInfo',
+    type: 'import',
+    replacement: "Import from '@react-native-community/netinfo'",
+    message: "'NetInfo' was extracted from 'react-native' core in RN 0.60+. Use '@react-native-community/netinfo'.",
+    minBreakingVersion: '0.60.0',
+    template: `import NetInfo from '@react-native-community/netinfo';
+
+const state = await NetInfo.fetch();
+const isConnected = state.isConnected;`
+  },
+  {
+    id: 'rn-core-picker-removed',
+    package: 'react-native',
+    symbol: 'Picker',
+    type: 'import',
+    replacement: "Import from '@react-native-picker/picker'",
+    message: "'Picker' was extracted from 'react-native' core. Use '@react-native-picker/picker'.",
+    minBreakingVersion: '0.60.0',
+    template: `import { Picker } from '@react-native-picker/picker';
+
+<Picker selectedValue={selectedValue} onValueChange={(itemValue) => setSelectedValue(itemValue)}>
+  <Picker.Item label="Option 1" value="opt1" />
+</Picker>`
+  },
+  {
+    id: 'rn-core-slider-removed',
+    package: 'react-native',
+    symbol: 'Slider',
+    type: 'import',
+    replacement: "Import from '@react-native-community/slider'",
+    message: "'Slider' was extracted from 'react-native' core. Use '@react-native-community/slider'.",
+    minBreakingVersion: '0.60.0',
+    template: `import Slider from '@react-native-community/slider';
+
+<Slider
+  minimumValue={0}
+  maximumValue={100}
+  value={value}
+  onValueChange={setValue}
+/>`
+  },
+  {
+    id: 'rn-core-checkbox-removed',
+    package: 'react-native',
+    symbol: 'CheckBox',
+    type: 'import',
+    replacement: "Import from '@react-native-community/checkbox'",
+    message: "'CheckBox' was extracted from 'react-native' core. Use '@react-native-community/checkbox'.",
+    minBreakingVersion: '0.60.0',
+    template: `import CheckBox from '@react-native-community/checkbox';
+
+<CheckBox
+  disabled={false}
+  value={toggleCheckBox}
+  onValueChange={(newValue) => setToggleCheckBox(newValue)}
+/>`
+  },
+  {
+    id: 'rn-core-masked-view-removed',
+    package: 'react-native',
+    symbol: 'MaskedViewIOS',
+    type: 'import',
+    replacement: "Import from '@react-native-masked-view/masked-view'",
+    message: "'MaskedViewIOS' was extracted from 'react-native' core. Use '@react-native-masked-view/masked-view'.",
+    minBreakingVersion: '0.60.0',
+    template: `import MaskedView from '@react-native-masked-view/masked-view';
+
+<MaskedView maskElement={<MaskElement />}>
+  <TargetElement />
+</MaskedView>`
+  },
+  {
+    id: 'rn-core-progress-view-removed',
+    package: 'react-native',
+    symbol: 'ProgressViewIOS',
+    type: 'import',
+    replacement: "Import from '@react-native-community/progress-view'",
+    message: "'ProgressViewIOS' was extracted from 'react-native' core. Use '@react-native-community/progress-view'.",
+    minBreakingVersion: '0.60.0',
+    template: `import { ProgressView } from '@react-native-community/progress-view';
+
+<ProgressView progress={0.5} />`
+  },
+  {
+    id: 'rn-core-segmented-control-removed',
+    package: 'react-native',
+    symbol: 'SegmentedControlIOS',
+    type: 'import',
+    replacement: "Import from '@react-native-segmented-control/segmented-control'",
+    message: "'SegmentedControlIOS' was extracted from 'react-native' core. Use '@react-native-segmented-control/segmented-control'.",
+    minBreakingVersion: '0.60.0',
+    template: `import SegmentedControl from '@react-native-segmented-control/segmented-control';
+
+<SegmentedControl
+  values={['One', 'Two']}
+  selectedIndex={selectedIndex}
+  onChange={(event) => setSelectedIndex(event.nativeEvent.selectedSegmentIndex)}
+/>`
+  },
+  {
+    id: 'rn-core-date-picker-ios-removed',
+    package: 'react-native',
+    symbol: 'DatePickerIOS',
+    type: 'import',
+    replacement: "Import from '@react-native-community/datetimepicker'",
+    message: "'DatePickerIOS' was extracted from 'react-native' core. Use '@react-native-community/datetimepicker'.",
+    minBreakingVersion: '0.60.0',
+    template: `import DateTimePicker from '@react-native-community/datetimepicker';
+
+<DateTimePicker value={date} mode="date" onChange={onChange} />`
+  },
+  {
+    id: 'rn-core-date-picker-android-removed',
+    package: 'react-native',
+    symbol: 'DatePickerAndroid',
+    type: 'import',
+    replacement: "Import from '@react-native-community/datetimepicker'",
+    message: "'DatePickerAndroid' was extracted from 'react-native' core. Use '@react-native-community/datetimepicker'.",
+    minBreakingVersion: '0.60.0',
+    template: `import DateTimePicker from '@react-native-community/datetimepicker';
+
+<DateTimePicker value={date} mode="date" onChange={onChange} />`
+  },
+  {
+    id: 'rn-core-push-notification-removed',
+    package: 'react-native',
+    symbol: 'PushNotificationIOS',
+    type: 'import',
+    replacement: "Import from '@react-native-community/push-notification-ios'",
+    message: "'PushNotificationIOS' was extracted from 'react-native' core. Use '@react-native-community/push-notification-ios'.",
+    minBreakingVersion: '0.60.0',
+    template: `import PushNotificationIOS from '@react-native-community/push-notification-ios';
+
+PushNotificationIOS.requestPermissions();`
+  },
+  {
+    id: 'rn-core-status-bar-ios-removed',
+    package: 'react-native',
+    symbol: 'StatusBarIOS',
+    type: 'import',
+    replacement: "'StatusBar' from 'react-native'",
+    message: "'StatusBarIOS' was removed. Use unified 'StatusBar' from 'react-native'.",
+    minBreakingVersion: '0.60.0',
+    template: `import { StatusBar } from 'react-native';
+
+<StatusBar barStyle="dark-content" />`
+  },
+  {
+    id: 'rn-core-alert-ios-removed',
+    package: 'react-native',
+    symbol: 'AlertIOS',
+    type: 'import',
+    replacement: "'Alert.alert()' from 'react-native'",
+    message: "'AlertIOS' was removed. Use 'Alert.alert()' from 'react-native'.",
+    minBreakingVersion: '0.60.0',
+    template: `import { Alert } from 'react-native';
+
+Alert.alert('Title', 'Message', [{ text: 'OK' }]);`
   }
 ];
 
@@ -347,7 +635,8 @@ function fallbackScopedScan(sourceCode) {
   // Check calls (excluding calls inside jest.mock)
   const nonMockCode = strippedCode.replace(/jest\.mock\s*\([\s\S]*?\);?/g, (m) => ' '.repeat(m.length));
   for (const rule of FALLBACK_SEVERED_RULES.filter(r => r.type === 'call')) {
-    const callRegex = new RegExp(`\\b${rule.symbol}\\s*\\(`, 'g');
+    const escapedSymbol = rule.symbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const callRegex = new RegExp(`\\b${escapedSymbol}\\s*\\(`, 'g');
     let callMatch;
     while ((callMatch = callRegex.exec(nonMockCode)) !== null) {
       violations.push({
@@ -360,6 +649,28 @@ function fallbackScopedScan(sourceCode) {
         severity: rule.severity || 'hard',
         line: getLineNumber(callMatch.index)
       });
+    }
+  }
+
+  // Check member accesses (e.g. BackHandler.removeEventListener, UIManager.measureInWindow)
+  for (const rule of FALLBACK_SEVERED_RULES.filter(r => r.type === 'member')) {
+    const memberObj = rule.memberObject || (rule.symbol.includes('.') ? rule.symbol.split('.')[0] : '');
+    const memberProp = rule.memberProperty || (rule.symbol.includes('.') ? rule.symbol.split('.')[1] : rule.symbol);
+    if (memberObj && memberProp) {
+      const memberRegex = new RegExp(`\\b${memberObj}\\s*\\.\\s*${memberProp}\\b`, 'g');
+      let memMatch;
+      while ((memMatch = memberRegex.exec(nonMockCode)) !== null) {
+        violations.push({
+          ruleId: rule.id,
+          package: rule.package,
+          symbol: `${memberObj}.${memberProp}`,
+          replacement: rule.replacement,
+          message: rule.message,
+          template: rule.template,
+          severity: rule.severity || 'hard',
+          line: getLineNumber(memMatch.index)
+        });
+      }
     }
   }
 
@@ -451,12 +762,51 @@ async function main() {
     process.exit(0);
   }
 
+  // ── Anti-Regression Guard: Accidental File Truncation / Wipeout ───────────
+  if (targetFilePath && fs.existsSync(targetFilePath)) {
+    try {
+      const diskContent = fs.readFileSync(targetFilePath, 'utf8');
+      const diskLines = diskContent.split(/\r?\n/).length;
+      const virtLines = virtualDocument.split(/\r?\n/).length;
+      const isMassiveTruncation = diskLines >= 40 && virtLines < diskLines * 0.5 && (diskLines - virtLines) >= 30;
+      const isAccidentalWipe = diskLines >= 20 && virtualDocument.trim().length === 0;
+
+      if (isMassiveTruncation || isAccidentalWipe) {
+        const allowOverride = /(?:\/\/|\/\*)\s*@allow-(?:truncation|large-deletion)\b/i.test(virtualDocument) ||
+                              process.env.TERRAIN_ALLOW_TRUNCATION === '1';
+        if (!allowOverride) {
+          console.error('');
+          console.error('🛑 [RN-TERRAIN PRE-TOOL GATE: SUSPECTED BAD TRUNCATION / CODE REGRESSION]');
+          console.error('─────────────────────────────────────────────────────────────────');
+          console.error(`  Target Surface:  ${normalizedPath}`);
+          console.error(`  Original Lines:  ${diskLines} lines`);
+          console.error(`  Resulting Lines: ${virtLines} lines (Dropped ${diskLines - virtLines} lines / ${Math.round((1 - virtLines/diskLines)*100)}% loss)`);
+          console.error('');
+          console.error('  PROTECTION TRIGGERED:');
+          console.error('  This edit deletes a massive portion of an existing file. This is a common');
+          console.error('  AI failure mode where older features or helper code are accidentally wiped out.');
+          console.error('');
+          console.error('  REMEDIATION:');
+          console.error('  • If you intended to edit a specific part, use a targeted edit rather than');
+          console.error('    overwriting the entire file.');
+          console.error('  • If this deletion is intentional, include the comment `// @allow-truncation`');
+          console.error('    in the file to permit the edit.');
+          console.error('─────────────────────────────────────────────────────────────────');
+          process.exit(2);
+        }
+      }
+    } catch {}
+  }
+
   const RN_PKG_REGEX = /\b(react-native|react-native-reanimated|react-native-gesture-handler|react-native-worklets|@shopify\/react-native-skia|\bexpo\b)\b/;
   const isRnContent = RN_PKG_REGEX.test(virtualDocument);
   const isRnPath = normalizedPath.includes('mobile/') ||
                    normalizedPath.includes('apps/mobile') ||
                    normalizedPath.includes('components/') ||
-                   normalizedPath.includes('screens/');
+                   normalizedPath.includes('screens/') ||
+                   normalizedPath.startsWith('app/') ||
+                   normalizedPath.includes('/app/') ||
+                   normalizedPath.includes('src/');
 
   const isRnTarget = isRnContent || (isRnPath && (ext === '.tsx' || ext === '.jsx'));
 
@@ -593,13 +943,33 @@ async function main() {
   let scannerMod = null;
 
   try {
-    let scannerPkgPath = path.resolve(projectRoot, 'packages', 'scanner', 'dist', 'index.js');
-    if (!fs.existsSync(scannerPkgPath)) {
-      const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-      scannerPkgPath = path.resolve(scriptDir, '..', 'packages', 'scanner', 'dist', 'index.js');
+    const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+    const candidateScannerPaths = [
+      'c:/projects/rn-terrain/packages/scanner/dist/index.js',
+      path.resolve(projectRoot, 'packages', 'scanner', 'dist', 'index.js'),
+      path.resolve(scriptDir, '..', 'packages', 'scanner', 'dist', 'index.js'),
+      path.resolve(projectRoot, 'node_modules', '@intuitui-labs', 'rn-terrain-scanner', 'dist', 'index.js'),
+      path.resolve(scriptDir, '..', 'node_modules', '@intuitui-labs', 'rn-terrain-scanner', 'dist', 'index.js'),
+      path.resolve(projectRoot, 'node_modules', '@intuitui-labs', 'rn-terrain', 'node_modules', '@intuitui-labs', 'rn-terrain-scanner', 'dist', 'index.js'),
+      path.resolve(scriptDir, '..', 'node_modules', '@intuitui-labs', 'rn-terrain', 'node_modules', '@intuitui-labs', 'rn-terrain-scanner', 'dist', 'index.js'),
+    ];
+
+    for (const cand of candidateScannerPaths) {
+      if (fs.existsSync(cand)) {
+        try {
+          scannerMod = await import(pathToFileURL(cand).href);
+          if (scannerMod) break;
+        } catch {}
+      }
     }
-    if (fs.existsSync(scannerPkgPath)) {
-      scannerMod = await import(pathToFileURL(scannerPkgPath).href);
+
+    if (!scannerMod) {
+      try {
+        scannerMod = await import('@intuitui-labs/rn-terrain-scanner');
+      } catch {}
+    }
+
+    if (scannerMod && scannerMod.ScopedAstParser) {
       const parser = new scannerMod.ScopedAstParser();
       ImmuneSystem = scannerMod.ImmuneSystem;
       HermesSentry = scannerMod.HermesSentry;
@@ -690,6 +1060,108 @@ async function main() {
             severedSymbol: 'NitroHybridObject',
             culpritPackage: 'react-native-nitro-modules',
             canonicalRemediation: v.remediation
+          }))
+        );
+        process.exit(2);
+      }
+    } catch {}
+  }
+
+  // 4c. Native Anti-Slop Audit (Mobile Footguns: raw useEffect fetch, leaked env secrets, unvirtualized map in ScrollView)
+  if (virtualDocument.trim().length > 0) {
+    try {
+      let antiSlopFindings = [];
+      if (scannerMod && scannerMod.NativeAntiSlopEngine) {
+        const antiSlopEngine = new scannerMod.NativeAntiSlopEngine();
+        antiSlopFindings = antiSlopEngine.diagnoseSource(virtualDocument, targetFilePath);
+      } else {
+        // Fallback Anti-Slop regex checks
+        const lines = virtualDocument.split(/\r?\n/);
+        // 1. RAW_EFFECT_FETCH
+        const effectBlockRegex = /useEffect\s*\(\s*(?:async\s*)?\(\)\s*=>\s*\{([\s\S]*?)\}\s*(?:,\s*\[[^\]]*\]\s*)?\)/g;
+        let effectMatch;
+        while ((effectMatch = effectBlockRegex.exec(virtualDocument)) !== null) {
+          const blockBody = effectMatch[1] || '';
+          if (/(?:fetch\(|axios\.|supabase\.from|client\.query\()/.test(blockBody)) {
+            const lineIdx = virtualDocument.slice(0, effectMatch.index).split(/\r?\n/).length;
+            antiSlopFindings.push({
+              ruleId: 'RAW_EFFECT_FETCH',
+              severity: 'error',
+              title: 'Raw Data-Fetching in useEffect',
+              message: 'Raw data-fetching inside useEffect detected. Use TanStack Query (useQuery) or PowerSync useLiveQuery.',
+              line: lineIdx,
+              remediationAdvice: 'Migrate to useQuery() from @tanstack/react-query or useLiveQuery() from @powersync/react.'
+            });
+          }
+        }
+        // 2. EXPO_PUBLIC_SECRET_LEAK
+        const secretRegex = /EXPO_PUBLIC_[A-Z0-9_]*(?:SECRET|PRIVATE|SERVICE_ROLE|ADMIN_KEY|TOKEN)[A-Z0-9_]*/g;
+        let secretMatch;
+        while ((secretMatch = secretRegex.exec(virtualDocument)) !== null) {
+          const lineIdx = virtualDocument.slice(0, secretMatch.index).split('\n').length;
+          antiSlopFindings.push({
+            ruleId: 'EXPO_PUBLIC_SECRET_LEAK',
+            severity: 'error',
+            title: 'Potential Secret Leaked in Client Environment Variable',
+            message: `Variable ${secretMatch[0]} appears to contain a secret token/key. Client bundles expose all EXPO_PUBLIC_* variables.`,
+            line: lineIdx,
+            remediationAdvice: 'Store secrets on the server or inject them via secure server routes.'
+          });
+        }
+        // 3. UNVIRTUALIZED_COLLECTION
+        const unvirtualizedRegex = /<ScrollView(?![^>]*\bhorizontal\b)[^>]*>[\s\S]*?\{(?:data|items|surveys|historyItems|users|entities|results|records|submissions|rows|columns|products|cards|list)\.map\(/m;
+        if (unvirtualizedRegex.test(virtualDocument)) {
+          const mapLineIdx = lines.findIndex(l => /\{(?:data|items|surveys|historyItems|users|entities|results|records|submissions|rows|columns|products|cards|list)\.map\(/.test(l));
+          antiSlopFindings.push({
+            ruleId: 'UNVIRTUALIZED_COLLECTION',
+            severity: 'error',
+            title: 'Unvirtualized Collection in ScrollView',
+            message: 'Unvirtualized .map() inside vertical ScrollView degrades frame rate and causes OOM crashes.',
+            line: mapLineIdx >= 0 ? mapLineIdx + 1 : 1,
+            remediationAdvice: 'Replace ScrollView + .map() with FlashList or FlatList.'
+          });
+        }
+      }
+
+      const hardAntiSlop = antiSlopFindings.filter(f => f.severity === 'error');
+      const softAntiSlop = antiSlopFindings.filter(f => f.severity === 'warning');
+
+      if (softAntiSlop.length > 0) {
+        console.error('');
+        console.error('ℹ [RN-TERRAIN ANTI-SLOP ADVISORY: ACTION ALLOWED WITH WARNING]');
+        console.error('─────────────────────────────────────────────────────────────────');
+        for (const sf of softAntiSlop) {
+          console.error(`  • [${sf.ruleId}] ${sf.title} (line ${sf.line}): ${sf.message}`);
+          console.error(`    Remediation: ${sf.remediationAdvice}`);
+        }
+        console.error('─────────────────────────────────────────────────────────────────');
+        console.error('');
+      }
+
+      if (hardAntiSlop.length > 0) {
+        console.error('');
+        console.error('🛑 [RN-TERRAIN NATIVE ANTI-SLOP GATE: ACTION BLOCKED]');
+        console.error('─────────────────────────────────────────────────────────────────');
+        console.error(`  Target Surface: ${normalizedPath}`);
+        console.error('  Status:         MOBILE ANTI-SLOP INVARIANT VIOLATION DETECTED');
+        console.error('');
+        for (const hf of hardAntiSlop) {
+          console.error(`  • [${hf.ruleId}] ${hf.title} (line ${hf.line})`);
+          console.error(`    Detail:      ${hf.message}`);
+          console.error(`    Remediation: ${hf.remediationAdvice}`);
+        }
+        console.error('');
+        console.error('  CRITICAL INSTRUCTION FOR AI AGENT:');
+        console.error('  Mobile anti-slop rules prohibit raw fetch in useEffect, leaked secrets, or unvirtualized collections.');
+        console.error('  Remediate the architecture before writing to disk.');
+        console.error('─────────────────────────────────────────────────────────────────');
+        console.error('');
+        await publishAntibodyGossip(
+          projectRoot,
+          hardAntiSlop.map(v => ({
+            severedSymbol: v.ruleId,
+            culpritPackage: 'react-native',
+            canonicalRemediation: v.remediationAdvice
           }))
         );
         process.exit(2);

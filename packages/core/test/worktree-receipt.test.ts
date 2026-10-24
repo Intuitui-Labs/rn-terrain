@@ -58,4 +58,25 @@ describe('Worktree-Isolated Grounding Receipts', () => {
     expect(inspection.reason).toContain('RECEIPT_FRESH');
     expect(inspection.receipt?.packages['react-native-reanimated']).toBeDefined();
   });
+
+  it('safely handles concurrent parallel writes without JSON corruption', async () => {
+    const packages = Array.from({ length: 30 }, (_, i) => `test-package-${i}`);
+
+    // Execute 30 concurrent receipt writes in parallel
+    await Promise.all(
+      packages.map((pkg, idx) =>
+        new Promise<void>((resolve) => {
+          setTimeout(() => {
+            writeGroundingReceipt(pkg, `1.0.${idx}`, 'tcdi_compass', tempDir);
+            resolve();
+          }, Math.floor(Math.random() * 20));
+        })
+      )
+    );
+
+    const inspection = inspectGroundingReceipt(tempDir);
+    expect(inspection.valid).toBe(true);
+    expect(inspection.receipt).not.toBeNull();
+    expect(Object.keys(inspection.receipt!.packages).length).toBe(30);
+  });
 });
