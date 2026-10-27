@@ -2,15 +2,15 @@
  * @file hermes-bytecode-verifier.ts
  * Headless Hermes Bytecode Verification Engine.
  *
- * Validates JavaScript and TypeScript code against the Hermes engine by compiling
- * to Hermes Bytecode (HBC) in-memory, catching runtime syntax traps, strict-mode violations,
- * and worklet closure capture defects in sub-10ms.
+ * Compiles JavaScript with the target project's Hermes compiler. Static policy
+ * diagnostics remain available without a compiler, but are not bytecode proof.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { parse, type ParserPlugin } from '@babel/parser';
 import _traverse from '@babel/traverse';
 
@@ -18,6 +18,9 @@ const traverse = typeof _traverse === 'function' ? _traverse : (_traverse as any
 
 export interface HermesVerificationResult {
   valid: boolean;
+  status: 'compiled' | 'rejected' | 'unavailable';
+  bytecodeVerified: boolean;
+  compilerPath?: string;
   engineUsed: 'native_hermesc' | 'sovereign_fallback';
   simulationTier: 'NATIVE_HERMESC_BYTECODE' | 'EMULATED_BABEL_AST';
   bytecodeSizeBytes?: number;
@@ -28,49 +31,60 @@ export interface HermesVerificationResult {
   tasteNudge?: string;
 }
 
-export class HermesBytecodeVerifier {
-  private hermescPath: string | null = null;
-  private hasChecked = false;
+type HermesEngineResult = Omit<HermesVerificationResult, 'status' | 'bytecodeVerified'>;
 
-  constructor(customHermescPath?: string) {
-    if (customHermescPath && fs.existsSync(customHermescPath)) {
-      this.hermescPath = customHermescPath;
-      this.hasChecked = true;
-    }
-  }
+export class HermesBytecodeVerifier {
+  private readonly compilerPaths = new Map<string, string | null>();
+
+  constructor(private readonly customHermescPath?: string) {}
 
   /**
    * Discovers the physical hermesc binary on the host system.
    */
   public getHermescPath(projectRoot: string = process.cwd()): string | null {
-    if (this.hasChecked) return this.hermescPath;
-    this.hasChecked = true;
-
-    // 1. Check project node_modules/react-native/sdks/hermesc
-    const candidatePaths = [
-      path.join(projectRoot, 'node_modules', 'react-native', 'sdks', 'hermesc', 'win64-bin', 'hermesc.exe'),
-      path.join(projectRoot, 'node_modules', 'react-native', 'sdks', 'hermesc', 'osx-bin', 'hermesc'),
-      path.join(projectRoot, 'node_modules', 'react-native', 'sdks', 'hermesc', 'linux64-bin', 'hermesc'),
-      path.join(projectRoot, 'node_modules', 'hermes-engine', 'win64-bin', 'hermesc.exe'),
-      path.join(projectRoot, 'node_modules', 'hermes-engine', 'osx-bin', 'hermesc'),
-      path.join(projectRoot, 'node_modules', 'hermes-engine', 'linux64-bin', 'hermesc'),
-    ];
+    if (this.customHermescPath) {
+      return fs.existsSync(this.customHermescPath) ? this.customHermescPath : null;
+    }
+    const root = path.resolve(projectRoot);
+    if (this.compilerPaths.has(root)) return this.compilerPaths.get(root) ?? null;
+    const executable = process.platform === 'win32' ? 'win64-bin/hermesc.exe'
+      : process.platform === 'darwin' ? 'osx-bin/hermesc' : 'linux64-bin/hermesc';
+    const projectRequire = createRequire(path.join(root, 'package.json'));
+    const candidatePaths: string[] = [];
+    try {
+      const rnManifest = projectRequire.resolve('react-native/package.json');
+      const rnRoot = path.dirname(rnManifest);
+      if (process.env.REACT_NATIVE_OVERRIDE_HERMES_DIR) {
+        candidatePaths.push(path.join(process.env.REACT_NATIVE_OVERRIDE_HERMES_DIR, 'build/bin', process.platform === 'win32' ? 'hermesc.exe' : 'hermesc'));
+      }
+      candidatePaths.push(path.join(rnRoot, 'ReactAndroid/hermes-engine/build/hermes/bin', process.platform === 'win32' ? 'hermesc.exe' : 'hermesc'));
+      try {
+        const compilerRoot = path.dirname(createRequire(rnManifest).resolve('hermes-compiler/package.json'));
+        candidatePaths.push(path.join(compilerRoot, 'hermesc', executable));
+      } catch { /* Older React Native releases bundle the compiler under sdks. */ }
+      candidatePaths.push(path.join(rnRoot, 'sdks/hermesc', executable));
+    } catch { /* A standalone JavaScript project may install hermes-compiler directly. */ }
+    try {
+      const compilerRoot = path.dirname(projectRequire.resolve('hermes-compiler/package.json'));
+      candidatePaths.push(path.join(compilerRoot, 'hermesc', executable));
+    } catch { /* Continue to legacy installations and PATH without installing anything. */ }
+    candidatePaths.push(path.join(root, 'node_modules/hermes-engine', executable));
 
     for (const cand of candidatePaths) {
-      if (fs.existsSync(cand)) {
-        this.hermescPath = cand;
-        return this.hermescPath;
+      if (fs.existsSync(cand) && fs.statSync(cand).isFile()) {
+        this.compilerPaths.set(root, cand);
+        return cand;
       }
     }
 
     // 2. Check system PATH
     try {
-      execFileSync('hermesc', ['--version'], { stdio: 'ignore', shell: false });
-      this.hermescPath = 'hermesc';
-      return this.hermescPath;
+      execFileSync('hermesc', ['--version'], { stdio: 'ignore', shell: false, windowsHide: true, timeout: 5000 });
+      this.compilerPaths.set(root, 'hermesc');
+      return 'hermesc';
     } catch {}
 
-    this.hermescPath = null;
+    this.compilerPaths.set(root, null);
     return null;
   }
 
@@ -83,38 +97,46 @@ export class HermesBytecodeVerifier {
     projectRoot: string = process.cwd()
   ): HermesVerificationResult {
     const bin = this.getHermescPath(projectRoot);
-
-    if (bin) {
-      return this.verifyWithNativeHermesc(bin, code, fileName);
-    }
-
-    return this.verifyWithSovereignFallback(code, fileName);
+    const result = bin
+      ? this.verifyWithNativeHermesc(bin, code, fileName)
+      : this.verifyWithSovereignFallback(code, fileName);
+    const bytecodeVerified = result.valid && result.engineUsed === 'native_hermesc';
+    return {
+      ...result,
+      status: bytecodeVerified ? 'compiled' : result.valid ? 'unavailable' : 'rejected',
+      bytecodeVerified,
+    };
   }
 
   private verifyWithNativeHermesc(
     bin: string,
     code: string,
     fileName: string
-  ): HermesVerificationResult {
+  ): HermesEngineResult {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rn-terrain-hermes-'));
-    const tempSrc = path.join(tempDir, fileName.endsWith('.js') ? fileName : `${fileName}.js`);
+    const sourceName = path.posix.basename(fileName.replaceAll('\\', '/'));
+    const tempSrc = path.join(tempDir, sourceName.endsWith('.js') ? sourceName : `${sourceName}.js`);
     const tempOut = path.join(tempDir, 'output.hbc');
 
     try {
-      // Strip TS type annotations if needed or pass directly if JS
+      // Compile the supplied JavaScript; TS/JSX must use the project's real transform first.
       fs.writeFileSync(tempSrc, code, 'utf8');
 
       execFileSync(bin, ['-emit-binary', '-strict', '-O', tempSrc, '-out', tempOut], {
         stdio: ['pipe', 'pipe', 'pipe'],
         maxBuffer: 4 * 1024 * 1024,
         shell: false,
+        windowsHide: true,
+        timeout: 5000,
       });
 
       const size = fs.existsSync(tempOut) ? fs.statSync(tempOut).size : 0;
+      if (size === 0) throw new Error('Hermes exited without producing non-empty bytecode.');
       return {
         valid: true,
         engineUsed: 'native_hermesc',
         simulationTier: 'NATIVE_HERMESC_BYTECODE',
+        compilerPath: bin,
         bytecodeSizeBytes: size,
       };
     } catch (e: any) {
@@ -125,6 +147,7 @@ export class HermesBytecodeVerifier {
         valid: false,
         engineUsed: 'native_hermesc',
         simulationTier: 'NATIVE_HERMESC_BYTECODE',
+        compilerPath: bin,
         error: match ? match[3].trim() : stderr.trim(),
         line: match ? parseInt(match[1], 10) : undefined,
         column: match ? parseInt(match[2], 10) : undefined,
@@ -142,7 +165,7 @@ export class HermesBytecodeVerifier {
   private verifyWithSovereignFallback(
     code: string,
     _fileName: string
-  ): HermesVerificationResult {
+  ): HermesEngineResult {
     const warnings: string[] = [];
 
     // 1. Direct eval in strict mode trap
@@ -152,7 +175,7 @@ export class HermesBytecodeVerifier {
         engineUsed: 'sovereign_fallback',
         simulationTier: 'EMULATED_BABEL_AST',
         error: "Hermes Strict Mode Veto: Direct 'eval()' is forbidden in Hermes engine.",
-        tasteNudge: 'Install hermesc for native C++ bytecode simulation: pnpm add -D hermes-engine',
+        tasteNudge: 'Supply the target project root or its Hermes compiler path for bytecode compilation.',
       };
     }
 
@@ -179,7 +202,7 @@ export class HermesBytecodeVerifier {
             engineUsed: 'sovereign_fallback',
             simulationTier: 'EMULATED_BABEL_AST',
             error: "Hermes Worklet Closure Error: Captured unshareable host object (window/document) inside 'worklet' closure.",
-            tasteNudge: 'Install hermesc for native C++ bytecode simulation: pnpm add -D hermes-engine',
+            tasteNudge: 'Supply the target project root or its Hermes compiler path for bytecode compilation.',
           };
         }
       }
@@ -247,7 +270,7 @@ export class HermesBytecodeVerifier {
       engineUsed: 'sovereign_fallback',
       simulationTier: 'EMULATED_BABEL_AST',
       warnings: warnings.length > 0 ? warnings : undefined,
-      tasteNudge: 'For instant sub-10ms native C++ bytecode verification, ensure hermesc is available.',
+      tasteNudge: 'Static checks only: supply the target project root or its Hermes compiler path for bytecode compilation.',
     };
   }
 }

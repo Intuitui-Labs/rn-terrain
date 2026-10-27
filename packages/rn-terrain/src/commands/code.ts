@@ -479,8 +479,10 @@ export default [
     });
 
   cli
-    .command('verify:hermes [targetPath]', 'Headless Hermes Bytecode Compiler Proof Gate: Run sub-10ms in-memory hermesc verification')
+    .command('verify:hermes [targetPath]', 'Compile JavaScript with the target project Hermes compiler; report static-only checks separately')
     .option('--snippet <code>', 'Code snippet to compile to Hermes bytecode')
+    .option('--project-root <path>', 'Project whose React Native/Hermes installation supplies the compiler')
+    .option('--hermesc <path>', 'Explicit Hermes compiler executable')
     .action((targetPath?: string, options: any = {}) => {
       try {
         let code = options.snippet;
@@ -497,21 +499,32 @@ export default [
           return;
         }
 
-        const verifier = new HermesBytecodeVerifier();
-        const res = verifier.verifyCode(code, file);
+        const verifier = new HermesBytecodeVerifier(options.hermesc);
+        const projectRoot = options.projectRoot ?? (targetPath ? path.dirname(path.resolve(targetPath)) : process.cwd());
+        const res = verifier.verifyCode(code, file, projectRoot);
 
-        console.log(`\n${chalk.bold.underline('⚡  HERMES IN-MEMORY BYTECODE PROOF GATE')}`);
+        if (options.json) {
+          console.log(JSON.stringify(res, null, 2));
+          process.exitCode = res.bytecodeVerified ? 0 : res.valid ? 2 : 1;
+          return;
+        }
+
+        console.log(`\n${chalk.bold.underline('⚡  HERMES COMPILATION CHECK')}`);
         console.log(chalk.dim('─────────────────────────────────────────────────────────────────'));
         console.log(`  Target:      ${chalk.cyan(file)}`);
         console.log(`  Engine:      ${res.engineUsed === 'native_hermesc' ? chalk.green('Native hermesc') : chalk.yellow('Sovereign Fallback')}`);
-        console.log(`  Result:      ${res.valid ? chalk.green.bold('VALID (Hermes HBC Ready)') : chalk.red.bold('INVALID (Syntax/Runtime Trap)')}`);
+        console.log(`  Result:      ${res.bytecodeVerified ? chalk.green.bold('COMPILED (Hermes bytecode verified)') : res.valid ? chalk.yellow.bold('INCONCLUSIVE (static checks only)') : chalk.red.bold('REJECTED')}`);
+        if (res.compilerPath) console.log(`  Compiler:    ${res.compilerPath}`);
         if (res.bytecodeSizeBytes) {
           console.log(`  HBC Size:    ${chalk.bold(res.bytecodeSizeBytes)} bytes`);
         }
         console.log('');
 
-        if (res.valid) {
-          consola.success('Code compiles to Hermes Bytecode without strict-mode or closure capture errors!');
+        if (res.bytecodeVerified) {
+          consola.success('The supplied JavaScript compiled to Hermes bytecode. This does not execute the app or prove worklet safety.');
+        } else if (res.valid) {
+          consola.warn('Static diagnostics found no issue, but no Hermes bytecode was compiled. Supply the project root or compiler path.');
+          process.exitCode = 2;
         } else {
           console.error(`  ${chalk.red.bold('Error:')} Line ${res.line ?? '?'}:${res.column ?? '?'} - ${res.error}`);
           if (res.tasteNudge) {

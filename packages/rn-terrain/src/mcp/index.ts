@@ -592,17 +592,25 @@ export function createMcpServer(): Server {
         {
           name: 'tcdi_hermes_verify',
           description:
-            'Headless Hermes Bytecode Compiler Proof Gate: Run sub-10ms in-memory hermesc compilation to catch syntax errors, strict mode violations, and worklet closure escape bugs before disk write.',
+            'Compile JavaScript using the target project Hermes compiler. Static diagnostics are returned separately and do not prove bytecode compatibility or worklet runtime safety.',
           inputSchema: {
             type: 'object',
             properties: {
               code_snippet: {
                 type: 'string',
-                description: 'JavaScript or TypeScript code snippet to compile and verify.',
+                description: 'JavaScript to compile. Transform TypeScript/JSX through the target project first.',
               },
               file_path: {
                 type: 'string',
                 description: 'Optional file path.',
+              },
+              project_root: {
+                type: 'string',
+                description: 'Target project root used for compiler resolution.',
+              },
+              hermesc_path: {
+                type: 'string',
+                description: 'Optional explicit compiler executable.',
               },
             },
             required: ['code_snippet'],
@@ -1450,9 +1458,11 @@ export function createMcpServer(): Server {
       if (name === 'tcdi_hermes_verify') {
         const code = args?.code_snippet as string;
         const filePath = (args?.file_path as string) || 'virtual-agent-diff.tsx';
-        const verifier = new HermesBytecodeVerifier();
-        const report = verifier.verifyCode(code, filePath);
+        const verifier = new HermesBytecodeVerifier(args?.hermesc_path as string | undefined);
+        const projectRoot = (args?.project_root as string | undefined) ?? path.dirname(path.resolve(filePath));
+        const report = verifier.verifyCode(code, filePath, projectRoot);
         return {
+          isError: !report.bytecodeVerified,
           content: [{ type: 'text', text: JSON.stringify(report, null, 2) }],
         };
       }
