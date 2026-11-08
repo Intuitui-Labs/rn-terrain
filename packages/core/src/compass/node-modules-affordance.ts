@@ -33,6 +33,90 @@ export interface AgentAffordanceCard {
   exportedTypes: string[];
   usageSnippet: string | null;
   preflightInstruction: string;
+  /** What the export walk actually read, so a short list is never mistaken for the whole API. */
+  coverage: ExportCoverage;
+}
+
+export interface ExportCoverage {
+  filesFollowed: number;
+  unread: { from: string; specifier: string; reason: string }[];
+}
+
+type ExportKind = 'type' | 'value';
+
+const DECLARATION = /export\s+(?:declare\s+)?(?:abstract\s+)?(const|let|var|function|class|type|interface|enum|namespace|module)\s+([A-Za-z0-9_$]+)/g;
+const NAMED_LIST = /export\s+(type\s+)?\{([^}]*)\}(?:\s*from\s*['"]([^'"]+)['"])?/g;
+const STAR = /export\s+\*\s+(?:as\s+([A-Za-z0-9_$]+)\s+)?from\s*['"]([^'"]+)['"]/g;
+
+function stripComments(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+}
+
+function resolveDeclarationFile(fromFile: string, specifier: string): string | null {
+  // Declarations may name their siblings by the source extension (`./a.js`, `./a.ts`, `./a.mts`).
+  const base = path.resolve(path.dirname(fromFile), specifier.replace(/\.(?:[mc]?[jt]s|[jt]sx)$/, ''));
+  const candidates = [`${base}.d.ts`, `${base}.d.mts`, `${base}.d.cts`, path.join(base, 'index.d.ts'), path.join(base, 'index.d.mts')];
+  return candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile()) ?? null;
+}
+
+/**
+ * Collects a declaration entry's exported names the way TypeScript resolves them: `export *`
+ * is followed through any depth (never re-exporting a default), `export { a as b } from` yields
+ * `b` without reading its source, and every re-export that could not be read is reported.
+ */
+export function collectExports(entry: string): { names: Map<string, ExportKind>; coverage: ExportCoverage } {
+  const names = new Map<string, ExportKind>();
+  const visited = new Set<string>();
+  const unread: ExportCoverage['unread'] = [];
+  const add = (name: string, kind: ExportKind) => {
+    if (name && name !== 'default' && !names.has(name)) names.set(name, kind);
+  };
+
+  const walk = (file: string) => {
+    if (visited.has(file)) return;
+    visited.add(file);
+    const source = stripComments(fs.readFileSync(file, 'utf-8'));
+
+    for (const [, kind, name] of source.matchAll(DECLARATION)) {
+      if (name) add(name, kind === 'type' || kind === 'interface' ? 'type' : 'value');
+    }
+    for (const [, typeOnly, list] of source.matchAll(NAMED_LIST)) {
+      for (const raw of list?.split(',') ?? []) {
+        const inlineType = /^\s*type\s+/.test(raw);
+        const parts = raw.replace(/^\s*type\s+/, '').trim().split(/\s+as\s+/);
+        add((parts[1] ?? parts[0] ?? '').trim(), typeOnly || inlineType ? 'type' : 'value');
+      }
+    }
+    for (const [, namespace, specifier] of source.matchAll(STAR)) {
+      if (!specifier) continue;
+      if (namespace) {
+        add(namespace, 'value');
+        continue;
+      }
+      if (!specifier.startsWith('.')) {
+        unread.push({ from: file, specifier, reason: 'external package not followed' });
+        continue;
+      }
+      const target = resolveDeclarationFile(file, specifier);
+      if (target) walk(target);
+      else unread.push({ from: file, specifier, reason: 'declaration file not found' });
+    }
+  };
+
+  walk(entry);
+  return { names, coverage: { filesFollowed: visited.size, unread } };
+}
+
+function typesFromExportsEntry(entry: unknown): string | null {
+  if (typeof entry === 'string') return /\.d\.[mc]?ts$/.test(entry) ? entry : null;
+  if (!entry || typeof entry !== 'object') return null;
+  const conditions = entry as Record<string, unknown>;
+  if (typeof conditions.types === 'string') return conditions.types;
+  for (const key of ['import', 'require', 'node', 'default']) {
+    const found = typesFromExportsEntry(conditions[key]);
+    if (found) return found;
+  }
+  return null;
 }
 
 export class NodeModulesAffordanceEngine {
@@ -123,8 +207,9 @@ export class NodeModulesAffordanceEngine {
           typesPath = path.resolve(pkgDir, pkgJson.types);
         } else if (pkgJson.typings) {
           typesPath = path.resolve(pkgDir, pkgJson.typings);
-        } else if (pkgJson.exports?.['.']?.types) {
-          typesPath = path.resolve(pkgDir, pkgJson.exports['.'].types);
+        } else {
+          const fromExports = typesFromExportsEntry(pkgJson.exports?.['.']);
+          if (fromExports) typesPath = path.resolve(pkgDir, fromExports);
         }
       } catch {
         // Fallback
@@ -147,86 +232,19 @@ export class NodeModulesAffordanceEngine {
     const exportedFunctions: string[] = [];
     const exportedTypes: string[] = [];
 
-    // Parse .d.ts if found
+    let coverage: ExportCoverage = { filesFollowed: 0, unread: [] };
     if (typesPath && fs.existsSync(typesPath)) {
-      try {
-        const dtsContent = fs.readFileSync(typesPath, 'utf-8');
-        const exportRegex = /export\s+(?:declare\s+)?(const|function|class|type|interface)\s+([A-Za-z0-9_$]+)/g;
-        let match;
-        while ((match = exportRegex.exec(dtsContent)) !== null) {
-          const kind = match[1];
-          const sym = match[2];
-          if (!sym) continue;
-
-          if (kind === 'type' || kind === 'interface') {
-            exportedTypes.push(sym);
-          } else if (sym.startsWith('use')) {
-            exportedHooks.push(sym);
-          } else if (/^[A-Z]/.test(sym) && !sym.endsWith('Props') && !sym.endsWith('Type')) {
-            exportedComponents.push(sym);
-          } else if (/^[a-z]/.test(sym)) {
-            exportedFunctions.push(sym);
-          } else {
-            exportedTypes.push(sym);
-          }
-        }
-
-        // Also check export { Foo, Bar } or export { Foo as Bar }
-        const namedExportRegex = /export\s*\{\s*([^}]+)\s*\}/g;
-        while ((match = namedExportRegex.exec(dtsContent)) !== null) {
-          const names = match[1]?.split(',') ?? [];
-          for (const rawName of names) {
-            const parts = rawName.trim().split(/\s+as\s+/);
-            const clean = (parts.length > 1 ? parts[1] : parts[0])?.trim();
-            if (!clean || clean.startsWith('type ')) continue;
-
-            if (clean.startsWith('use') && !exportedHooks.includes(clean)) {
-              exportedHooks.push(clean);
-            } else if (/^[A-Z]/.test(clean) && !exportedComponents.includes(clean)) {
-              exportedComponents.push(clean);
-            } else if (/^[a-z]/.test(clean) && !exportedFunctions.includes(clean)) {
-              exportedFunctions.push(clean);
-            }
-          }
-        }
-
-        // Parse shallow relative re-exports (export * from './...')
-        const starExportRegex = /export\s+\*\s+from\s+['"]([^'"]+)['"]/g;
-        while ((match = starExportRegex.exec(dtsContent)) !== null) {
-          const rel = match[1];
-          if (!rel || !rel.startsWith('.')) continue;
-          const candidates = [
-            path.resolve(path.dirname(typesPath), `${rel}.d.ts`),
-            path.resolve(path.dirname(typesPath), rel, 'index.d.ts'),
-            path.resolve(path.dirname(typesPath), `${rel}.d.mts`)
-          ];
-          for (const cand of candidates) {
-            if (fs.existsSync(cand)) {
-              try {
-                const subContent = fs.readFileSync(cand, 'utf-8');
-                let subMatch;
-                const subExportRegex = /export\s+(?:declare\s+)?(const|function|class|type|interface)\s+([A-Za-z0-9_$]+)/g;
-                while ((subMatch = subExportRegex.exec(subContent)) !== null) {
-                  const sym = subMatch[2];
-                  if (!sym) continue;
-                  if (sym.startsWith('use') && !exportedHooks.includes(sym)) {
-                    exportedHooks.push(sym);
-                  } else if (/^[A-Z]/.test(sym) && !sym.endsWith('Props') && !sym.endsWith('Type') && !exportedComponents.includes(sym)) {
-                    exportedComponents.push(sym);
-                  } else if (/^[a-z]/.test(sym) && !exportedFunctions.includes(sym)) {
-                    exportedFunctions.push(sym);
-                  }
-                }
-              } catch {
-                // Ignore sub-file read errors
-              }
-              break;
-            }
-          }
-        }
-      } catch {
-        // Skip unparseable dts
+      const collected = collectExports(typesPath);
+      coverage = collected.coverage;
+      for (const [sym, kind] of collected.names) {
+        if (kind === 'type') exportedTypes.push(sym);
+        else if (sym.startsWith('use')) exportedHooks.push(sym);
+        else if (/^[A-Z]/.test(sym) && !sym.endsWith('Props') && !sym.endsWith('Type')) exportedComponents.push(sym);
+        else if (/^[a-z]/.test(sym)) exportedFunctions.push(sym);
+        else exportedTypes.push(sym);
       }
+    } else {
+      coverage.unread.push({ from: pkgDir, specifier: packageName, reason: 'no declaration entry found' });
     }
 
     // Extract usage snippet from README.md
@@ -254,7 +272,10 @@ export class NodeModulesAffordanceEngine {
       exportedHooks.length > 0 ? `  • Valid Hooks: ${exportedHooks.slice(0, 8).join(', ')}` : null,
       exportedComponents.length > 0 ? `  • Valid Components: ${exportedComponents.slice(0, 8).join(', ')}` : null,
       exportedFunctions.length > 0 ? `  • Valid Functions: ${exportedFunctions.slice(0, 8).join(', ')}` : null,
-      'CRITICAL: Any API not declared in the real .d.ts will fail at compile time. DO NOT hallucinate older Major-N APIs.'
+      `Coverage: Followed ${coverage.filesFollowed} declaration files; ${coverage.unread.length} re-export${coverage.unread.length === 1 ? '' : 's'} not read.`,
+      coverage.unread.length === 0
+        ? 'CRITICAL: Any API not declared in the real .d.ts will fail at compile time. DO NOT hallucinate older Major-N APIs.'
+        : `INCOMPLETE: this list is partial (unread: ${coverage.unread.map((u) => u.specifier).join(', ')}). Check the installed .d.ts before treating a missing API as absent.`
     ].filter(Boolean).join('\n');
 
     return {
@@ -268,7 +289,8 @@ export class NodeModulesAffordanceEngine {
       exportedFunctions,
       exportedTypes,
       usageSnippet,
-      preflightInstruction
+      preflightInstruction,
+      coverage
     };
   }
 

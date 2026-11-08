@@ -153,7 +153,7 @@ export class PhysicalGroundingEngine {
     let affordance: AgentAffordanceCard;
     try {
       affordance = this.affordanceEngine.generateAffordance(packageName);
-    } catch {
+    } catch (error) {
       affordance = {
         packageName,
         installedVersion,
@@ -166,6 +166,10 @@ export class PhysicalGroundingEngine {
         exportedTypes: [],
         usageSnippet: null,
         preflightInstruction: '',
+        coverage: {
+          filesFollowed: 0,
+          unread: [{ from: pkgDir, specifier: packageName, reason: `affordance extraction failed: ${error instanceof Error ? error.message : String(error)}` }],
+        },
       };
     }
 
