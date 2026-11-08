@@ -31,6 +31,8 @@ export interface UpstreamCapabilityGraph {
   totalCapabilities: number;
   nodes: Map<string, PackageCapabilityNode>;
   subpaths: string[];
+  /** Sub-paths whose names could not be read (pattern keys, missing declarations), so counts are partial. */
+  unreadSubpaths?: string[];
 }
 
 export interface ConsumerUsageNode {
@@ -84,6 +86,7 @@ export interface DependencyDifferential {
   isManifestProtected: boolean;
   manifestReason?: string;
   guidanceDossier?: CapabilityGuidanceContract[];
+  unreadSubpaths?: string[];
 }
 
 export interface DifferentialEngineOptions {

@@ -119,7 +119,8 @@ function describeUnread(unread: ExportCoverage['unread']): string {
     .join('; ');
 }
 
-function typesFromExportsEntry(entry: unknown): string | null {
+/** The declaration file a `package.json#exports` entry points to, through any nesting of conditions. */
+export function typesFromExportsEntry(entry: unknown): string | null {
   if (typeof entry === 'string') return /\.d\.[mc]?ts$/.test(entry) ? entry : null;
   if (!entry || typeof entry !== 'object') return null;
   const conditions = entry as Record<string, unknown>;

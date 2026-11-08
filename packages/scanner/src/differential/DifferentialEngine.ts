@@ -177,6 +177,7 @@ export class DifferentialEngine {
       isManifestProtected,
       manifestReason,
       guidanceDossier: guidanceDossier.length > 0 ? guidanceDossier : undefined,
+      unreadSubpaths: upstreamGraph.unreadSubpaths,
     };
   }
 

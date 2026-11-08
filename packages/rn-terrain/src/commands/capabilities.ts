@@ -351,6 +351,16 @@ export function registerCapabilitiesCommands(cli: CAC): void {
           console.log(`  ${chalk.dim('Manifest Protection:')}   ${chalk.green('🛡️ SHIELDED')} (${diff.manifestReason})`);
         }
 
+        // Counts are partial when a sub-path could not be read; say which, never as if complete.
+        // Keys come from the package's own manifest, so only key-shaped ones are printed.
+        const unread = diff.unreadSubpaths ?? [];
+        if (unread.length > 0) {
+          const shown = unread.filter((k) => /^[@A-Za-z0-9._/*-]{1,100}$/.test(k));
+          console.log(
+            `  ${chalk.dim('Coverage:')}              ${chalk.yellow(`partial, ${unread.length} sub-path${unread.length === 1 ? '' : 's'} unread`)}${shown.length > 0 ? chalk.dim(` (${shown.join(', ')})`) : ''}`,
+          );
+        }
+
         if (diff.redundantUsages.length > 0) {
           console.log(`\n  ${chalk.yellow.bold('⚠️  Redundant & Modernization Flags:')}`);
           for (const red of diff.redundantUsages) {

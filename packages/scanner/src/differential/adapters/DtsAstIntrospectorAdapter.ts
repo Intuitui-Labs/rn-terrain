@@ -7,7 +7,11 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { PhysicalCapabilityEngine } from '@intuitui-labs/rn-terrain-core';
+import {
+  collectExports,
+  PhysicalCapabilityEngine,
+  typesFromExportsEntry,
+} from '@intuitui-labs/rn-terrain-core';
 import type { ICapabilityIntrospectorPort } from '../ports/ICapabilityIntrospectorPort.js';
 import type {
   UpstreamCapabilityGraph,
@@ -124,6 +128,8 @@ export class DtsAstIntrospectorAdapter implements ICapabilityIntrospectorPort {
         }
       }
 
+      const unreadSubpaths = this.addSubpathNames(packageName, pkgDir, subpaths, nodes);
+
       if (nodes.size > 0) {
         return {
           packageName,
@@ -131,6 +137,7 @@ export class DtsAstIntrospectorAdapter implements ICapabilityIntrospectorPort {
           totalCapabilities: nodes.size,
           nodes,
           subpaths,
+          unreadSubpaths,
         };
       }
     } catch {
@@ -235,6 +242,71 @@ export class DtsAstIntrospectorAdapter implements ICapabilityIntrospectorPort {
       nodes,
       subpaths: ['.'],
     };
+  }
+
+  /**
+   * Adds the value names each sub-path exports (`hono/cors` → `cors`), which the consumer scanner
+   * records by name. Returns, sorted, the sub-paths whose names could not all be read.
+   */
+  private addSubpathNames(
+    packageName: string,
+    pkgDir: string,
+    subpaths: string[],
+    nodes: Map<string, PackageCapabilityNode>,
+  ): string[] {
+    const keys = subpaths.filter((key) => key !== '.' && key !== './package.json');
+    if (!pkgDir) return keys.sort();
+    const exportsMap: unknown = JSON.parse(fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8')).exports;
+    const unread: string[] = [];
+
+    for (const key of keys) {
+      const entry = exportsMap && typeof exportsMap === 'object' ? (exportsMap as Record<string, unknown>)[key] : undefined;
+      // A pattern key (`./*`) names files, not a fixed API, so it is reported rather than expanded.
+      const dts = key.includes('*') ? null : this.subpathDeclarations(pkgDir, entry);
+      if (!dts) {
+        unread.push(key);
+        continue;
+      }
+      const { names, coverage } = collectExports(dts);
+      if (coverage.unread.length > 0) unread.push(key);
+      for (const [name, kind] of names) {
+        const id = `${packageName}:${name}`;
+        if (kind === 'type' || nodes.has(id)) continue;
+        nodes.set(id, {
+          id,
+          packageName,
+          subpath: key,
+          name,
+          kind: /^use[A-Z]/.test(name) ? 'HOOK' : /^[A-Z][a-zA-Z0-9]*$/.test(name) ? 'COMPONENT' : 'FUNCTION',
+          isDeprecated: false,
+        });
+      }
+    }
+    return unread.sort();
+  }
+
+  /** The `types` condition, or else the declaration file beside the runtime file. */
+  private subpathDeclarations(pkgDir: string, entry: unknown): string | null {
+    const typed = typesFromExportsEntry(entry);
+    if (typed) {
+      const file = path.resolve(pkgDir, typed);
+      return fs.existsSync(file) ? file : null;
+    }
+    const runtime = this.runtimeTarget(entry);
+    if (!runtime) return null;
+    const base = path.resolve(pkgDir, runtime).replace(/\.(?:[mc]?js)$/, '');
+    return ['.d.ts', '.d.mts', '.d.cts'].map((ext) => base + ext).find((f) => fs.existsSync(f)) ?? null;
+  }
+
+  private runtimeTarget(entry: unknown): string | null {
+    if (typeof entry === 'string') return entry;
+    if (!entry || typeof entry !== 'object') return null;
+    const conditions = entry as Record<string, unknown>;
+    for (const key of ['import', 'require', 'node', 'default']) {
+      const found = this.runtimeTarget(conditions[key]);
+      if (found) return found;
+    }
+    return null;
   }
 
   private resolveDtsFromExportTarget(
