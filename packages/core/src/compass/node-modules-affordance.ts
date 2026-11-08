@@ -107,6 +107,18 @@ export function collectExports(entry: string): { names: Map<string, ExportKind>;
   return { names, coverage: { filesFollowed: visited.size, unread } };
 }
 
+// Specifiers come from third-party declaration files and the preflight text goes into an agent's
+// prompt, so only names shaped like module specifiers are quoted; anything else is counted.
+const MODULE_SPECIFIER = /^[@A-Za-z0-9._/-]{1,100}$/;
+
+function describeUnread(unread: ExportCoverage['unread']): string {
+  const shown = unread.map((u) => u.specifier).filter((s) => MODULE_SPECIFIER.test(s));
+  const withheld = unread.length - shown.length;
+  return [shown.length > 0 ? `unread: ${shown.join(', ')}` : '', withheld > 0 ? `${withheld} withheld, not module names` : '']
+    .filter(Boolean)
+    .join('; ');
+}
+
 function typesFromExportsEntry(entry: unknown): string | null {
   if (typeof entry === 'string') return /\.d\.[mc]?ts$/.test(entry) ? entry : null;
   if (!entry || typeof entry !== 'object') return null;
@@ -275,7 +287,7 @@ export class NodeModulesAffordanceEngine {
       `Coverage: Followed ${coverage.filesFollowed} declaration files; ${coverage.unread.length} re-export${coverage.unread.length === 1 ? '' : 's'} not read.`,
       coverage.unread.length === 0
         ? 'CRITICAL: Any API not declared in the real .d.ts will fail at compile time. DO NOT hallucinate older Major-N APIs.'
-        : `INCOMPLETE: this list is partial (unread: ${coverage.unread.map((u) => u.specifier).join(', ')}). Check the installed .d.ts before treating a missing API as absent.`
+        : `INCOMPLETE: this list is partial (${describeUnread(coverage.unread)}). Check the installed .d.ts before treating a missing API as absent.`
     ].filter(Boolean).join('\n');
 
     return {
