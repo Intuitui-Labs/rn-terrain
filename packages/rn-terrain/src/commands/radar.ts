@@ -86,8 +86,21 @@ export function registerRadarCommands(cli: CAC): void {
 
   cli
     .command('radar:upstream [package]', 'Query upstream package registries for multi-channel releases (latest, preview, nightly)')
+    .option('--workspace, -w', 'Scan all monorepo workspace manifests and pnpm-workspace.yaml overrides')
+    .option('--filter <pattern>', 'Filter workspace manifests by package name or path (e.g. gurudevi-mobile)')
+    .option('--no-overrides', 'Exclude pnpm-workspace.yaml overrides during workspace scan')
+    .option('--tier <tier>', 'Filter results by architectural tier (1-4)')
+    .option('--updates-only', 'Only include packages with available updates or previews')
     .option('--json', 'Output findings as JSON')
-    .action(async (packageName?: string, options: { json?: boolean } = {}) => {
+    .action(async (packageName?: string, options: {
+      workspace?: boolean;
+      w?: boolean;
+      filter?: string;
+      overrides?: boolean;
+      tier?: string;
+      updatesOnly?: boolean;
+      json?: boolean;
+    } = {}) => {
       try {
         const { UpstreamRadarEngine } = await import('@intuitui-labs/rn-terrain-core');
         const radar = new UpstreamRadarEngine();
@@ -105,14 +118,66 @@ export function registerRadarCommands(cli: CAC): void {
           return;
         }
 
+        const isWorkspace = Boolean(options.workspace || options.w || options.filter);
+        const parsedTier = options.tier ? (Number(options.tier) as 1 | 2 | 3 | 4) : undefined;
+
+        if (isWorkspace) {
+          if (!options.json) {
+            consola.info(`Scanning monorepo workspace${options.filter ? ` (filter: ${options.filter})` : ''} against upstream registries...`);
+          }
+          const report = await radar.scanWorkspace(process.cwd(), {
+            filter: options.filter,
+            includeOverrides: options.overrides !== false,
+            tier: parsedTier,
+            updatesOnly: Boolean(options.updatesOnly),
+          });
+
+          if (options.json) {
+            console.log(JSON.stringify(report, null, 2));
+            return;
+          }
+
+          console.log(`\n${chalk.bold.underline('🛰️  UPSTREAM RADAR: MONOREPO WORKSPACE INTELLIGENCE')}`);
+          console.log(chalk.dim('─────────────────────────────────────────────────────────────────'));
+          console.log(`  Manifests: ${chalk.bold(report.manifestsScanned)} | Overrides: ${chalk.bold(report.overridesScanned)} | Scanned: ${chalk.bold(report.packagesScanned)} | Updates: ${chalk.green.bold(report.totalWithUpdates)} | Previews: ${chalk.yellow.bold(report.totalWithPreviews)} | Divergences: ${report.totalDivergentPackages > 0 ? chalk.red.bold(report.totalDivergentPackages) : chalk.green('0')}\n`);
+
+          if (report.divergences.length > 0) {
+            console.log(`  ${chalk.red.bold('⚠️  VERSION DIVERGENCES (DUPLICATES ACROSS WORKSPACE):')}`);
+            for (const div of report.divergences) {
+              const summary = div.versions.map((v) => `${chalk.yellow(v.version)} (${v.sources.slice(0, 2).join(', ')})`).join(' vs ');
+              console.log(`     • ${chalk.bold(div.packageName)}: ${summary}`);
+            }
+            console.log('');
+          }
+
+          for (const r of report.results) {
+            if (!r.drift.hasUpdate && !r.drift.hasPreview) continue;
+            const tierBadge = chalk.magenta(`[T${r.tier}]`);
+            const dupBadge = r.hasVersionDivergence ? chalk.red(' [DIVERGENT]') : '';
+            const srcLabel = r.sources?.length ? chalk.dim(` [${r.sources.slice(0, 3).join(', ')}${r.sources.length > 3 ? ` +${r.sources.length - 3}` : ''}]`) : '';
+            console.log(`  ${tierBadge} ${chalk.bold(r.packageName)} (installed: ${chalk.dim(r.installedVersion)})${dupBadge}${srcLabel}`);
+            if (r.channels.latest) console.log(`      Latest:  ${chalk.green(r.channels.latest)}${r.drift.majorDiff > 0 ? chalk.red(` (+${r.drift.majorDiff} majors)`) : ''}`);
+            if (r.channels.preview) console.log(`      Preview: ${chalk.yellow(r.channels.preview)}`);
+            if (r.channels.nightly) console.log(`      Nightly: ${chalk.dim(r.channels.nightly)}`);
+          }
+          console.log('');
+          return;
+        }
+
         const pkgPath = path.resolve(process.cwd(), 'package.json');
         if (!fs.existsSync(pkgPath)) {
           consola.error('No package.json found in current directory.');
           return;
         }
 
-        consola.info('Scanning workspace package.json against upstream registries...');
-        const report = await radar.scanPackageJson(pkgPath);
+        if (!options.json) consola.info('Scanning workspace package.json against upstream registries...');
+        const rawReport = await radar.scanPackageJson(pkgPath);
+        const filteredResults = rawReport.results.filter((r) => {
+          if (parsedTier && r.tier !== parsedTier) return false;
+          if (options.updatesOnly && !r.drift.hasUpdate && !r.drift.hasPreview) return false;
+          return true;
+        });
+        const report = { ...rawReport, results: filteredResults };
 
         if (options.json) {
           console.log(JSON.stringify(report, null, 2));

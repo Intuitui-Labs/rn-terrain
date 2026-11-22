@@ -18,6 +18,7 @@ export interface GuardrailCheckOptions {
   targetVersion: string;
   codeSnippet: string;
   filePath?: string;
+  verifiedPhysicalExports?: Set<string>;
 }
 
 export interface GuardrailVerdict {
@@ -67,7 +68,16 @@ export class AgentGuardrail {
       };
     }
 
-    const findings = this.matcher.scanSource(filePath, options.codeSnippet);
+    const packageVersions: Record<string, string> = {};
+    if (options.packageName && options.targetVersion) {
+      packageVersions[options.packageName] = options.targetVersion;
+    }
+    const findings = this.matcher.scanSource(
+      filePath,
+      options.codeSnippet,
+      packageVersions,
+      options.verifiedPhysicalExports
+    );
 
     const severedViolations = findings.filter(
       (f) => f.severity === 'UNSUPPORTED_REMOVED' || f.severity === 'BROKEN_DEFECTIVE'
@@ -77,7 +87,11 @@ export class AgentGuardrail {
     // Run Scoped AST Invariant Visitor for 100% parity with .agents/gate.mjs
     try {
       const parser = new ScopedAstParser();
-      const astViolations = parser.parseAndScan(options.codeSnippet, { filePath });
+      const astViolations = parser.parseAndScan(options.codeSnippet, {
+        filePath,
+        packageVersions,
+        verifiedPhysicalExports: options.verifiedPhysicalExports
+      });
       for (const v of astViolations) {
         const isHard = v.severity !== 'soft';
         const finding: PatternFinding = {

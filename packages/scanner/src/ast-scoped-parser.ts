@@ -17,6 +17,7 @@
 
 import { parse, type ParserPlugin } from '@babel/parser';
 import _traverse from '@babel/traverse';
+import semver from 'semver';
 import { CANONICAL_SEVERED_RULES, type SeveredRule } from './rules/canonical-severed-rules.js';
 
 // Handle ESM default import interop for Babel traverse
@@ -38,6 +39,12 @@ export interface ParseOptions {
   rules?: SeveredRule[];
   filePath?: string;
   ignoreTestMocks?: boolean;
+  packageVersions?: Record<string, string>;
+  /**
+   * Symbols verified directly from installed node_modules .d.ts without @deprecated tags.
+   * If a rule matches an active export and is NOT a GHOST_NATIVE_API, the physical substrate overrides the rule.
+   */
+  verifiedPhysicalExports?: Set<string>;
 }
 
 /**
@@ -166,9 +173,29 @@ export class ScopedAstParser {
       }
     }
 
-    const importRules = activeRules.filter(r => r.type === 'import');
-    const callRules = activeRules.filter(r => r.type === 'call');
-    const memberRules = activeRules.filter(r => r.type === 'member');
+    const isRuleActiveForVersion = (r: SeveredRule): boolean => {
+      // Tier 1: Substrate Sovereignty Override
+      // If symbol physically exists in node_modules and is NOT a GHOST_NATIVE_API, disk substrate overrides static table
+      if (options.verifiedPhysicalExports && r.classification !== 'GHOST_NATIVE_API') {
+        const fullKey = `${r.package}:${r.symbol}`;
+        if (options.verifiedPhysicalExports.has(fullKey) || options.verifiedPhysicalExports.has(r.symbol)) {
+          return false;
+        }
+      }
+
+      if (!options.packageVersions || !options.packageVersions[r.package]) return true;
+      const rawVer = options.packageVersions[r.package];
+      if (!rawVer) return true;
+      const ver = semver.clean(rawVer) || semver.minVersion(rawVer)?.version;
+      if (!ver) return true;
+      if (r.minBreakingVersion && semver.lt(ver, r.minBreakingVersion)) return false;
+      if (r.maxBreakingVersion && semver.gte(ver, r.maxBreakingVersion)) return false;
+      return true;
+    };
+
+    const importRules = activeRules.filter(r => r.type === 'import' && isRuleActiveForVersion(r));
+    const callRules = activeRules.filter(r => r.type === 'call' && isRuleActiveForVersion(r));
+    const memberRules = activeRules.filter(r => r.type === 'member' && isRuleActiveForVersion(r));
 
     // Local scope binding map: identifier -> package name (e.g. 'Reanimated' -> 'react-native-reanimated')
     const namespaceBindings = new Map<string, string>();

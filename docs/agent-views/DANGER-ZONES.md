@@ -1,6 +1,6 @@
 # 🚨 AGENT DANGER ZONES: Severed APIs & Banned Patterns
 *Auto-synthesized by rn-terrain CuratedKnowledgeBridge from curated architectural knowledge vault*
-*Last updated: 2026-10-23T20:03:57.661Z*
+*Last updated: 2026-11-08T14:45:41.658Z*
 
 > **CRITICAL FOR AI CODING AGENTS**:
 > Probabilistic next-token prediction causes LLMs to generate outdated 2021–2023 APIs.

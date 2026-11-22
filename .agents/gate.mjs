@@ -92,7 +92,8 @@ const panGesture = Gesture.Pan()
     type: 'import',
     replacement: "'interpolate()' from 'react-native-reanimated'",
     message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead.",
-    minBreakingVersion: '2.0.0'
+    minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0'
   },
   {
     id: 'reanimated-v1-interpolate-node',
@@ -102,6 +103,7 @@ const panGesture = Gesture.Pan()
     replacement: "'interpolate()' from 'react-native-reanimated'",
     message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead.",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0',
     template: `import { interpolate, Extrapolation } from 'react-native-reanimated';
 
 const output = interpolate(
@@ -119,6 +121,7 @@ const output = interpolate(
     replacement: 'Layout Animations (FadeIn, SlideIn, LinearTransition)',
     message: "'Transition' from Reanimated v1 was removed. Use modern declarative layout transitions.",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0',
     template: `import Animated, { FadeIn, SlideInRight, LinearTransition } from 'react-native-reanimated';
 
 <Animated.View
@@ -135,6 +138,7 @@ const output = interpolate(
     replacement: "'useSharedValue()' from 'react-native-reanimated'",
     message: "Reanimated v1 'Value' nodes are obsolete in the New Architecture worklet runtime. Use 'useSharedValue()'.",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0',
     template: `import { useSharedValue } from 'react-native-reanimated';
 
 const progress = useSharedValue(0);`
@@ -146,8 +150,9 @@ const progress = useSharedValue(0);`
     symbol: 'usePanGesture',
     type: 'import',
     replacement: "'Gesture.Pan()' with <GestureDetector>",
-    message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>.",
-    minBreakingVersion: '2.0.0'
+    message: "'usePanGesture' was removed in RNGH 2.0 (and reintroduced as a modern hook in RNGH 3.0+).",
+    minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '3.0.0'
   },
   {
     id: 'rngh-v1-use-pan-gesture',
@@ -155,8 +160,9 @@ const progress = useSharedValue(0);`
     symbol: 'usePanGesture',
     type: 'call',
     replacement: "'Gesture.Pan()' with <GestureDetector>",
-    message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>.",
+    message: "'usePanGesture' was removed in RNGH 2.0 (and reintroduced as a modern hook in RNGH 3.0+).",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '3.0.0',
     template: `import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 const panGesture = Gesture.Pan().onUpdate(() => { 'worklet'; });
@@ -214,6 +220,7 @@ interface ComponentProps extends ViewProps {
     package: 'react-native',
     symbol: 'findNodeHandle',
     type: 'call',
+    classification: 'GHOST_NATIVE_API',
     replacement: "'useAnimatedRef' from 'react-native-reanimated' or native component ref",
     message: "'findNodeHandle' is severed and removed in React Native New Architecture (Fabric). Use direct refs or 'useAnimatedRef'.",
     minBreakingVersion: '0.76.0',
@@ -226,6 +233,7 @@ const aRef = useAnimatedRef();`
     package: 'react-native',
     symbol: 'findNodeHandle',
     type: 'import',
+    classification: 'GHOST_NATIVE_API',
     replacement: "'useAnimatedRef' from 'react-native-reanimated' or native component ref",
     message: "'findNodeHandle' is severed and removed in React Native New Architecture (Fabric). Use direct refs.",
     minBreakingVersion: '0.76.0'
@@ -235,6 +243,7 @@ const aRef = useAnimatedRef();`
     package: 'react-native',
     symbol: 'measureInWindow',
     type: 'member',
+    classification: 'GHOST_NATIVE_API',
     memberObject: 'UIManager',
     memberProperty: 'measureInWindow',
     replacement: "Call '.measureInWindow()' directly on the component ref",
@@ -249,6 +258,7 @@ const aRef = useAnimatedRef();`
     package: 'react-native',
     symbol: 'removeEventListener',
     type: 'member',
+    classification: 'GHOST_NATIVE_API',
     memberObject: 'BackHandler',
     memberProperty: 'removeEventListener',
     replacement: "Call '.remove()' on the subscription returned by 'BackHandler.addEventListener'",
@@ -569,10 +579,37 @@ function extractImportedPackages(sourceCode) {
 }
 
 // Light scoped AST visitor fallback with comment and string immunity
-function fallbackScopedScan(sourceCode) {
+function fallbackScopedScan(sourceCode, packageVersions = {}, verifiedPhysicalExports = new Set()) {
   if (/(?:\/\/|\/\*)\s*@rn-terrain-ignore-file\b/i.test(sourceCode)) {
     return [];
   }
+
+  const isRuleActive = (r) => {
+    // Tier 1: Substrate Sovereignty Override
+    if (verifiedPhysicalExports && r.classification !== 'GHOST_NATIVE_API') {
+      const fullKey = `${r.package}:${r.symbol}`;
+      if (verifiedPhysicalExports.has(fullKey) || verifiedPhysicalExports.has(r.symbol)) {
+        return false;
+      }
+    }
+
+    if (!r.package || !packageVersions[r.package]) return true;
+    const raw = packageVersions[r.package];
+    const match = raw.match(/(\d+\.\d+\.\d+)/);
+    if (!match) return true;
+    const vParts = match[1].split('.').map(Number);
+    const toNum = (p) => p[0] * 1000000 + p[1] * 1000 + p[2];
+    const curr = toNum(vParts);
+    if (r.minBreakingVersion) {
+      const minP = r.minBreakingVersion.split('.').map(Number);
+      if (curr < toNum(minP)) return false;
+    }
+    if (r.maxBreakingVersion) {
+      const maxP = r.maxBreakingVersion.split('.').map(Number);
+      if (curr >= toNum(maxP)) return false;
+    }
+    return true;
+  };
 
   const violations = [];
   // Strip single-line and multi-line comments
@@ -591,7 +628,7 @@ function fallbackScopedScan(sourceCode) {
     const specifiers = rawSpecifiers.split(',').map(s => s.trim().split(/\s+as\s+/)[0]).filter(Boolean);
 
     for (const spec of specifiers) {
-      const rule = FALLBACK_SEVERED_RULES.find(r => r.type === 'import' && r.package === sourcePkg && r.symbol === spec);
+      const rule = FALLBACK_SEVERED_RULES.find(r => r.type === 'import' && r.package === sourcePkg && r.symbol === spec && isRuleActive(r));
       if (rule) {
         violations.push({
           ruleId: rule.id,
@@ -616,7 +653,7 @@ function fallbackScopedScan(sourceCode) {
     const specifiers = rawSpecifiers.split(',').map(s => s.trim().split(/\s*:\s*/)[0]).filter(Boolean);
 
     for (const spec of specifiers) {
-      const rule = FALLBACK_SEVERED_RULES.find(r => r.package === sourcePkg && r.symbol === spec);
+      const rule = FALLBACK_SEVERED_RULES.find(r => r.package === sourcePkg && r.symbol === spec && isRuleActive(r));
       if (rule) {
         violations.push({
           ruleId: rule.id,
@@ -634,7 +671,7 @@ function fallbackScopedScan(sourceCode) {
 
   // Check calls (excluding calls inside jest.mock)
   const nonMockCode = strippedCode.replace(/jest\.mock\s*\([\s\S]*?\);?/g, (m) => ' '.repeat(m.length));
-  for (const rule of FALLBACK_SEVERED_RULES.filter(r => r.type === 'call')) {
+  for (const rule of FALLBACK_SEVERED_RULES.filter(r => r.type === 'call' && isRuleActive(r))) {
     const escapedSymbol = rule.symbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const callRegex = new RegExp(`\\b${escapedSymbol}\\s*\\(`, 'g');
     let callMatch;
@@ -653,7 +690,7 @@ function fallbackScopedScan(sourceCode) {
   }
 
   // Check member accesses (e.g. BackHandler.removeEventListener, UIManager.measureInWindow)
-  for (const rule of FALLBACK_SEVERED_RULES.filter(r => r.type === 'member')) {
+  for (const rule of FALLBACK_SEVERED_RULES.filter(r => r.type === 'member' && isRuleActive(r))) {
     const memberObj = rule.memberObject || (rule.symbol.includes('.') ? rule.symbol.split('.')[0] : '');
     const memberProp = rule.memberProperty || (rule.symbol.includes('.') ? rule.symbol.split('.')[1] : rule.symbol);
     if (memberObj && memberProp) {
@@ -969,16 +1006,26 @@ async function main() {
       } catch {}
     }
 
+    // Read package versions from local package.json if present
+    const packageVersions = {};
+    try {
+      const localPkgJsonPath = path.resolve(projectRoot, 'package.json');
+      if (fs.existsSync(localPkgJsonPath)) {
+        const pj = JSON.parse(fs.readFileSync(localPkgJsonPath, 'utf8'));
+        Object.assign(packageVersions, pj.dependencies || {}, pj.devDependencies || {});
+      }
+    } catch {}
+
     if (scannerMod && scannerMod.ScopedAstParser) {
       const parser = new scannerMod.ScopedAstParser();
       ImmuneSystem = scannerMod.ImmuneSystem;
       HermesSentry = scannerMod.HermesSentry;
-      violations = parser.parseAndScan(virtualDocument, { filePath: targetFilePath });
+      violations = parser.parseAndScan(virtualDocument, { filePath: targetFilePath, packageVersions });
     } else {
-      violations = fallbackScopedScan(virtualDocument);
+      violations = fallbackScopedScan(virtualDocument, packageVersions);
     }
   } catch {
-    violations = fallbackScopedScan(virtualDocument);
+    violations = fallbackScopedScan(virtualDocument, packageVersions);
   }
 
   // 4a. Parametric Hallucination Honeypot Engine Trapdoors

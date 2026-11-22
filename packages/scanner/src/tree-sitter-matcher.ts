@@ -7,6 +7,7 @@
  */
 
 import { parse, Lang, type SgNode } from '@ast-grep/napi';
+import semver from 'semver';
 
 export interface CodePatternRule {
   id: string;
@@ -15,6 +16,9 @@ export interface CodePatternRule {
   pattern: string;
   replacement?: string;
   message: string;
+  minVersion?: string;
+  maxVersion?: string;
+  classification?: 'GHOST_NATIVE_API' | 'EXTRACTED_OR_MIGRATED';
 }
 
 export interface PatternFinding {
@@ -42,14 +46,16 @@ export class TreeSitterCodeMatcher {
   }
 
   private registerDefaultRules(): void {
-    // 1. RNGH v1 legacy hook: usePanGesture
+    // 1. RNGH v1 legacy hook: usePanGesture (only for RNGH 2.x; RNGH 3.0+ re-introduced modern hook)
     this.registerRule({
       id: 'rngh-v1-use-pan-gesture',
       package: 'react-native-gesture-handler',
       severity: 'UNSUPPORTED_REMOVED',
       pattern: 'usePanGesture($$$ARGS)',
       replacement: 'Gesture.Pan()',
-      message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with GestureDetector."
+      message: "'usePanGesture' was removed in RNGH 2.0 (reintroduced in RNGH 3.0+).",
+      minVersion: '2.0.0',
+      maxVersion: '3.0.0'
     });
 
     // 2. Reanimated v2 legacy hook: useAnimatedGestureHandler
@@ -138,7 +144,12 @@ export class TreeSitterCodeMatcher {
     }
   }
 
-  public scanSource(filePath: string, sourceCode: string): PatternFinding[] {
+  public scanSource(
+    filePath: string,
+    sourceCode: string,
+    packageVersions?: Record<string, string>,
+    verifiedPhysicalExports?: Set<string>
+  ): PatternFinding[] {
     const findings: PatternFinding[] = [];
     const lang = filePath.endsWith('.tsx') || filePath.endsWith('.jsx') ? Lang.Tsx : Lang.TypeScript;
 
@@ -155,6 +166,22 @@ export class TreeSitterCodeMatcher {
     }
 
     for (const rule of this.rules) {
+      if (verifiedPhysicalExports && rule.classification !== 'GHOST_NATIVE_API') {
+        const sym = rule.id.split('-').slice(2).join('-');
+        if (verifiedPhysicalExports.has(rule.id) || (sym && verifiedPhysicalExports.has(sym))) {
+          continue;
+        }
+      }
+      if (packageVersions && rule.package && packageVersions[rule.package]) {
+        const rawVer = packageVersions[rule.package];
+        if (rawVer) {
+          const ver = semver.clean(rawVer) || semver.minVersion(rawVer)?.version;
+          if (ver) {
+            if (rule.minVersion && semver.lt(ver, rule.minVersion)) continue;
+            if (rule.maxVersion && semver.gte(ver, rule.maxVersion)) continue;
+          }
+        }
+      }
       try {
         const matches = rootNode.findAll(rule.pattern);
         for (const match of matches) {

@@ -13,6 +13,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import semver from 'semver';
 import { parse, Lang, type SgNode } from '@ast-grep/napi';
 import { CANONICAL_SEVERED_RULES, type SeveredRule } from './rules/canonical-severed-rules.js';
 
@@ -182,7 +183,7 @@ export class TcdiStackDoctor {
           : 'DEPRECATED in Reanimated v3: Migrate to RNGH Gesture API.',
     });
 
-    // 4. RNGH v1 legacy usePanGesture hook
+    // 4. RNGH v1 legacy usePanGesture hook (only for RNGH 2.x - RNGH 3.0+ re-introduced modern usePanGesture hook)
     this.rules.push({
       id: 'rn/rngh-v1-legacy-pan',
       category: 'GESTURE_PERF',
@@ -190,11 +191,20 @@ export class TcdiStackDoctor {
       targetSymbol: 'usePanGesture',
       pattern: 'usePanGesture($$$ARGS)',
       triggerWords: ['usePanGesture'],
-      title: 'Legacy usePanGesture hook',
-      message: 'usePanGesture was an experimental RNGH 1.x hook removed in RNGH 2.0+.',
-      remediationAdvice: 'Use Gesture.Pan() and wrap your component in <GestureDetector gesture={pan}>.',
-      resolveSeverity: () => 'error',
-      resolveTemporalNote: () => 'REMOVED since RNGH 2.0 (2021).',
+      title: 'Legacy usePanGesture hook in RNGH 2.x',
+      message: 'usePanGesture was removed in RNGH 2.x (and restored as canonical hook in RNGH 3.0+).',
+      remediationAdvice: 'If on RNGH 2.x, use Gesture.Pan() with <GestureDetector>. If on RNGH 3.x+, use the modern usePanGesture hook.',
+      resolveSeverity: (stack) => {
+        const ghVer = stack.gestureHandler;
+        if (ghVer && semver.validRange(ghVer)) {
+          const minVer = semver.minVersion(ghVer);
+          if (minVer && semver.gte(minVer, '3.0.0')) {
+            return 'off'; // Valid modern hook in RNGH v3
+          }
+        }
+        return 'error';
+      },
+      resolveTemporalNote: () => 'Removed in RNGH 2.0; reintroduced as modern canonical hook in RNGH 3.0+.',
     });
 
     // 5. AsyncStorage from react-native core

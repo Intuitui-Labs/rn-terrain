@@ -13,10 +13,17 @@ export interface SeveredRule {
   replacement: string;
   message: string;
   minBreakingVersion?: string;
+  maxBreakingVersion?: string;
   memberObject?: string;
   memberProperty?: string;
   template?: string;
   severity?: 'hard' | 'soft';
+  /**
+   * 'GHOST_NATIVE_API': Symbol is still stubbed or typed in .d.ts, but its native C++/JSI implementation
+   * was severed at runtime (e.g. UIManager.measureInWindow in Bridgeless). Bypasses substrate override.
+   * 'EXTRACTED_OR_MIGRATED': Symbol was moved to another package or replaced by new paradigm.
+   */
+  classification?: 'GHOST_NATIVE_API' | 'EXTRACTED_OR_MIGRATED';
 }
 
 export const CANONICAL_SEVERED_RULES: SeveredRule[] = [
@@ -74,7 +81,8 @@ const panGesture = Gesture.Pan()
     type: 'import',
     replacement: "'interpolate()' from 'react-native-reanimated'",
     message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead.",
-    minBreakingVersion: '2.0.0'
+    minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0'
   },
   {
     id: 'reanimated-v1-interpolate-node',
@@ -84,6 +92,7 @@ const panGesture = Gesture.Pan()
     replacement: "'interpolate()' from 'react-native-reanimated'",
     message: "'interpolateNode' is a legacy Reanimated v1 API removed in modern versions. Use 'interpolate()' instead.",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0',
     template: `import { interpolate, Extrapolation } from 'react-native-reanimated';
 
 const output = interpolate(
@@ -101,6 +110,7 @@ const output = interpolate(
     replacement: 'Layout Animations (FadeIn, SlideIn, LinearTransition)',
     message: "'Transition' from Reanimated v1 was removed. Use modern declarative layout transitions.",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0',
     template: `import Animated, { FadeIn, SlideInRight, LinearTransition } from 'react-native-reanimated';
 
 <Animated.View
@@ -117,6 +127,7 @@ const output = interpolate(
     replacement: "'useSharedValue()' from 'react-native-reanimated'",
     message: "Reanimated v1 'Value' nodes are obsolete in the New Architecture worklet runtime. Use 'useSharedValue()'.",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '4.0.0',
     template: `import { useSharedValue } from 'react-native-reanimated';
 
 const progress = useSharedValue(0);`
@@ -129,8 +140,9 @@ const progress = useSharedValue(0);`
     symbol: 'usePanGesture',
     type: 'import',
     replacement: "'Gesture.Pan()' with <GestureDetector>",
-    message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>.",
-    minBreakingVersion: '2.0.0'
+    message: "'usePanGesture' was removed in RNGH 2.0 (and reintroduced as a modern hook in RNGH 3.0+).",
+    minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '3.0.0'
   },
   {
     id: 'rngh-v1-use-pan-gesture',
@@ -138,8 +150,9 @@ const progress = useSharedValue(0);`
     symbol: 'usePanGesture',
     type: 'call',
     replacement: "'Gesture.Pan()' with <GestureDetector>",
-    message: "'usePanGesture' was removed in RNGH 2.0. Use 'Gesture.Pan()' with <GestureDetector>.",
+    message: "'usePanGesture' was removed in RNGH 2.0 (and reintroduced as a modern hook in RNGH 3.0+).",
     minBreakingVersion: '2.0.0',
+    maxBreakingVersion: '3.0.0',
     template: `import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 const panGesture = Gesture.Pan()
@@ -210,6 +223,7 @@ interface ComponentProps extends ViewProps {
     package: 'react-native',
     symbol: 'findNodeHandle',
     type: 'call',
+    classification: 'GHOST_NATIVE_API',
     replacement: "'useAnimatedRef' from 'react-native-reanimated' or native component ref",
     message: "'findNodeHandle' is severed and removed in React Native New Architecture (Fabric). Use direct refs or 'useAnimatedRef'.",
     minBreakingVersion: '0.76.0',
@@ -224,6 +238,7 @@ const aRef = useAnimatedRef();
     package: 'react-native',
     symbol: 'findNodeHandle',
     type: 'import',
+    classification: 'GHOST_NATIVE_API',
     replacement: "'useAnimatedRef' from 'react-native-reanimated' or native component ref",
     message: "'findNodeHandle' is severed and removed in React Native New Architecture (Fabric). Use direct refs.",
     minBreakingVersion: '0.76.0'
@@ -233,6 +248,7 @@ const aRef = useAnimatedRef();
     package: 'react-native',
     symbol: 'measureInWindow',
     type: 'member',
+    classification: 'GHOST_NATIVE_API',
     memberObject: 'UIManager',
     memberProperty: 'measureInWindow',
     replacement: "Call '.measureInWindow()' directly on the component ref",
@@ -247,6 +263,7 @@ const aRef = useAnimatedRef();
     package: 'react-native',
     symbol: 'removeEventListener',
     type: 'member',
+    classification: 'GHOST_NATIVE_API',
     memberObject: 'BackHandler',
     memberProperty: 'removeEventListener',
     replacement: "Call '.remove()' on the subscription returned by 'BackHandler.addEventListener'",

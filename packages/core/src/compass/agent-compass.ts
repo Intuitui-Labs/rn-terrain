@@ -109,16 +109,62 @@ export function generateAgentCompass(
     }
   }
 
-  // If no symbols are recorded yet in DB, supply canonical groundings or fall back to physical node_modules
+  // First, always attempt to inspect physical node_modules affordances for live ground truth
+  try {
+    const engine = new NodeModulesAffordanceEngine();
+    const affordance = engine.generateAffordance(packageName);
+    if (affordance && affordance.installedVersion) {
+      if (activeVersion === 'latest' || activeVersion === 'unknown') {
+        activeVersion = affordance.installedVersion;
+      }
+      for (const h of affordance.exportedHooks) {
+        if (!allowedModernSymbols.includes(h)) allowedModernSymbols.push(h);
+      }
+      for (const c of affordance.exportedComponents) {
+        if (!allowedModernSymbols.includes(c)) allowedModernSymbols.push(c);
+      }
+      for (const f of affordance.exportedFunctions) {
+        if (!allowedModernSymbols.includes(f)) allowedModernSymbols.push(f);
+      }
+      if (architecture === 'UNKNOWN') {
+        architecture = engine.checkNewArchSupport(packageName)
+          ? 'NEW_ARCHITECTURE_FABRIC_READY'
+          : 'LEGACY_INTEROP';
+      }
+    }
+  } catch {}
+
+  // If no symbols are recorded yet in DB, supply canonical groundings
   if (bannedSeveredSymbols.length === 0 && allowedModernSymbols.length === 0) {
+    const cleanVer = semver.clean(activeVersion) || activeVersion;
     if (packageName === 'react-native-gesture-handler') {
-      bannedSeveredSymbols.push({
-        identifier: 'usePanGesture',
-        status: 'UNSUPPORTED_REMOVED',
-        replacement: 'Gesture.Pan()',
-        codemodHint: 'Wrap with GestureDetector: <GestureDetector gesture={Gesture.Pan()} />'
-      });
-      allowedModernSymbols.push('Gesture.Pan()', 'Gesture.Tap()', 'GestureDetector', 'GestureHandlerRootView');
+      const isV3Plus = semver.valid(cleanVer) && semver.gte(cleanVer, '3.0.0');
+      if (isV3Plus) {
+        allowedModernSymbols.push(
+          'usePanGesture',
+          'useTapGesture',
+          'useSimultaneousGestures',
+          'useCompetingGestures',
+          'useExclusiveGestures',
+          'GestureDetector',
+          'GestureHandlerRootView'
+        );
+        bannedSeveredSymbols.push({
+          identifier: 'PanGestureHandler',
+          status: 'DEPRECATED',
+          replacement: 'usePanGesture or <GestureDetector>',
+          codemodHint: 'Migrate legacy PanGestureHandler to usePanGesture'
+        });
+      } else {
+        // RNGH 2.x era
+        bannedSeveredSymbols.push({
+          identifier: 'usePanGesture',
+          status: 'UNSUPPORTED_REMOVED',
+          replacement: 'Gesture.Pan()',
+          codemodHint: 'Wrap with GestureDetector: <GestureDetector gesture={Gesture.Pan()} />'
+        });
+        allowedModernSymbols.push('Gesture.Pan()', 'Gesture.Tap()', 'GestureDetector', 'GestureHandlerRootView');
+      }
     } else if (packageName === 'react-native-reanimated') {
       bannedSeveredSymbols.push({
         identifier: 'useAnimatedGestureHandler',
@@ -142,33 +188,6 @@ export function generateAgentCompass(
         'LinearTransition',
         'react-native-worklets'
       );
-    } else {
-      // Dynamic fallback: inspect physical node_modules affordances for any package in user's project
-      try {
-        const engine = new NodeModulesAffordanceEngine();
-        const affordance = engine.generateAffordance(packageName);
-        if (affordance && affordance.installedVersion) {
-          if (activeVersion === 'latest' || activeVersion === 'unknown') {
-            activeVersion = affordance.installedVersion;
-          }
-          for (const h of affordance.exportedHooks) {
-            if (!allowedModernSymbols.includes(h)) allowedModernSymbols.push(h);
-          }
-          for (const c of affordance.exportedComponents) {
-            if (!allowedModernSymbols.includes(c)) allowedModernSymbols.push(c);
-          }
-          for (const f of affordance.exportedFunctions) {
-            if (!allowedModernSymbols.includes(f)) allowedModernSymbols.push(f);
-          }
-          if (architecture === 'UNKNOWN') {
-            architecture = engine.checkNewArchSupport(packageName)
-              ? 'NEW_ARCHITECTURE_FABRIC_READY'
-              : 'LEGACY_INTEROP';
-          }
-        }
-      } catch {
-        // Package is not installed locally in node_modules either; clean unknown briefing returned
-      }
     }
   }
 

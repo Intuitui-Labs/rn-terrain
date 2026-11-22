@@ -293,7 +293,7 @@ export class PhysicalGroundingEngine {
           expectedByFramework: '~3.3.0',
           frameworkHost: 'EXPO',
           recommendation: isAligned
-            ? 'Installed RNGH 3.3.0 is exactly aligned with Expo SDK 58.'
+            ? `Installed RNGH ${installedVer} is aligned with Expo SDK 58.`
             : `Expo SDK 58 expects RNGH ~3.3.0. Upgrading/downgrading beyond this risks prebuild native compilation crashes.`,
         };
       }

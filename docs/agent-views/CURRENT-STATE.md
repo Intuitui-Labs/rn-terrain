@@ -1,6 +1,6 @@
 # 🧭 CURRENT STATE: Sacred Platform Pins & Grounded APIs
 *Auto-synthesized by rn-terrain CuratedKnowledgeBridge from curated architectural knowledge vault*
-*Last updated: 2026-10-23T20:03:57.662Z*
+*Last updated: 2026-11-08T14:45:41.674Z*
 
 > **AUTHORITATIVE DIRECTIVE**:
 > All generated code in this repository MUST comply with the sacred versions and New Architecture standards listed below.
@@ -44,10 +44,3 @@
 * **Treesitter AST Verification**: `@ast-grep/napi` ($<5\text{ms}$ pre-flight gate)
 * **Native Rust Bindings**: UniFFI bridge (`react-native-uniffi-bridge`) evaluated for custom native capabilities
 * **Host Utilities**: `rg` (ripgrep), `fd`, `sd`, `bat`, `eza`, `delta`, `oxlint`, `biome`
-
----
-
-## 🧭 Capability Differential & Substrate Hierarchy Commands
-* **Capability Differential**: `$ rn-terrain caps-diff <package> [--dir <path>]` (Audits declared physical `.d.ts` capabilities vs active consumer application AST imports, computes utilization ratios, shields config plugins, and synthesizes Agent Guidance Dossiers).
-* **Substrate Hierarchy**: `$ rn-terrain hierarchy [path]` (Classifies dependency graph across the 7-tier Bedrock-to-Leaf substrate topology, evaluating cross-tier tensions and dead-weight).
-* **MCP Equivalents**: `tcdi_caps_diff`, `tcdi_hierarchy`.
