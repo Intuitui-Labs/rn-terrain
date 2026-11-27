@@ -1,5 +1,9 @@
 # RN Terrain Documentation Vault Index
 
+> [!NOTE]
+> **Repository Status: Stalled (2026-11-27)**  
+> Active development on this repository is paused indefinitely because the primary maintainer is unavailable (bus factor).
+
 Welcome to the documentation vault for `RN Terrain`. This file serves as the entry point and index for all system documentation.
 
 ---
