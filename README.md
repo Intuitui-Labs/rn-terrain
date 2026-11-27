@@ -1,5 +1,9 @@
 # React Native Terrain (`rn-terrain`)
 
+> [!NOTE]
+> **Repository Status: Stalled (2026-11-27)**  
+> Active development on this repository is paused indefinitely because the primary maintainer is unavailable (bus factor).
+
 [![CI](https://github.com/intuitui-labs/rn-terrain/actions/workflows/ci.yml/badge.svg)](https://github.com/intuitui-labs/rn-terrain/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/npm/v/@intuitui-labs/rn-terrain.svg?style=flat-square)](https://www.npmjs.com/package/@intuitui-labs/rn-terrain)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
